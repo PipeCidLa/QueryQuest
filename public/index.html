@@ -7,6 +7,7 @@
   <meta name="description" content="QueryQuest: aprende SQL resolviendo misiones en el Reino de Datos.">
   <title>QueryQuest · Campamento SQL</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/medieval.css">
 </head>
 <body>
 
@@ -32,7 +33,7 @@
 
   <!-- Pantalla 1: menú de entrada -->
   <section id="vista-menu" class="pantalla-entrada" aria-labelledby="titulo-menu">
-    <form id="formulario-entrada" class="tarjeta-entrada" novalidate>
+    <form id="formulario-entrada" class="tarjeta-entrada marco-medieval" novalidate>
       <div class="sobretitulo">Reino de Datos</div>
       <h1 id="titulo-menu" tabindex="-1">QueryQuest</h1>
       <p id="descripcion-acceso">Ingresa con tu usuario y contraseña para continuar tu aventura.</p>
@@ -71,7 +72,7 @@
 
   <!-- Pantalla 2: elegir personaje -->
   <section id="vista-personaje" class="pantalla-entrada" hidden aria-labelledby="titulo-personaje">
-    <div class="tarjeta-entrada">
+    <div class="tarjeta-entrada marco-medieval">
       <div class="sobretitulo">Prepara tu aventura</div>
       <h1 id="titulo-personaje" tabindex="-1">Elige tu personaje</h1>
 
@@ -98,16 +99,17 @@
       <!-- Pantalla 3: campamento y mapa -->
       <div id="vista-campamento" hidden>
 
-        <section class="panel campamento-portada" aria-labelledby="titulo-campamento">
+        <section class="panel campamento-portada marco-medieval" aria-labelledby="titulo-campamento">
           <div class="campamento-cabecera">
-            <div class="sobretitulo">Base del estudiante</div>
+            <div class="sobretitulo">Tu refugio</div>
             <h1 id="titulo-campamento" tabindex="-1">Campamento</h1>
             <p id="bienvenida"></p>
             <div class="campamento-identidad">
               <strong id="jugador-campamento">Estudiante</strong>
               <small id="personaje-campamento">Aventurero</small>
             </div>
-            <button id="volver-menu" class="boton">← Menú principal</button>
+            <button id="continuar-aventura" class="boton boton--principal" type="button" aria-describedby="proxima-aventura">⚑ Comenzar aventura</button>
+            <button id="volver-menu" class="enlace-menu" type="button">← Menú principal</button>
           </div>
           <div class="campamento-escena" role="group" aria-label="Tu personaje junto a la fogata">
             <img class="campamento-fondo" src="assets/escenarios/campamento.svg" alt="Bosque nocturno en pixel art con una fogata">
@@ -127,14 +129,14 @@
 
         <div class="campamento-trabajo">
           <div class="ruta-aventura">
-        <section class="panel campamento-accion">
+        <section class="panel campamento-accion marco-medieval">
           <div>
             <div class="sobretitulo">Tu aventura</div>
             <h2 id="destino-aventura">Aventura actual</h2>
             <p id="proxima-aventura">Cargando…</p>
             <p id="estado-aventura" class="texto-menor" hidden></p>
           </div>
-          <button id="alternar-mapa" class="boton boton--principal" aria-controls="vista-mapa" aria-expanded="false">◈ Abrir mapa</button>
+          <button id="alternar-mapa" class="boton" aria-controls="vista-mapa" aria-expanded="false">◈ Abrir mapa</button>
         </section>
 
         <!-- Mapa desplegable -->
@@ -142,7 +144,7 @@
           <div class="mapa-cabecera">
             <div>
               <div class="sobretitulo">Ruta de práctica</div>
-              <h2 id="titulo-mapa" tabindex="-1">Mapa del Reino de Datos</h2>
+              <h2 id="titulo-mapa" tabindex="-1">Los caminos de Tabularia</h2>
               <p class="texto-menor mapa-ayuda">Elige una región. Cada misión completada abre la siguiente.</p>
             </div>
 
@@ -161,22 +163,8 @@
           </div>
 
           <div class="mapa-escena">
-            <svg class="paisaje" viewBox="0 0 900 270" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <pattern id="baldosas" width="20" height="20" patternUnits="userSpaceOnUse">
-                  <path d="M0 0H20M0 0V20" stroke="#8b6ba1" opacity=".14"/>
-                </pattern>
-              </defs>
-              <path fill="#38234f" d="M0 0h900v270H0z"/>
-              <path fill="#4c3267" d="M0 90h70V65h85V34h118v28h120v26h62v-40h124V23h145v22h92v32h84v193H0z"/>
-              <path fill="#473b68" d="M0 192h70v-31h103v23h94v35h93v-25h115v-28h126v-40h114v21h85v27h100v96H0z"/>
-              <path fill="#352f60" d="M0 233h120v-16h111v16h148v-12h154v-20h130v24h107v-15h130v60H0z"/>
-              <path fill="url(#baldosas)" d="M0 0h900v270H0z"/>
-              <path d="M160 109 Q293 91 450 177 Q582 171 737 120" fill="none" stroke="#f6b969"
-                    stroke-width="4" stroke-linecap="round" stroke-dasharray="2 11" opacity=".75"/>
-              <path fill="#bf90c7" opacity=".8"
-                    d="M40 42h7v7h-7zm280 11h5v5h-5zm198 34h7v7h-7zm311-57h6v6h-6zm-40 178h5v5h-5zm-555 11h5v5h-5z"/>
-            </svg>
+            <img class="mapa-ilustracion" src="assets/escenarios/mapa-tabularia.webp" alt="Mapa de Tabularia junto al río Indexia, el almacén entre árboles y las minas de Vetatabla">
+            <span class="mapa-rio" aria-hidden="true">Río Indexia</span>
             <!-- Los botones de región/misión los crea js/views/mapa.js -->
             <nav class="mapa-ruta" id="ruta-misiones" aria-label="Regiones de la aventura"></nav>
           </div>
@@ -207,7 +195,7 @@
       <!-- Pantalla 4: misión -->
       <div id="vista-mision" hidden>
 
-        <div class="panel mision-cabecera">
+        <div class="panel mision-cabecera marco-medieval">
           <div>
             <div class="sobretitulo" id="etapa"></div>
             <h1 id="titulo-mision" tabindex="-1"></h1>
@@ -228,6 +216,7 @@
             </div>
             <button class="boton" id="pista" aria-controls="texto-pista" aria-expanded="false">Ver pista</button>
             <p id="texto-pista" class="pista" hidden></p>
+            <button id="ver-ayuda-inicial" class="enlace-menu" type="button" hidden>Volver a ver la ayuda</button>
           </aside>
 
           <!-- Editor SQL -->
@@ -269,10 +258,10 @@
     </main>
   </div>
 
-  <dialog id="cierre-region" class="cierre-region" aria-labelledby="cierre-titulo" aria-describedby="cierre-historia">
+  <dialog id="cierre-region" class="cierre-region marco-medieval" aria-labelledby="cierre-titulo" aria-describedby="cierre-historia">
     <button id="cerrar-cierre" class="cerrar-cierre" type="button" aria-label="Cerrar resumen de la región">×</button>
     <img class="insignia-cierre" src="assets/logros/archivo.svg" alt="Insignia del archivo de Tabularia" width="96" height="96">
-    <p class="sobretitulo">Región completada</p>
+    <p class="cierre-banderola">Región completada</p>
     <h2 id="cierre-titulo">El archivo en orden</h2>
     <p id="cierre-historia"></p>
     <p id="cierre-resumen" class="cierre-resumen"></p>
@@ -280,6 +269,23 @@
       <button id="cierre-campamento" class="boton boton--principal" type="button">Volver al campamento</button>
       <button id="cierre-continuar" class="boton" type="button" hidden>Continuar al almacén</button>
     </div>
+  </dialog>
+
+  <dialog id="bienvenida-mision" class="pergamino-inicial" aria-labelledby="bienvenida-mision-titulo" aria-describedby="bienvenida-mision-historia">
+    <button id="cerrar-bienvenida-mision" class="cerrar-pergamino" type="button" aria-label="Cerrar ayuda de la primera misión">×</button>
+    <div class="sello-pergamino" aria-hidden="true">Q</div>
+    <p class="origen-pergamino">Archivo de Caminos · Tabularia</p>
+    <h2 id="bienvenida-mision-titulo">Un encargo de Mara</h2>
+    <p id="bienvenida-mision-historia">La expedición comienza en el archivo. Antes de partir, necesitamos consultar sus registros y saber con quién contamos.</p>
+    <p class="encargo-pergamino">«Empecemos por revisar a todos los habitantes. Cada consulta nos ayudará a preparar el siguiente paso.»</p>
+    <h3>Tu primera consulta</h3>
+    <ol>
+      <li><strong>Lee el objetivo</strong> y escribe tu consulta en el editor SQL.</li>
+      <li><strong>Consulta las tablas</strong> debajo del editor para conocer sus columnas.</li>
+      <li><strong>Usa Ver pista</strong> si necesitas una orientación.</li>
+      <li><strong>Pulsa Ejecutar</strong> para ver el resultado y la retroalimentación.</li>
+    </ol>
+    <button id="entendido-bienvenida-mision" class="boton boton-pergamino" type="button">Entendido · Abrir el editor →</button>
   </dialog>
 
   <!-- Inicio de los módulos de la interfaz -->

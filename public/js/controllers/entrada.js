@@ -51,7 +51,7 @@ async function irAlCampamento() {
   await ProgressService.refrescar();
   renderHeader();
   renderMapa(abrirMisionDesdeMapa);
-  abrirMapa(false);
+  abrirMapa(true);
   mostrarVista('campamento', 'titulo-campamento');
 }
 

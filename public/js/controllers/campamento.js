@@ -1,5 +1,6 @@
 // Controla el mapa, abre misiones y actualiza el avance desde PHP.
 
+import { estado } from '../state/GameState.js';
 import { $ } from '../utils/dom.js';
 import { mostrarVista, abrirMapa } from '../views/navegacion.js';
 import { renderMapa } from '../views/mapa.js';
@@ -31,6 +32,13 @@ export async function refrescarMapaYHeader() {
 
 export function initCampamento() {
   registrarAbrirMision(abrirMision);
+
+  $('continuar-aventura').onclick = () => {
+    const misiones = estado.regiones.flatMap(region => region.misiones);
+    const destino = misiones.find(mision => mision.estado_usuario === 'disponible')
+      ?? misiones.find(mision => mision.completada);
+    if (destino) abrirMision(destino.id_mision);
+  };
 
   $('volver-menu').onclick = () => mostrarVista('menu', 'titulo-menu');
 

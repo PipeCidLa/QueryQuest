@@ -1,5 +1,6 @@
 // Inicia los controles de la interfaz y restaura la sesión desde PHP.
 
+import { iniciarBienvenidaMision } from './views/bienvenida_mision.js';
 import { iniciarMovimiento } from './views/movimiento.js';
 import { iniciarPanelLogros } from './views/logros.js';
 import { iniciarCierreRegion } from './views/cierre_region.js';
@@ -15,5 +16,6 @@ initCampamento();
 initMision();
 iniciarPanelLogros();
 iniciarCierreRegion();
+iniciarBienvenidaMision();
 iniciarMovimiento();
 restaurarEntrada();

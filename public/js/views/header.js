@@ -33,6 +33,14 @@ export function renderHeader() {
   const siguiente = estado.regiones
     .flatMap(r => r.misiones)
     .find(m => m.estado_usuario === 'disponible');
+  const repetible = estado.regiones.flatMap(region => region.misiones).find(mision => mision.completada);
+  const destino = siguiente ?? repetible;
+  const continuar = $('continuar-aventura');
+  continuar.disabled = !destino;
+  continuar.textContent = siguiente
+    ? (hechas === 0 ? '⚑ Comenzar aventura' : '⚑ Continuar misión')
+    : repetible ? '↻ Volver a practicar' : 'Misiones no disponibles';
+  continuar.setAttribute('aria-label', destino ? `${continuar.textContent}: ${destino.titulo}` : 'Misiones no disponibles');
   // La ruta puede estar desbloqueada aunque aún no tenga misiones publicadas.
   const siguienteRegion = estado.regiones.find(r => r.misiones.includes(siguiente));
   const faseTerminada = hechas >= 10 && !siguiente;

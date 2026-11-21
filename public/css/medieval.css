@@ -1,0 +1,165 @@
+/* Presentación medieval. Las reglas de estructura y tipografía siguen en styles.css. */
+:root {
+  --marco-dorado: #d3ad63;
+  --marco-sombra: #8d6d4e55;
+}
+
+.marco-medieval {
+  position: relative;
+  border: 1px solid var(--marco-dorado);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 4px #261937, inset 0 0 0 5px var(--marco-sombra);
+}
+
+.marco-medieval::before,
+.marco-medieval::after {
+  content: "◆";
+  position: absolute;
+  top: 0;
+  color: var(--marco-dorado);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+.marco-medieval::before { left: 8px; }
+.marco-medieval::after { right: 8px; }
+
+.boton--principal {
+  color: #2a1532;
+  background: linear-gradient(#ffd888, #ffae66);
+  border-color: #f9d495;
+  border-radius: 3px;
+  box-shadow: 0 3px #63434a;
+}
+.boton--principal:hover { background: #ffe5aa; }
+.boton:not(.boton--principal) {
+  background: linear-gradient(#46305e, #2d1d40);
+  border-color: #8f6b9c;
+  border-radius: 3px;
+}
+.enlace-menu {
+  display: block;
+  padding: 0;
+  margin-top: 14px;
+  color: var(--tenue);
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.campamento-portada .campamento-cabecera { padding: 26px; }
+.campamento-avance progress::-webkit-progress-bar { background: #ffffff20; border-radius: 4px; }
+.campamento-avance progress::-webkit-progress-value { background: var(--naranja); border-radius: 4px; }
+.campamento-avance progress::-moz-progress-bar { background: var(--naranja); }
+
+/* Los destinos se ubican sobre el dibujo; su disponibilidad proviene de la API. */
+.mapa { border-color: var(--marco-dorado); border-radius: 3px; }
+.mapa .mapa-escena { min-height: 0; aspect-ratio: 3 / 2; background: #eac68b; }
+.mapa-ilustracion { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mapa-rio {
+  position: absolute;
+  top: 8%;
+  left: 7%;
+  color: #583d29;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+.mapa .mapa-ruta { position: absolute; inset: 0; display: block; padding: 0; }
+.mapa .mapa-ruta .grupo { position: absolute; width: 28%; margin: 0; }
+.mapa .grupo[data-nivel="inicial"] { left: 4%; top: 67%; }
+.mapa .grupo[data-nivel="intermedio"] { left: 43%; top: 51%; }
+.mapa .grupo[data-nivel="aplicacion"] { right: 4%; top: 10%; }
+.mapa .region {
+  position: relative;
+  max-width: none;
+  padding: 12px;
+  gap: 5px;
+  min-height: 100px;
+  background: #281a39ed;
+  border: 1px solid var(--marco-dorado);
+  border-radius: 2px;
+  box-shadow: 3px 3px #29192966;
+}
+.mapa .region strong { overflow-wrap: anywhere; }
+.mapa .region small { color: #e2d0ec; }
+.mapa .region:disabled { opacity: 1; background: #292231e8; border-color: #8e7a69; color: #e2d0ec; }
+.mapa .region:disabled .mapa-icono { opacity: .6; }
+.mapa .grupo--actual .region { border: 2px solid #ffe4a0; }
+.mapa .mapa-icono { font-size: 18px; margin: 0; color: var(--dorado); }
+.mapa .grupo--actual .mapa-icono {
+  position: absolute;
+  top: -39px;
+  left: 14px;
+  font-size: 37px;
+  line-height: 1;
+  color: #6c254c;
+  text-shadow: 1px 1px #ffecaa;
+}
+.region-accion { color: var(--dorado); font-size: 12px; }
+.lista-misiones .mision[aria-current="step"] { border: 2px solid var(--dorado); background: #4d3464; }
+.insignia-pendiente { filter: saturate(.45); opacity: .8; }
+.logro img.logro-icono { width: 52px; height: 60px; object-fit: contain; image-rendering: pixelated; }
+.logro:not(.logro--obtenido) img.logro-icono { filter: saturate(.45); opacity: .6; }
+.dialogo { color: #493022; background: #efd8ad; border: 2px solid #b78650; box-shadow: 0 3px #170f24; }
+.dialogo::before { background: #efd8ad; border-color: #b78650; }
+.dialogo .dialogo-etiqueta { color: #6d422b; }
+
+/* Cierre de región: se conserva el momento de concesión confirmado por PHP. */
+.cierre-region { padding: 28px 34px 30px; background: linear-gradient(#3c2853, #251831); border-color: var(--marco-dorado); }
+.cierre-banderola {
+  color: var(--dorado);
+  background: #5c386e;
+  border-top: 2px solid var(--marco-dorado);
+  padding: 9px 15px 17px;
+  clip-path: polygon(0 0,100% 0,100% 75%,92% 75%,92% 100%,50% 83%,8% 100%,8% 75%,0 75%);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.cierre-region .insignia-cierre { margin-top: 10px; }
+.cierre-resumen { padding: 15px 0; border-block: 1px solid #795d72; }
+
+/* Ayuda inicial en pergamino. En móvil el diálogo puede desplazarse sin ocultar sus botones. */
+.pergamino-inicial {
+  width: min(590px, calc(100vw - 38px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  padding: 30px 35px;
+  color: #493121;
+  background: radial-gradient(ellipse at 50% 20%, #ffedc6, #efd2a0 70%, #cba36c);
+  border: 7px solid #98663e;
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px #dfb270, 0 18px 60px #0008, inset 0 0 35px #9d5e3433;
+}
+.pergamino-inicial::backdrop { background: #100919d9; backdrop-filter: blur(3px); }
+.pergamino-inicial h2 { text-align: center; color: #493121; margin: 10px 0 19px; }
+.pergamino-inicial h3 { color: #493121; margin: 22px 0 11px; }
+.pergamino-inicial p { line-height: 1.6; }
+.pergamino-inicial ol { padding-left: 22px; }
+.pergamino-inicial li + li { margin-top: 9px; }
+.cerrar-pergamino { position: absolute; right: 8px; top: 4px; padding: 0 8px; color: #5c392a; border: 0; background: transparent; font-size: 28px; cursor: pointer; }
+.sello-pergamino { display: grid; place-items: center; width: 39px; height: 39px; margin: 5px auto 18px; color: #ffe1ad; background: #784260; outline: 2px solid #b98a57; outline-offset: 3px; transform: rotate(-5deg); font-weight: bold; }
+.origen-pergamino { text-align: center; color: #73513c; font-size: 12px; letter-spacing: 1px; }
+.encargo-pergamino { border-left: 3px solid #98663e; padding-left: 13px; }
+.pergamino-inicial .boton-pergamino { display: block; margin: 24px auto 0; color: #fff0ce; background: #49304f; border: 1px solid #6d4764; box-shadow: 0 3px #ab8559; }
+
+@media (max-width: 700px) {
+  .mapa .mapa-escena { aspect-ratio: auto; height: 510px; }
+  .mapa-ilustracion { height: 510px; }
+  .mapa .mapa-ruta .grupo { width: 64%; }
+  .mapa .grupo[data-nivel="inicial"] { left: 5%; top: 73%; }
+  .mapa .grupo[data-nivel="intermedio"] { left: auto; right: 5%; top: 43%; }
+  .mapa .grupo[data-nivel="aplicacion"] { right: 5%; top: 10%; }
+  .mapa .region { padding: 10px 8px; min-height: 90px; }
+  .mapa .region strong { font-size: 13px; }
+  .mapa-rio { font-size: 12px; }
+  .campamento-portada .campamento-cabecera { padding: 23px; }
+  .campamento-portada #continuar-aventura { max-width: 100%; }
+  .pergamino-inicial { padding: 28px 19px 22px; border-width: 5px; }
+  .cierre-region { padding: 28px 20px 24px; }
+}

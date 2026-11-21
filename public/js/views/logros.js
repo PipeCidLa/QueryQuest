@@ -14,15 +14,22 @@ export function renderLogros(jugador) {
   $('detalle-ultimo-logro').textContent = ultimo ? ultimo.descripcion
     : destacado ? `Completa las diez misiones de la región «${destacado.region_nombre}».` : '';
   // Solo el archivo tiene insignia propia por ahora; los otros logros usan su nombre.
-  $('insignia-ultimo-logro').hidden = !ultimo || ultimo.nombre !== 'El archivo en orden';
+  $('insignia-ultimo-logro').hidden = !destacado || destacado.nombre !== 'El archivo en orden';
+  $('insignia-ultimo-logro').classList.toggle('insignia-pendiente', !ultimo);
   logros.forEach(logro => {
     const tarjeta = document.createElement('article');
     tarjeta.className = 'logro' + (logro.obtenido ? ' logro--obtenido' : '');
     tarjeta.dataset.logroId = logro.id_logro;
     tarjeta.dataset.obtenido = String(logro.obtenido);
-    const icono = document.createElement('span');
+    const esArchivo = logro.nombre === 'El archivo en orden';
+    const icono = document.createElement(esArchivo ? 'img' : 'span');
     icono.className = 'logro-icono';
-    icono.textContent = logro.obtenido ? '★' : '◇';
+    if (esArchivo) {
+      icono.src = 'assets/logros/archivo.svg';
+      icono.alt = '';
+    } else {
+      icono.textContent = logro.nombre === 'Provisiones listas' ? '▤' : '◆';
+    }
     icono.setAttribute('aria-hidden', 'true');
     const nombre = document.createElement('h3');
     nombre.textContent = logro.nombre;
@@ -43,5 +50,11 @@ export function renderLogros(jugador) {
 
 export function iniciarPanelLogros() {
   // El resumen siempre está visible; el catálogo se abre a petición del estudiante.
-  $('panel-logros').open = false;
+  const panel = $('panel-logros');
+  panel.open = false;
+  panel.addEventListener('toggle', () => {
+    if (panel.open && panel.getClientRects().length) {
+      panel.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  });
 }

@@ -16,7 +16,8 @@ RECORRIDO PARA PRESENTAR
   personaje y entrar al campamento. Una cuenta existente entra con usuario y clave.
 - En el campamento, la bienvenida queda junto al bosque y el personaje aparece
   al lado de la fogata. El resumen de nivel, XP y misiones está en una fila.
-- Abrir el mapa, seleccionar El archivo de Tabularia y abrir la misión disponible.
+- El mapa aparece al entrar. Seleccionar El archivo de Tabularia y abrir la misión
+  disponible, o usar Comenzar aventura / Continuar misión para entrar directamente.
 - Leer la consigna, consultar la estructura de habitantes y abrir la pista si hace
   falta. El editor acepta Ctrl+Enter o el botón Ejecutar.
 - El resultado aparece al ejecutar. Limpiar vacía el editor y oculta el resultado.
@@ -100,3 +101,12 @@ Faltan veinte misiones, panel docente, recuperación por correo, constancia y
 despliegue definitivo. El historial ya se guarda, pero falta su vista docente.
 La decisión de dejar el mapa abierto y la propuesta de misiones adicionales
 se conversarán con Felipe; esta versión mantiene el mapa desplegable.
+
+PRESENTACIÓN MEDIEVAL Y COORDINACIÓN
+- public/css/medieval.css agrupa marcos, pergamino, mapa y cierre de región.
+- La tipografía y la evaluación SQL real se conservan.
+- La banderita indica la región y la misión disponibles. El mapa puede ocultarse.
+- La introducción de la misión 01 explica las tablas debajo del editor y las pistas.
+  Su cierre se recuerda por cuenta en ese navegador; no modifica progreso ni XP.
+- El trabajo de Felipe y las decisiones pendientes están en TRABAJO_EN_EQUIPO.md.
+- Esta actualización visual no necesita importar SQL ni repetir setup_local.php.

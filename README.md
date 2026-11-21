@@ -150,3 +150,22 @@ para conversar con Felipe; no forman parte de este cambio.
 El servidor integrado está limitado a `127.0.0.1` y se utiliza para desarrollo.
 Para Apache, la raíz del sitio debe ser `public/` con la reescritura de `.htaccess`
 habilitada. El despliegue definitivo necesita su propia revisión.
+
+## Actualización visual del 21 de noviembre de 2026
+
+La presentación medieval se organiza en `public/css/medieval.css`, conservando
+la tipografía de `styles.css`. El mapa ilustrado abre al entrar al campamento
+y puede ocultarse. La banderita marca el destino disponible y el botón principal
+abre directamente la primera misión pendiente, o permite volver a practicar.
+
+La misión 01 muestra una introducción en pergamino para cuentas sin misiones
+completadas. `public/js/views/bienvenida_mision.js` recuerda su cierre por cuenta
+en el almacenamiento local del navegador; no almacena puntos ni consultas.
+Las otras misiones no muestran esa introducción. La ayuda se puede volver a abrir
+desde la misión 01. El cierre de región conserva su condición de logro nuevo
+confirmado por PHP y ahora utiliza una banderola y la insignia.
+
+El reparto de tareas, rutas de recursos y observaciones pendientes del profesor
+está en [TRABAJO_EN_EQUIPO.md](TRABAJO_EN_EQUIPO.md). El mapa es una imagen generada
+para la propuesta visual, pendiente de revisión o sustitución por Felipe.
+Esta actualización no requiere cambios SQL ni nuevas dependencias.

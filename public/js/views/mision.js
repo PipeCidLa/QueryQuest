@@ -1,5 +1,6 @@
 // Muestra la consigna, la estructura de tablas, las pistas y los resultados.
 
+import { prepararBienvenidaMision } from './bienvenida_mision.js';
 import { estado } from '../state/GameState.js';
 import { $, crearTabla, mostrarMensaje, reiniciarResultado } from '../utils/dom.js';
 import { mostrarVista } from './navegacion.js';
@@ -31,6 +32,7 @@ export function pintarMisionEnPantalla(mision) {
 
   reiniciarResultado();
   mostrarVista('mision', 'titulo-mision');
+  prepararBienvenidaMision(mision);
 }
 
 export function pintarResultado(resultado) {

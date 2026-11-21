@@ -82,3 +82,25 @@ La comprobacion del campamento usa datos de prueba en el navegador y no repite
 el recorrido completo contra la API real descrito en las pruebas anteriores.
 No se modificaron la configuracion de Git ni los datos de progreso existentes.
 No se ejecutaron commit ni push.
+
+ACTUALIZACION VISUAL MEDIEVAL — 21 DE NOVIEMBRE DE 2026
+- 8 modulos JavaScript modificados con sintaxis correcta.
+- 76 comprobaciones satisfactorias del evaluador contra MariaDB local.
+- Recorrido real con cuenta temporal: diez misiones, 500 XP y logro regional.
+- El boton principal abre la primera mision disponible y permite volver a practicar
+  cuando no quedan misiones publicadas pendientes.
+- La introduccion aparece en la mision 01 de una cuenta nueva. Se recuerda su
+  cierre tras recargar, se puede reabrir manualmente y no aparece en misiones 02-10.
+- Se comprobaron Tab y Escape en el pergamino y el acceso al boton de cierre en
+  una pantalla de 320 x 600 px.
+- Repetir una mision no duplica XP ni logros. Acceso anonimo rechazado con 401;
+  mision bloqueada rechazada con 403.
+- Mapa y controles comprobados a 1365, 390 y 320 px, sin solapamiento de regiones,
+  sin desbordamiento horizontal y sin errores JavaScript.
+- La cuenta temporal y sus datos asociados se retiraron al terminar.
+- Sin cambios en los scripts SQL, el evaluador PHP ni las credenciales locales.
+- git diff --check sin errores; .env.php-local ignorado y fuera del indice.
+
+Material de coordinacion: TRABAJO_EN_EQUIPO.md. Los diagramas enviados al profesor
+no se modificaron. El limite de intentos por mision y las pistas adicionales
+siguen pendientes de decision; no se incorporaron como parte del cambio visual.

@@ -13,6 +13,7 @@ export class AttemptResult {
     this.primera_vez = Boolean(dto.primera_vez);
     this.logro_nuevo = dto.logro_nuevo ?? null;
     this.hay_siguiente = Boolean(dto.hay_siguiente);
+    this.ayuda = dto.ayuda ?? null;
   }
 
   get esCorrecto() { return ESTADOS_OK.has(this.estado); }

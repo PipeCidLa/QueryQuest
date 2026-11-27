@@ -11,12 +11,18 @@ import {
   mostrarBotonSiguiente,
 } from '../views/mision.js';
 import { mostrarCierreRegion } from '../views/cierre_region.js';
-import { refrescarMapaYHeader } from './campamento.js';
+import { actualizarAyudaMision, mostrarAyudaPendiente } from '../views/ayuda_mision.js';
+import { abrirMision, refrescarMapaYHeader } from './campamento.js';
 
-let ejecutando = false;
+let misionEnEjecucion = null;
+
+function misionVisible(mision) {
+  return estado.misionActual === mision && !$('vista-mision').hidden;
+}
 
 async function ejecutarConsulta() {
-  if (ejecutando) return;
+  const mision = estado.misionActual;
+  if (!mision || misionEnEjecucion === mision) return;
   const consulta = $('sql').value;
   if (!consulta.trim()) {
     $('panel-resultado').hidden = false;
@@ -26,9 +32,7 @@ async function ejecutarConsulta() {
     $('sql').focus();
     return;
   }
-  if (!estado.misionActual) return;
-
-  ejecutando = true;
+  misionEnEjecucion = mision;
   $('ejecutar').disabled = true;
   $('panel-resultado').hidden = false;
   $('siguiente').hidden = true;
@@ -36,23 +40,29 @@ async function ejecutarConsulta() {
   mostrarMensaje('Ejecutando…');
 
   try {
-    const r = await MissionService.ejecutar(consulta);
+    const r = await MissionService.ejecutar(consulta, mision);
+    if (!misionVisible(mision)) return;
     pintarResultado(r);
     pintarMensajeResultado(r);
+    if (r.ayuda) actualizarAyudaMision(mision, r.ayuda);
 
     if (r.estado === 'correcto') {
       await refrescarMapaYHeader();
-      const siguiente = buscarSiguienteMision(estado.misionActual.numero_orden);
+      if (!misionVisible(mision)) return;
+      const siguiente = buscarSiguienteMision(mision.numero_orden);
       mostrarBotonSiguiente(Boolean(siguiente) && siguiente.estado_usuario !== 'bloqueada');
       mostrarCierreRegion(r);
     } else {
       mostrarBotonSiguiente(false);
     }
   } catch (e) {
-    mostrarMensaje(e.message, 'error');
+    if (misionVisible(mision)) mostrarMensaje(e.message, 'error');
   } finally {
-    ejecutando = false;
-    $('ejecutar').disabled = false;
+    if (misionEnEjecucion === mision) misionEnEjecucion = null;
+    if (misionVisible(mision)) {
+      $('ejecutar').disabled = false;
+      mostrarAyudaPendiente();
+    }
   }
 }
 
@@ -62,18 +72,12 @@ function buscarSiguienteMision(numero_orden) {
     .find(m => m.numero_orden === numero_orden + 1) ?? null;
 }
 
-async function siguienteMision() {
+function siguienteMision() {
   const actual = estado.misionActual;
   if (!actual) return;
   const siguiente = buscarSiguienteMision(actual.numero_orden);
   if (!siguiente || siguiente.estado_usuario === 'bloqueada') return;
-  const { pintarMisionEnPantalla } = await import('../views/mision.js');
-  try {
-    const mision = await MissionService.abrir(siguiente.id_mision);
-    pintarMisionEnPantalla(mision);
-  } catch (error) {
-    mostrarMensaje(error.message, 'error');
-  }
+  abrirMision(siguiente.id_mision, error => mostrarMensaje(error.message, 'error'));
 }
 
 export function initMision() {

@@ -1,6 +1,7 @@
 // Muestra la consigna, la estructura de tablas, las pistas y los resultados.
 
 import { prepararBienvenidaMision } from './bienvenida_mision.js';
+import { prepararAyudaMision } from './ayuda_mision.js';
 import { estado } from '../state/GameState.js';
 import { $, crearTabla, mostrarMensaje, reiniciarResultado } from '../utils/dom.js';
 import { mostrarVista } from './navegacion.js';
@@ -11,6 +12,7 @@ export function pintarMisionEnPantalla(mision) {
   $('historia').textContent = mision.contexto_narrativo;
   $('objetivo').textContent = mision.consigna;
   $('sql').value = '';
+  $('ejecutar').disabled = false;
   const tablas = $('tabla-datos');
   tablas.replaceChildren();
   mision.tablas.forEach(tabla => {
@@ -33,6 +35,7 @@ export function pintarMisionEnPantalla(mision) {
   reiniciarResultado();
   mostrarVista('mision', 'titulo-mision');
   prepararBienvenidaMision(mision);
+  prepararAyudaMision(mision);
 }
 
 export function pintarResultado(resultado) {

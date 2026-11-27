@@ -17,7 +17,8 @@ function usuarioValido(string $nombre, bool $registro): bool
 
 function nombreVisibleValido(string $nombre): bool
 {
-    return mb_strlen($nombre) >= 2 && mb_strlen($nombre) <= 100
-        && preg_match("/\A\p{L}[\p{L}\p{M} '\\-]*\p{L}\z/u", $nombre) === 1
+    $longitud = mb_strlen($nombre, 'UTF-8');
+    return $longitud >= 2 && $longitud <= 40
+        && preg_match("/\A\p{L}[\p{L}\p{M} '\\-]*\p{L}\p{M}*\z/u", $nombre) === 1
         && !preg_match("/['-]{2}/", $nombre);
 }

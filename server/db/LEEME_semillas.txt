@@ -6,6 +6,14 @@ Orden para una instalacion local nueva:
 3. Importar seed.app.sql (regiones, logros y primera mision).
 4. Importar seed.region_inicial.sql (misiones 02 a 10).
 5. Importar actualizacion_pistas_inicial.sql (pistas mejoradas en versiones nuevas).
+6. Importar seed.region_intermedia.sql y seed.region_aplicacion.sql.
+7. Importar actualizacion_constancias.sql.
+8. Importar actualizacion_ayuda_misiones.sql.
+
+Si la instalacion ya tiene las treinta misiones y la constancia, basta importar
+actualizacion_ayuda_misiones.sql. Crea ayuda_misiones en queryquest_app para
+guardar el inicio y los fallos por estudiante y version. Conserva el progreso
+existente y se puede importar de nuevo sin duplicar filas.
 
 Se puede importar cada archivo desde phpMyAdmin seleccionando Importar.
 Guardar los SQL en UTF-8. No ejecutar reset.sh para repetir la carga:
@@ -16,7 +24,7 @@ otro dataset. Si existen datos distintos, revisar antes de importar.
 
 Estado de esta etapa:
 - 3 regiones y 3 logros definidos.
-- Las misiones 01 a 10 tienen contenido publicado. Las otras 20 siguen pendientes.
+- Las 30 misiones tienen contenido publicado, diez por región.
 - 10 habitantes y datos narrativos en las ocho tablas del sandbox.
 - catalogo_inicial es una cuenta tecnica de autoria, deshabilitada y sin
   contrasena de acceso distribuida. No es una cuenta de Carla ni de Felipe.
@@ -30,8 +38,7 @@ El orden no forma parte del criterio de esta mision.
 
 El dataset incluye nombres repetidos, experiencia igual a 3, empates, rutas
 cerradas y minas operativas sin rutas o sin especialistas para probar las
-misiones posteriores. Que exista la semilla no significa que esas misiones
-ya esten implementadas o evaluadas.
+misiones intermedias y de aplicación.
 
 No modificar tabularia_v1 despues de utilizarlo en evaluaciones: cualquier
 cambio posterior de sus datos debe gestionarse como una nueva version.

@@ -20,9 +20,9 @@ export function validarAcceso(datos, registro) {
   if (!registro) return null;
 
   const visible = datos.nombre_visible;
-  const letras = [...visible].length;
-  if (letras < 2 || letras > 100 || !/^\p{L}[\p{L}\p{M} '\-]*\p{L}$/u.test(visible) || /['-]{2}/.test(visible)) {
-    return { campo: 'nombre-visible', mensaje: 'Escribe un nombre o apodo de 2 a 100 letras. Puedes usar tildes, espacios, apóstrofo y guion; no números ni emojis.' };
+  const longitud = [...visible].length;
+  if (longitud < 2 || longitud > 40 || !/^\p{L}[\p{L}\p{M} '\-]*\p{L}\p{M}*$/u.test(visible) || /['-]{2}/.test(visible)) {
+    return { campo: 'nombre-visible', mensaje: 'Usa de 2 a 40 caracteres: letras, espacios, apóstrofo o guion.' };
   }
   if (!datos.correo || datos.correo.length > 180 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo)) {
     return { campo: 'correo', mensaje: 'Escribe un correo válido, por ejemplo nombre@ejemplo.cl.' };

@@ -11,6 +11,8 @@ import { MissionService } from '../services/MissionService.js';
 import { ProgressService } from '../services/ProgressService.js';
 import { renderHeader } from '../views/header.js';
 import { renderMapa } from '../views/mapa.js';
+import { abrirPanelDocente, iniciarSeguimiento, limpiarSeguimiento } from './seguimiento.js';
+import { iniciarConstancia, limpiarConstancia } from '../views/constancia.js';
 
 let registro = false;
 let enviando = false;
@@ -44,6 +46,18 @@ function cambiarModo(crearCuenta) {
 
 function limpiarErrores() {
   ['nombre-usuario', 'password', 'nombre-visible', 'correo'].forEach(id => $(id).removeAttribute('aria-invalid'));
+}
+
+async function irAlInicioDeSesion() {
+  if (estado.usuario.rol === 'docente') {
+    $('jugador-cabecera').textContent = estado.usuario.nombre_visible;
+    mostrarVista('docente', 'titulo-docente');
+    await abrirPanelDocente(estado.usuario.nombre_visible);
+    return;
+  }
+  estado.personajeActual = Math.max(0, PERSONAJES.findIndex(p => p.codigo === estado.usuario.personaje));
+  aplicarPersonaje();
+  await irAlCampamento();
 }
 
 async function irAlCampamento() {
@@ -86,9 +100,7 @@ async function enviarAcceso(evento) {
       mostrarVista('personaje', 'titulo-personaje');
     } else {
       await AuthService.login(datos);
-      estado.personajeActual = Math.max(0, PERSONAJES.findIndex(p => p.codigo === estado.usuario.personaje));
-      aplicarPersonaje();
-      await irAlCampamento();
+      await irAlInicioDeSesion();
       mostrarMensajeAuth('');
     }
   } catch (error) {
@@ -121,6 +133,8 @@ async function comenzarAventura() {
 async function cerrarSesion() {
   try {
     await AuthService.logout();
+    limpiarSeguimiento();
+    limpiarConstancia();
     $('password').value = '';
     cambiarModo(false);
     mostrarVista('menu', 'titulo-menu');
@@ -137,14 +151,14 @@ export function initEntrada() {
   $('personaje-siguiente').onclick = () => cambiarPersonaje(1);
   $('comenzar').onclick = comenzarAventura;
   $('cerrar-sesion').onclick = cerrarSesion;
+  iniciarSeguimiento();
+  iniciarConstancia();
 }
 
 export async function restaurarEntrada() {
   try {
     if (await AuthService.restaurar()) {
-      estado.personajeActual = Math.max(0, PERSONAJES.findIndex(p => p.codigo === estado.usuario.personaje));
-      aplicarPersonaje();
-      await irAlCampamento();
+      await irAlInicioDeSesion();
     }
   } catch (error) {
     mostrarMensajeAuth(error.message, 'error');

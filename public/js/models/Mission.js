@@ -12,6 +12,7 @@ export class Mission {
     this.consigna = dto.consigna;
     this.tablas = dto.tablas ?? [];
     this.pista = dto.pista ?? '';
+    this.ayuda = dto.ayuda ?? null;
     this.dataset_codigo = dto.dataset_codigo;
     this.xp_recompensa = dto.xp_recompensa;
   }

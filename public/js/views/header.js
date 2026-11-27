@@ -3,6 +3,7 @@
 import { estado } from '../state/GameState.js';
 import { $ } from '../utils/dom.js';
 import { renderLogros } from './logros.js';
+import { mostrarAccesoConstancia } from './constancia.js';
 
 export function renderHeader() {
   const p = estado.progreso;
@@ -37,10 +38,12 @@ export function renderHeader() {
   const destino = siguiente ?? repetible;
   const continuar = $('continuar-aventura');
   continuar.disabled = !destino;
-  continuar.textContent = siguiente
-    ? (hechas === 0 ? '⚑ Comenzar aventura' : '⚑ Continuar misión')
-    : repetible ? '↻ Volver a practicar' : 'Misiones no disponibles';
-  continuar.setAttribute('aria-label', destino ? `${continuar.textContent}: ${destino.titulo}` : 'Misiones no disponibles');
+  const numeroMision = String(siguiente?.numero_orden ?? '').padStart(2, '0');
+  const accion = siguiente
+    ? `${numeroMision === '01' ? 'Jugar' : 'Continuar'} misión ${numeroMision}`
+    : repetible ? 'Volver a practicar' : 'Misiones no disponibles';
+  continuar.textContent = destino ? `${siguiente ? '⚑' : '↻'} ${accion}` : accion;
+  continuar.setAttribute('aria-label', destino ? `${accion}: ${destino.titulo}` : accion);
   // La ruta puede estar desbloqueada aunque aún no tenga misiones publicadas.
   const siguienteRegion = estado.regiones.find(r => r.misiones.includes(siguiente));
   const faseTerminada = hechas >= 10 && !siguiente;
@@ -55,4 +58,5 @@ export function renderHeader() {
   $('estado-aventura').textContent = 'Las próximas misiones todavía no están disponibles. Puedes repetir las del archivo.';
   $('bienvenida').textContent = `Bienvenido a tu campamento, ${nombre}.`;
   renderLogros(p);
+  mostrarAccesoConstancia(p);
 }

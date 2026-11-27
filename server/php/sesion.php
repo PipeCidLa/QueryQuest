@@ -37,14 +37,14 @@ function usuarioActual(): ?array
     return $usuario;
 }
 
-function requerirEstudiante(): array
+function requerirRol(string $rol): array
 {
     $usuario = usuarioActual();
     if (!$usuario) {
         fallo('Inicia sesión para continuar.', 401);
     }
-    if ($usuario['rol'] !== 'estudiante') {
-        fallo('Esta vista corresponde al estudiante. El panel docente se implementa en otra etapa.', 403);
+    if ($usuario['rol'] !== $rol) {
+        fallo('Tu cuenta no tiene acceso a esta sección.', 403);
     }
     return $usuario;
 }
@@ -72,10 +72,14 @@ function autenticar(array $datos, bool $registro): void
         $visible = $datos['nombre_visible'] ?? $nombre;
         $personaje = $datos['personaje'] ?? 'aventurero';
         if (is_string($visible)) $visible = trim(preg_replace('/\s+/u', ' ', $visible) ?? '');
-        if (!is_string($correo) || strlen($correo) > 180 || !filter_var($correo, FILTER_VALIDATE_EMAIL)
-            || !is_string($visible) || !nombreVisibleValido($visible)
-            || !in_array($personaje, ['aventurero', 'aventurera'], true)) {
-            fallo('Revisa el correo y el nombre para mostrar: usa de 2 a 100 letras, tildes, espacios, apóstrofo o guion, sin números ni emojis.');
+        if (!is_string($visible) || !nombreVisibleValido($visible)) {
+            fallo('El nombre para mostrar admite de 2 a 40 caracteres: letras, espacios, apóstrofo o guion.');
+        }
+        if (!is_string($correo) || strlen($correo) > 180 || !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+            fallo('Escribe un correo válido.');
+        }
+        if (!in_array($personaje, ['aventurero', 'aventurera'], true)) {
+            fallo('Elige uno de los personajes disponibles.');
         }
         try {
             $consulta = $db->prepare("INSERT INTO usuarios (nombre_usuario, correo, password_hash, nombre_visible, personaje, rol) VALUES (?, ?, ?, ?, ?, 'estudiante')");

@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+require_once __DIR__ . '/ayuda_misiones.php';
+
 function guardarIntento(int $idUsuario, array $mision, string $sql, array $resultado): array
 {
     $db = conectarAplicacion();
@@ -8,9 +10,7 @@ function guardarIntento(int $idUsuario, array $mision, string $sql, array $resul
     $logroNuevo = null;
     $db->beginTransaction();
     try {
-        // Una sola operación por estudiante evita premios duplicados por doble clic.
-        $bloqueo = $db->prepare('SELECT id_usuario FROM usuarios WHERE id_usuario=? FOR UPDATE');
-        $bloqueo->execute([$idUsuario]);
+        bloquearProgresoEstudiante($db, $idUsuario);
         $version = $db->prepare("SELECT v.id_version FROM versiones_mision v JOIN misiones m ON m.id_mision=v.id_mision WHERE v.id_version=? AND v.estado_version='publicada' AND m.estado='disponible'");
         $version->execute([$mision['id_version']]);
         if (!$version->fetchColumn()) {
@@ -49,7 +49,10 @@ function guardarIntento(int $idUsuario, array $mision, string $sql, array $resul
                     }
                 }
             }
+        } elseif (in_array($resultado['estado'], ['incorrecto', 'error_sintaxis'], true)) {
+            registrarFalloAyudaMision($db, $idUsuario, $mision);
         }
+        $resultado['ayuda'] = estadoAyudaMision($db, $idUsuario, $mision);
         $db->commit();
     } catch (Throwable $error) {
         $db->rollBack();

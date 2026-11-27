@@ -48,13 +48,27 @@ export function renderLogros(jugador) {
   });
 }
 
-export function iniciarPanelLogros() {
-  // El resumen siempre está visible; el catálogo se abre a petición del estudiante.
+function acercarCatalogo() {
   const panel = $('panel-logros');
-  panel.open = false;
+  if (!panel.getClientRects().length) return;
+  const movimientoReducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('titulo-logros').scrollIntoView({ block: 'start', behavior: movimientoReducido ? 'instant' : 'smooth' });
+}
+
+export function abrirCatalogoLogros() {
+  const panel = $('panel-logros');
+  if (panel.open) acercarCatalogo();
+  else panel.open = true;
+  $('titulo-logros').focus({ preventScroll: true });
+}
+
+export function iniciarPanelLogros() {
+  const panel = $('panel-logros');
+  const acceso = $('ir-a-logros');
+  acceso.onclick = abrirCatalogoLogros;
   panel.addEventListener('toggle', () => {
-    if (panel.open && panel.getClientRects().length) {
-      panel.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
+    $('accion-logros').textContent = panel.open ? 'Ocultar logros' : 'Ver todos los logros';
+    acceso.setAttribute('aria-expanded', String(panel.open));
+    if (panel.open) acercarCatalogo();
   });
 }

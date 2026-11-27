@@ -13,19 +13,24 @@ export const MissionService = {
 
   async abrir(idMision) {
     const dto = await ApiClient.get(`/misiones/${idMision}`);
-    estado.misionActual = new Mission(dto);
-    return estado.misionActual;
+    return new Mission(dto);
   },
 
-  async ejecutar(consulta) {
-    if (!estado.misionActual) throw new Error('No hay misión abierta.');
+  async consultarAyuda(idMision) {
+    const { ayuda } = await ApiClient.get(`/misiones/${idMision}/ayuda`);
+    return ayuda;
+  },
+
+  async ejecutar(consulta, mision = estado.misionActual) {
+    if (!mision) throw new Error('No hay misión abierta.');
     const dto = await ApiClient.post(
-      `/misiones/${estado.misionActual.id_mision}/ejecutar`,
-      { consulta, id_version: estado.misionActual.id_version }
+      `/misiones/${mision.id_mision}/ejecutar`,
+      { consulta, id_version: mision.id_version }
     );
-    const resultado = new AttemptResult(dto);
-    estado.siguienteMisionId = dto.hay_siguiente ? dto.siguiente_mision_id ?? null : null;
-    return resultado;
+    if (estado.misionActual === mision) {
+      estado.siguienteMisionId = dto.hay_siguiente ? dto.siguiente_mision_id ?? null : null;
+    }
+    return new AttemptResult(dto);
   },
 
   // Devuelve la siguiente misión disponible tras completar la actual, si existe.

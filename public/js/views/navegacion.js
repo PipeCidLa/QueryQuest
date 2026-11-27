@@ -5,9 +5,13 @@ import { $, enfocar } from '../utils/dom.js';
 
 export function mostrarVista(vista, idTitulo) {
   document.body.classList.toggle('en-campamento', vista === 'campamento');
+  document.body.classList.toggle('en-constancia', vista === 'constancia');
   const esEntrada = vistasEntrada.includes(vista);
   $('cabecera').hidden = esEntrada;
   $('estadisticas-cabecera').hidden = esEntrada;
+  const esDocente = vista === 'docente';
+  $('xp').hidden = esDocente;
+  $('contador').hidden = esDocente;
   vistas.forEach(nombre => { $('vista-' + nombre).hidden = nombre !== vista; });
   enfocar(idTitulo);
   document.dispatchEvent(new Event('queryquest:vista'));

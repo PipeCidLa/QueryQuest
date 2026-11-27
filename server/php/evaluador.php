@@ -157,10 +157,19 @@ function evaluarConsulta(array $mision, string $sql): array
     }
     try {
         $datos = consultarPractica($limpia);
-        $correcta = count($datos['columnas']) === count($referencia['columnas'])
-            && compararFilas($datos['filas'], $criterio['orden_estricto']) === compararFilas($referencia['filas'], $criterio['orden_estricto']);
+        $columnasCorrectas = count($datos['columnas']) === count($referencia['columnas']);
+        $alias = $criterio['alias_requerido'];
+        $aliasCorrecto = $alias === null || strcasecmp($datos['columnas'][0] ?? '', $alias) === 0;
+        $filasCorrectas = compararFilas($datos['filas'], $criterio['orden_estricto'])
+            === compararFilas($referencia['filas'], $criterio['orden_estricto']);
+        $correcta = $columnasCorrectas && $aliasCorrecto && $filasCorrectas;
+        $mensaje = match (true) {
+            $correcta => '¡Misión completada!',
+            $columnasCorrectas && $filasCorrectas && !$aliasCorrecto => 'El total es correcto. Nombra la columna «' . $alias . '» con AS.',
+            default => explicarResultado($referencia, $datos, $criterio),
+        };
         $resultado = array_merge($datos, ['estado' => $correcta ? 'correcto' : 'incorrecto',
-            'retroalimentacion' => $correcta ? '¡Misión completada!' : explicarResultado($referencia, $datos, $criterio)]);
+            'retroalimentacion' => $mensaje]);
     } catch (LengthException $error) {
         $resultado['estado'] = 'rechazado_seguridad';
         $resultado['retroalimentacion'] = $error->getMessage();
@@ -171,7 +180,7 @@ function evaluarConsulta(array $mision, string $sql): array
             $resultado['retroalimentacion'] = 'La consulta superó el tiempo permitido. Revisa los cruces entre tablas.';
         } elseif (in_array($codigo, [1064,1054,1146,1052,1140,1055,1066,1241,1242,1111], true)) {
             $resultado['estado'] = 'error_sintaxis';
-            $resultado['retroalimentacion'] = explicarErrorSql($error, $limpia);
+            $resultado['retroalimentacion'] = explicarErrorSql($error, $limpia, $referencia['columnas']);
         } elseif (in_array($codigo, [1044,1142,1143], true)) {
             $resultado['estado'] = 'rechazado_seguridad';
             $resultado['retroalimentacion'] = 'La consulta intenta acceder a datos no permitidos.';

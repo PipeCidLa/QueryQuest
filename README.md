@@ -2,8 +2,7 @@
 
 Plataforma de práctica SQL de Carla Rosso y Felipe Cid para PEP801, AIEP Valparaíso.
 El recorrido actual utiliza PHP 8.2, MariaDB 10.4 de XAMPP y JavaScript sin framework.
-La primera región tiene diez misiones publicadas. El alcance previsto es de treinta,
-distribuidas en Inicial, Intermedio y Aplicación.
+El catálogo contiene treinta misiones distribuidas en Inicial, Intermedio y Aplicación.
 
 ## Ejecutar en este computador
 
@@ -28,6 +27,10 @@ ejecutan en una terminal PowerShell situada en esa carpeta.
    - `seed.app.sql`
    - `seed.region_inicial.sql`
    - `actualizacion_pistas_inicial.sql`
+   - `seed.region_intermedia.sql`
+   - `seed.region_aplicacion.sql`
+   - `actualizacion_constancias.sql`
+   - `actualizacion_ayuda_misiones.sql`
 3. Crear las cuentas restringidas y la configuración local una sola vez:
 
    ```powershell
@@ -50,11 +53,25 @@ no repetir la preparación ni borrar las bases.
 ## Después de un pull
 
 Los archivos SQL se comparten por Git; las bases locales y las credenciales no.
-Si ya están cargadas las diez misiones y las pistas actualizadas, basta con iniciar
-el servidor. Para una instalación anterior con solo la primera misión, importar
-`seed.region_inicial.sql` y después `actualizacion_pistas_inicial.sql`.
-Estas cargas conservan el progreso existente. No ejecutar `reset.sh` ni
-`npm run db:reset` sobre la base de trabajo.
+Si ya tienes el nivel Inicial funcionando, importa los SQL que falten en el orden
+de instalación. Si ya tienes las treinta misiones y la constancia, importa solo
+`actualizacion_ayuda_misiones.sql` en phpMyAdmin con la cuenta de administración local.
+Las actualizaciones conservan los usuarios y su progreso.
+
+## Curso local de demostración
+
+Cada persona crea su cuenta de estudiante desde el formulario. Para crear la cuenta
+docente y matricular estudiantes existentes en el curso local, ejecuta desde la raíz:
+
+```powershell
+C:\xampp\php\php.exe server/php/preparar_curso_demo.php alumno_uno alumno_dos
+```
+
+Usa los nombres de usuario de las cuentas que ya existen. El comando crea
+`docente_demo` y `QQ-DEMO` en su primera ejecución. Muestra la contraseña inicial
+una sola vez. Guárdala fuera del repositorio. Puedes ejecutar el mismo comando con
+otro estudiante después de registrarlo. Las matrículas previas y la contraseña
+del docente se conservan.
 
 ## Estructura y responsabilidades
 
@@ -94,20 +111,30 @@ La carpeta `public/js/services/` sí forma parte del frontend actual.
 ## Recorrido implementado
 
 Registro, inicio de sesión con cookie y CSRF, selección de personaje, campamento,
-mapa y diez misiones progresivas en El archivo de Tabularia. Las consultas se
+mapa y treinta misiones progresivas en las tres regiones de Tabularia. Las consultas se
 ejecutan en la base de práctica con una cuenta de solo lectura. El servidor guarda
 intentos y concede 50 XP por misión únicamente en su primera resolución correcta.
 
-El campamento tiene una portada dividida entre bienvenida y fogata, el personaje
-seleccionado junto al fuego y una fila de estadísticas. El mapa se abre debajo de
-su botón. El resumen del logro queda visible y el catálogo completo se despliega
-con «Ver todos los logros». La barra superior del campamento conserva «Cerrar
-sesión» y oculta el nombre y los contadores repetidos. Se mantiene la tipografía.
+El campamento muestra al personaje junto a la fogata. «Jugar misión 01» y
+«Continuar misión» con su número abren el ejercicio disponible. La bandera del
+mapa señala la región y la misión correspondiente. «Logros», junto al botón del
+mapa, abre el catálogo, donde se puede volver a plegar con «Ocultar logros».
 
-Al terminar las diez misiones se guardan 500 XP y el logro El archivo en orden;
-aparece un cierre narrativo una sola vez y se habilita el camino a la segunda
-región. Sus misiones todavía no están publicadas. La sesión y el progreso se
-recuperan al recargar; los ejercicios completados se pueden repetir.
+Cada región entrega un logro y muestra su cierre narrativo al completar sus
+diez misiones. El almacén se habilita al terminar el archivo y la sierra al
+terminar el almacén. Después de 30 misiones y tres logros, se habilita la constancia.
+La sesión y el progreso se conservan al recargar. Repetir una misión completada
+permite practicar sin volver a sumar XP.
+
+El registro admite un nombre visible de 2 a 40 caracteres Unicode, con espacios,
+apóstrofos o guiones. El nombre de usuario y el acceso de cuentas existentes
+conservan sus reglas.
+
+El reloj de ayuda parte al abrir por primera vez una versión pendiente de la
+misión y se conserva al recargar o volver a entrar. A los diez minutos o al décimo
+intento incorrecto o con error de sintaxis, PHP habilita una pista complementaria.
+El aviso se puede cerrar o volver a abrir y la práctica continúa. El límite de
+ejecución SQL y el límite de frecuencia siguen siendo independientes.
 
 El bosque usa un parallax suave y algunas tarjetas aparecen al desplazarse.
 Ambos efectos respetan la preferencia de movimiento reducido. No se animan los
@@ -141,11 +168,12 @@ alcance de las pruebas ejecutadas se registran en `server/php/tests/RESULTADOS.t
 
 ## Pendientes
 
-Publicar las otras veinte misiones, implementar el panel docente, la recuperación
-por correo, la constancia final y preparar el despliegue. El historial de intentos
-ya se guarda; su pantalla de consulta docente sigue pendiente.
-Mantener el mapa siempre visible y ampliar la cantidad de ejercicios son ideas
-para conversar con Felipe; no forman parte de este cambio.
+El estudiante puede consultar sus intentos y obtener la constancia imprimible
+después de completar el recorrido y conseguir los tres logros. El docente puede
+ver el progreso y los intentos de los estudiantes matriculados en su curso.
+
+Quedan pendientes la recuperación por correo, la edición y publicación de
+versiones desde el panel docente y la preparación del despliegue definitivo.
 
 El servidor integrado está limitado a `127.0.0.1` y se utiliza para desarrollo.
 Para Apache, la raíz del sitio debe ser `public/` con la reescritura de `.htaccess`

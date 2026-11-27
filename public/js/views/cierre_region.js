@@ -1,15 +1,15 @@
 import { $ } from '../utils/dom.js';
 import { estado } from '../state/GameState.js';
 import { mostrarVista, abrirMapa } from './navegacion.js';
+import { abrirCatalogoLogros } from './logros.js';
 
 export function iniciarCierreRegion() {
   $('cerrar-cierre').onclick = () => $('cierre-region').close();
   $('cierre-campamento').onclick = () => {
     $('cierre-region').close();
-    $('panel-logros').open = true;
     abrirMapa(false);
-    mostrarVista('campamento', 'titulo-logros');
-    $('panel-logros').scrollIntoView({ block: 'nearest' });
+    mostrarVista('campamento');
+    abrirCatalogoLogros();
   };
   $('cierre-continuar').onclick = () => {
     $('cierre-region').close();
@@ -21,9 +21,15 @@ export function iniciarCierreRegion() {
 export function mostrarCierreRegion(resultado) {
   if (!resultado.logro_nuevo) return;
   $('cierre-titulo').textContent = resultado.logro_nuevo.nombre;
-  $('cierre-historia').textContent = 'Mara revisa la lista y cierra el códice. Ya están identificadas las personas que pueden reconocer la marca de la piedra. Antes de subir a Vetatabla, queda revisar las provisiones con Elia en el almacén del paso.';
-  $('cierre-resumen').textContent = `10 misiones completadas · ${estado.progreso.xp_total} XP acumulados`;
-  const siguiente = estado.regiones.find(region => region.orden === 2);
+  const orden = Math.ceil(estado.misionActual.numero_orden / 10);
+  const cierres = {
+    1: 'Mara revisa la lista y cierra el códice. Ya saben quién puede leer la marca de cantera. Elia les espera en el almacén del paso.',
+    2: 'Elia revisa el inventario. La cuadrilla reúne las provisiones y parte a Vetatabla para revisar el registro de piedras con Darío.',
+    3: 'Darío presenta la marca recuperada al guardián. Con el códice corregido, la compuerta vuelve a abrirse y el agua regresa a los canales de Tabularia.',
+  };
+  $('cierre-historia').textContent = cierres[orden];
+  $('cierre-resumen').textContent = `${estado.progreso.misiones_completadas} misiones completadas · ${estado.progreso.xp_total} XP acumulados`;
+  const siguiente = estado.regiones.find(region => region.orden === orden + 1);
   $('cierre-continuar').hidden = !siguiente?.desbloqueada || !siguiente.misiones.length;
   $('cierre-region').showModal();
 }

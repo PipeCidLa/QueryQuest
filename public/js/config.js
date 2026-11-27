@@ -2,7 +2,7 @@
 
 export const API_BASE = '/api';
 
-export const vistas = ['menu', 'personaje', 'campamento', 'mision'];
+export const vistas = ['menu', 'personaje', 'campamento', 'mision', 'docente', 'historial', 'constancia'];
 export const vistasEntrada = ['menu', 'personaje'];
 
 // El campo `codigo` coincide con el ENUM usuarios.personaje de la BD.

@@ -8,6 +8,8 @@ require_once __DIR__ . '/sesion.php';
 require_once __DIR__ . '/catalogo.php';
 require_once __DIR__ . '/evaluador.php';
 require_once __DIR__ . '/intentos.php';
+require_once __DIR__ . '/seguimiento.php';
+require_once __DIR__ . '/constancias.php';
 
 try {
     iniciarSesionWeb();
@@ -30,10 +32,55 @@ try {
         responder(['ok' => true, 'csrf_token' => $_SESSION['csrf']]);
     }
 
-    $usuario = requerirEstudiante();
+    if ($metodo === 'GET' && $ruta === '/api/docente/cursos') {
+        $docente = requerirRol('docente');
+        responder(['cursos' => cursosDocente((int) $docente['id_usuario'])]);
+    }
+    if ($metodo === 'GET' && preg_match(
+        '~\A/api/docente/cursos/([1-9][0-9]*)/estudiantes(?:/([1-9][0-9]*)/(historial|resumen))?\z~',
+        $ruta,
+        $seguimiento
+    )) {
+        $docente = requerirRol('docente');
+        $idDocente = (int) $docente['id_usuario'];
+        $idCurso = filter_var($seguimiento[1], FILTER_VALIDATE_INT);
+        if (!$idCurso) {
+            fallo('El curso no está disponible para tu cuenta.', 404);
+        }
+        if (!isset($seguimiento[2])) {
+            responder(estudiantesDocente($idDocente, $idCurso));
+        }
+        $idEstudiante = filter_var($seguimiento[2], FILTER_VALIDATE_INT);
+        if (!$idEstudiante) {
+            fallo('El estudiante no está disponible en este curso.', 404);
+        }
+        $estudiante = estudianteDelCurso($idDocente, $idCurso, $idEstudiante);
+        if ($seguimiento[3] === 'resumen') {
+            responder(['estudiante' => $estudiante] + resumenHistorialDocente($idDocente, $idCurso, $idEstudiante));
+        }
+        $idMision = null;
+        if (isset($_GET['mision'])) {
+            $idMision = filter_var($_GET['mision'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+            if (!$idMision) {
+                fallo('La misión del historial no es válida.', 422);
+            }
+        }
+        $historial = consultarHistorial($idEstudiante, cursorHistorial(), [
+            'id_curso' => $idCurso, 'id_docente' => $idDocente,
+        ], $idMision);
+        responder(['estudiante' => $estudiante] + $historial);
+    }
+
+    $usuario = requerirRol('estudiante');
     $idUsuario = (int) $usuario['id_usuario'];
+    if ($metodo === 'GET' && $ruta === '/api/historial') {
+        responder(consultarHistorial($idUsuario, cursorHistorial()));
+    }
     if ($metodo === 'GET' && $ruta === '/api/regiones') {
         responder(regionesConMisiones($idUsuario));
+    }
+    if ($metodo === 'POST' && $ruta === '/api/constancia') {
+        responder(emitirConstancia($usuario));
     }
     if ($metodo === 'GET' && $ruta === '/api/progreso') {
         responder(progresoUsuario($usuario));
@@ -48,24 +95,23 @@ try {
         $consulta->execute([$personaje, $idUsuario]);
         responder(['usuario' => usuarioActual()]);
     }
-    if (preg_match('~\A/api/misiones/([1-9][0-9]*)(/ejecutar)?\z~', $ruta, $coincidencia)) {
+    if (preg_match('~\A/api/misiones/([1-9][0-9]*)(?:/(ejecutar|ayuda))?\z~', $ruta, $coincidencia)) {
         $idMision = filter_var($coincidencia[1], FILTER_VALIDATE_INT);
         if (!$idMision) {
             fallo('Identificador de misión no válido.', 404);
         }
+        $accion = $coincidencia[2] ?? '';
         $mision = obtenerMision($idUsuario, $idMision);
-        if ($metodo === 'GET' && !isset($coincidencia[2])) {
+        if ($metodo === 'GET' && $accion === 'ayuda') {
+            responder(['ayuda' => estadoAyudaMision(conectarAplicacion(), $idUsuario, $mision)]);
+        }
+        if ($metodo === 'GET' && $accion === '') {
             unset($mision['solucion_referencia']);
-            $mision['tablas'] = [];
-            if ($mision['numero_orden'] >= 1 && $mision['numero_orden'] <= 10) {
-                $columnas = conectarPractica()->query('SHOW COLUMNS FROM habitantes')->fetchAll();
-                $mision['tablas'][] = ['nombre' => 'habitantes', 'columnas' => array_map(
-                    fn(array $c): array => [$c['Field'], $c['Type'], $c['Null'] === 'YES' ? 'Sí' : 'No'], $columnas
-                )];
-            }
+            $mision['tablas'] = esquemaDeMision((int) $mision['numero_orden']);
+            $mision['ayuda'] = iniciarAyudaMision(conectarAplicacion(), $idUsuario, $mision);
             responder($mision);
         }
-        if ($metodo === 'POST' && isset($coincidencia[2])) {
+        if ($metodo === 'POST' && $accion === 'ejecutar') {
             limitarPeticiones('ejecucion:' . $idUsuario, 30, 60);
             $datos = leerJson();
             $sql = $datos['consulta'] ?? null;

@@ -8,6 +8,7 @@
   <title>QueryQuest · Campamento SQL</title>
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/medieval.css">
+  <link rel="stylesheet" href="css/seguimiento.css">
 </head>
 <body>
 
@@ -51,8 +52,8 @@
       <div id="campos-registro" hidden>
         <div class="campo-nombre">
           <label for="nombre-visible">Nombre para mostrar</label>
-          <input id="nombre-visible" type="text" minlength="2" maxlength="100"
-                 placeholder="De 2 a 100 letras" autocomplete="nickname"
+          <input id="nombre-visible" type="text" minlength="2"
+                 placeholder="De 2 a 40 caracteres" autocomplete="nickname"
                  aria-describedby="mensaje-auth">
         </div>
         <div class="campo-nombre">
@@ -108,7 +109,10 @@
               <strong id="jugador-campamento">Estudiante</strong>
               <small id="personaje-campamento">Aventurero</small>
             </div>
-            <button id="continuar-aventura" class="boton boton--principal" type="button" aria-describedby="proxima-aventura">⚑ Comenzar aventura</button>
+            <button id="continuar-aventura" class="boton boton--principal" type="button" aria-describedby="proxima-aventura">⚑ Jugar misión 01</button>
+            <button id="abrir-historial-propio" class="boton" type="button">Ver mis intentos</button>
+            <button id="abrir-constancia" class="boton" type="button" hidden>Ver constancia</button>
+            <p id="constancia-error" role="status"></p>
             <button id="volver-menu" class="enlace-menu" type="button">← Menú principal</button>
           </div>
           <div class="campamento-escena" role="group" aria-label="Tu personaje junto a la fogata">
@@ -136,7 +140,10 @@
             <p id="proxima-aventura">Cargando…</p>
             <p id="estado-aventura" class="texto-menor" hidden></p>
           </div>
-          <button id="alternar-mapa" class="boton" aria-controls="vista-mapa" aria-expanded="false">◈ Abrir mapa</button>
+          <div class="acciones-ruta">
+            <button id="alternar-mapa" class="boton" type="button" aria-controls="vista-mapa" aria-expanded="false">◈ Abrir mapa</button>
+            <button id="ir-a-logros" class="boton" type="button" aria-controls="panel-logros" aria-expanded="false">Logros</button>
+          </div>
         </section>
 
         <!-- Mapa desplegable -->
@@ -145,7 +152,7 @@
             <div>
               <div class="sobretitulo">Ruta de práctica</div>
               <h2 id="titulo-mapa" tabindex="-1">Los caminos de Tabularia</h2>
-              <p class="texto-menor mapa-ayuda">Elige una región. Cada misión completada abre la siguiente.</p>
+              <p id="ayuda-mapa" class="texto-menor mapa-ayuda">Selecciona la región con la bandera para ver sus misiones. Cada misión completada abre la siguiente.</p>
             </div>
 
             <div class="mapa-jugador">
@@ -181,8 +188,9 @@
               <div><div class="sobretitulo" id="etiqueta-ultimo-logro">Tu próximo logro</div><h2 id="nombre-ultimo-logro">El archivo en orden</h2><p id="detalle-ultimo-logro" class="texto-menor">Completa las diez misiones del archivo de Tabularia.</p></div>
             </div>
           <details id="panel-logros" class="campamento-logros">
-            <summary class="logros-cabecera">
-              <span id="titulo-logros" tabindex="-1">Ver todos los logros</span>
+            <summary id="titulo-logros" class="logros-cabecera">
+              <span class="logros-indicador" aria-hidden="true"></span>
+              <span id="accion-logros">Ver todos los logros</span>
               <span id="contador-logros" class="texto-menor">0 / 3 obtenidos</span>
             </summary>
             <div id="lista-logros" class="logros-grid"></div>
@@ -191,6 +199,89 @@
         </div>
 
       </div>
+
+      <section id="vista-docente" class="docente" hidden aria-labelledby="titulo-docente">
+        <div class="docente-portada panel marco-medieval">
+          <div class="docente-ilustracion" aria-hidden="true"></div>
+          <div class="docente-sello" aria-hidden="true">
+            <img class="sprite" src="assets/logros/archivo.svg" alt="" width="40" height="48">
+          </div>
+          <div class="docente-identidad">
+            <h1 id="titulo-docente" tabindex="-1">Panel docente</h1>
+            <p id="nombre-docente"></p>
+          </div>
+        </div>
+
+        <div id="selector-cursos-docente" class="panel docente-curso" hidden>
+          <div class="docente-curso-campo">
+            <label for="curso-docente">Curso</label>
+            <select id="curso-docente"></select>
+          </div>
+          <dl id="resumen-curso-docente" class="docente-resumen" hidden>
+            <div><dt>Estudiantes</dt><dd id="total-estudiantes-docente"></dd></div>
+            <div><dt>Avance promedio</dt><dd id="avance-curso-docente"></dd></div>
+          </dl>
+          <button id="actualizar-docente" class="boton" type="button">Actualizar</button>
+        </div>
+
+        <div class="docente-distribucion">
+          <section class="panel docente-seccion" aria-labelledby="titulo-estudiantes-docente">
+            <div class="docente-seccion-titulo">
+              <span class="docente-marca" aria-hidden="true">◆</span>
+              <h2 id="titulo-estudiantes-docente">Estudiantes</h2>
+            </div>
+            <p id="estado-docente" class="docente-mensaje" role="status"></p>
+            <button id="reintentar-docente" class="boton docente-reintentar" type="button" hidden>Volver a intentar</button>
+            <div id="lista-estudiantes-docente"></div>
+          </section>
+
+          <section class="panel docente-seccion docente-historial" aria-labelledby="titulo-historial-docente">
+            <div class="docente-seccion-titulo">
+              <span class="docente-marca" aria-hidden="true">◆</span>
+              <h2 id="titulo-historial-docente" tabindex="-1">Historial de intentos</h2>
+            </div>
+            <div id="guia-historial-docente" class="docente-historial-vacio">
+              <img class="sprite" src="assets/logros/archivo.svg" alt="" width="38" height="46">
+              <p>Selecciona un estudiante para ver sus intentos.</p>
+            </div>
+            <div id="historial-docente" hidden>
+              <p id="estado-historial-docente" class="docente-mensaje" role="status"></p>
+              <button id="reintentar-historial-docente" class="boton docente-reintentar" type="button" hidden>Volver a intentar</button>
+              <div id="regiones-historial-docente" class="docente-regiones" role="group" aria-label="Región del historial" hidden></div>
+              <section id="region-historial-docente" class="docente-region-historial" aria-labelledby="nombre-region-historial" hidden>
+                <div class="docente-region-titulo">
+                  <h3 id="nombre-region-historial"></h3>
+                  <p id="avance-region-historial" class="texto-menor"></p>
+                </div>
+                <p id="region-sin-intentos" class="docente-mensaje" hidden>Todavía no hay intentos en esta región.</p>
+                <div id="misiones-historial-docente" class="docente-misiones" role="region" aria-label="Misiones con intentos" tabindex="0"></div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="vista-historial" class="panel seguimiento" hidden aria-labelledby="titulo-historial-propio">
+        <button id="volver-historial-propio" class="boton" type="button">Volver al campamento</button>
+        <h1 id="titulo-historial-propio" tabindex="-1">Mis intentos</h1>
+        <p id="estado-historial-propio" role="status"></p>
+        <div id="intentos-propio" class="seguimiento-intentos"></div>
+        <button id="siguiente-historial-propio" class="boton" type="button" hidden>Ver intentos anteriores</button>
+      </section>
+
+      <section id="vista-constancia" class="panel seguimiento constancia" hidden aria-labelledby="titulo-constancia">
+        <div class="constancia-acciones">
+          <button id="volver-constancia" class="boton" type="button">Volver al campamento</button>
+          <button id="imprimir-constancia" class="boton boton--principal" type="button">Imprimir o guardar PDF</button>
+        </div>
+        <p>QueryQuest · La compuerta de Tabularia</p>
+        <h1 id="titulo-constancia" tabindex="-1">Constancia de finalización</h1>
+        <h2 id="constancia-nombre"></h2>
+        <p id="constancia-resumen"></p>
+        <h3>Logros obtenidos</h3>
+        <ul id="constancia-logros"></ul>
+        <p id="constancia-fecha"></p>
+      </section>
 
       <!-- Pantalla 4: misión -->
       <div id="vista-mision" hidden>
@@ -217,6 +308,7 @@
             <button class="boton" id="pista" aria-controls="texto-pista" aria-expanded="false">Ver pista</button>
             <p id="texto-pista" class="pista" hidden></p>
             <button id="ver-ayuda-inicial" class="enlace-menu" type="button" hidden>Volver a ver la ayuda</button>
+            <button id="ver-ayuda-complementaria" class="boton" type="button" aria-haspopup="dialog" aria-controls="ayuda-complementaria" hidden>Ver ayuda complementaria</button>
           </aside>
 
           <!-- Editor SQL -->
@@ -286,6 +378,17 @@
       <li><strong>Pulsa Ejecutar</strong> para ver el resultado y la retroalimentación.</li>
     </ol>
     <button id="entendido-bienvenida-mision" class="boton boton-pergamino" type="button">Entendido · Abrir el editor →</button>
+  </dialog>
+
+  <dialog id="ayuda-complementaria" class="pergamino-inicial pergamino-complementario" aria-labelledby="titulo-ayuda-complementaria" aria-describedby="orientacion-ayuda-complementaria">
+    <button id="cerrar-ayuda-complementaria" class="cerrar-pergamino" type="button" aria-label="Cerrar ayuda complementaria">×</button>
+    <h2 id="titulo-ayuda-complementaria">Una pista para avanzar</h2>
+    <p id="orientacion-ayuda-complementaria">Puedes seguir practicando a tu ritmo. Revisa la pista de la misión o pide orientación a tu docente si la necesitas.</p>
+    <p id="pista-complementaria" class="encargo-pergamino" hidden></p>
+    <div class="acciones-ayuda-complementaria">
+      <button id="seguir-practicando" class="boton boton-pergamino" type="button" autofocus>Seguir practicando</button>
+      <button id="abrir-pista-desde-ayuda" class="boton boton-pergamino" type="button">Ver pista de la misión</button>
+    </div>
   </dialog>
 
   <!-- Inicio de los módulos de la interfaz -->

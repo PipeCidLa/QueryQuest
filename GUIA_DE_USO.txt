@@ -8,35 +8,51 @@ INICIO
    Ctrl+C detiene el servidor. No usar Live Server ni abrir el HTML directamente.
 
 La instalación completa para otro computador está en README.md. Después de un
-pull, conservar .env.php-local y la base existente. No ejecutar reset.sh ni
-repetir setup_local.php si ya están creadas las cuentas y la configuración.
+pull, conservar .env.php-local y la base existente. Si ya están cargadas las
+treinta misiones y la constancia, importar actualizacion_ayuda_misiones.sql.
+Si ya existen las cuentas y la configuración, conservar setup_local.php para
+una instalación nueva. reset.sh elimina las bases locales.
 
 RECORRIDO PARA PRESENTAR
 - Crear cuenta: usuario, contraseña, nombre para mostrar y correo. Luego elegir
   personaje y entrar al campamento. Una cuenta existente entra con usuario y clave.
 - En el campamento, la bienvenida queda junto al bosque y el personaje aparece
   al lado de la fogata. El resumen de nivel, XP y misiones está en una fila.
-- El mapa aparece al entrar. Seleccionar El archivo de Tabularia y abrir la misión
-  disponible, o usar Comenzar aventura / Continuar misión para entrar directamente.
-- Leer la consigna, consultar la estructura de habitantes y abrir la pista si hace
+- «Jugar misión 01» abre el primer ejercicio. Con avance, el botón muestra el
+  número de la siguiente misión. En el mapa, pulsar la región marcada con la
+  bandera abre su lista de misiones.
+- Leer la consigna, consultar la estructura de las tablas de la misión y abrir la pista si hace
   falta. El editor acepta Ctrl+Enter o el botón Ejecutar.
 - El resultado aparece al ejecutar. Limpiar vacía el editor y oculta el resultado.
+- La ayuda complementaria aparece al cumplirse diez minutos desde la primera
+  apertura de la misión o al décimo fallo por respuesta incorrecta o error de
+  sintaxis. Se puede leer, cerrar y volver a abrir sin perder el avance.
 - Una respuesta correcta entrega 50 XP solo la primera vez y abre la misión
   siguiente. Los ejercicios completados se pueden repetir.
 - Al terminar las diez misiones aparece el cierre de historia con la insignia.
   Se cierra con Escape o Volver al campamento. No se repite al volver a resolver.
-- El campamento muestra el último logro y permite abrir Ver todos los logros.
-  El mapa se despliega debajo de su botón y antes de los logros.
+- El botón «Logros», junto al mapa, abre el catálogo. «Ocultar logros» lo pliega.
+  En móvil, las tres tarjetas se recorren con el desplazamiento de la página.
 - La primera región suma 500 XP. Recargar o volver a entrar conserva el personaje,
-  las misiones, los puntos y el logro. El camino al almacén queda abierto, con
-  un aviso de que sus misiones se publicarán después.
+  las misiones, los puntos y el logro. El mapa abre el almacén y, al cerrar esa
+  región, la sierra. Completar las 30 misiones otorga 1.500 XP y habilita la
+  constancia cuando se reúnen los tres logros.
+- Ver mis intentos abre el historial de la cuenta desde el Campamento.
+
+DEMO DOCENTE
+- Iniciar sesión con docente_demo y elegir el curso de demostración.
+- Ver historial abre los intentos de un estudiante matriculado. Cada intento
+  muestra la misión, su versión, la fecha, el estado y la consulta enviada.
+- Para que un estudiante recién creado aparezca en el panel, matricularlo por
+  su nombre de usuario con preparar_curso_demo.php y pulsar Actualizar.
 
 VALIDACIONES PARA REVISAR
 - Campos vacíos y credenciales incorrectas: mensaje junto al formulario.
 - Usuario nuevo: 3 a 15 caracteres; empieza con letra sin tilde y termina con letra
   o número. Admite letras, números, punto, guion y guion bajo, sin separadores
   consecutivos, espacios ni emojis. Las cuentas anteriores conservan su acceso.
-- Nombre visible: 2 a 100 letras; admite tildes, espacios, apóstrofo y guion.
+- Nombre visible de 2 a 40 caracteres en registros nuevos. Admite letras
+  Unicode, espacios, apóstrofos y guiones. Las cuentas anteriores pueden entrar.
 - Contraseña: la regla técnica actual admite de 6 a 72 bytes; en el registro se
   rechazan claves compuestas solo por espacios. PHP vuelve a validar los campos.
 - Editor vacío: mensaje visible sin registrar un intento SQL.
@@ -97,8 +113,7 @@ SI NO ABRE
 - El parallax y las entradas al bajar se desactivan con movimiento reducido.
 
 SIGUIENTE ETAPA
-Faltan veinte misiones, panel docente, recuperación por correo, constancia y
-despliegue definitivo. El historial ya se guarda, pero falta su vista docente.
+Pendientes de este avance: recuperación por correo, edición de misiones desde el panel y despliegue definitivo.
 La decisión de dejar el mapa abierto y la propuesta de misiones adicionales
 se conversarán con Felipe; esta versión mantiene el mapa desplegable.
 
@@ -108,5 +123,4 @@ PRESENTACIÓN MEDIEVAL Y COORDINACIÓN
 - La banderita indica la región y la misión disponibles. El mapa puede ocultarse.
 - La introducción de la misión 01 explica las tablas debajo del editor y las pistas.
   Su cierre se recuerda por cuenta en ese navegador; no modifica progreso ni XP.
-- El trabajo de Felipe y las decisiones pendientes están en TRABAJO_EN_EQUIPO.md.
-- Esta actualización visual no necesita importar SQL ni repetir setup_local.php.
+- El trabajo de Felipe y las decisiones del equipo están en TRABAJO_EN_EQUIPO.md.

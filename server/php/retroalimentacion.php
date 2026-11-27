@@ -28,13 +28,13 @@ function ocultarTextosSql(string $sql): string
     return $salida;
 }
 
-function explicarErrorSql(PDOException $error, string $sql): string
+function explicarErrorSql(PDOException $error, string $sql, array $columnasEsperadas = []): string
 {
     $codigo = (int) ($error->errorInfo[1] ?? 0);
     $detalle = (string) ($error->errorInfo[2] ?? '');
     if ($codigo === 1054 && preg_match("/Unknown column '([a-zA-Z0-9_.]+)'/i", $detalle, $m)) {
         $nombre = mb_substr($m[1], 0, 80);
-        $sugerencia = sugerirNombre($nombre, ['id','nombre','profesion','experiencia']);
+        $sugerencia = sugerirNombre($nombre, array_values(array_unique(array_merge($columnasEsperadas, ['id', 'nombre', 'profesion', 'experiencia']))));
         return 'No existe la columna «' . $nombre . '».'
             . ($sugerencia ? ' ¿Quisiste escribir «' . $sugerencia . '»?' : '')
             . ' Revisa la estructura de la tabla del ejercicio.';

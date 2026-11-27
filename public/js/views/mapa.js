@@ -47,6 +47,9 @@ export function renderMapa(abrirMision) {
   ruta.replaceChildren();
   const siguienteRegion = estado.regiones.find(region => region.misiones.some(mision => mision.estado_usuario === 'disponible'))
     ?? estado.regiones.find(region => region.desbloqueada && region.completadas < 10);
+  $('ayuda-mapa').textContent = siguienteRegion
+    ? 'Selecciona la región con la bandera para ver sus misiones. Cada misión completada abre la siguiente.'
+    : 'Selecciona una región para volver a practicar sus misiones.';
   estado.regiones.forEach(region => {
     const grupo = document.createElement('div');
     grupo.className = 'grupo';

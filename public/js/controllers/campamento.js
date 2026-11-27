@@ -10,12 +10,18 @@ import { MissionService } from '../services/MissionService.js';
 import { ProgressService } from '../services/ProgressService.js';
 import { registrarAbrirMision } from './entrada.js';
 
-async function abrirMision(idMision) {
+let solicitudMision = 0;
+
+export async function abrirMision(idMision, mostrarError = error => alert(error.message)) {
+  const solicitud = ++solicitudMision;
+  const usuario = estado.usuario;
   try {
     const mision = await MissionService.abrir(idMision);
+    if (solicitud !== solicitudMision || usuario !== estado.usuario) return;
+    estado.misionActual = mision;
     pintarMisionEnPantalla(mision);
   } catch (e) {
-    alert(e.message);
+    if (solicitud === solicitudMision && usuario === estado.usuario) mostrarError(e);
   }
 }
 
@@ -32,6 +38,7 @@ export async function refrescarMapaYHeader() {
 
 export function initCampamento() {
   registrarAbrirMision(abrirMision);
+  document.addEventListener('queryquest:vista', () => { solicitudMision++; });
 
   $('continuar-aventura').onclick = () => {
     const misiones = estado.regiones.flatMap(region => region.misiones);

@@ -147,6 +147,9 @@
 .origen-pergamino { text-align: center; color: #73513c; font-size: 12px; letter-spacing: 1px; }
 .encargo-pergamino { border-left: 3px solid #98663e; padding-left: 13px; }
 .pergamino-inicial .boton-pergamino { display: block; margin: 24px auto 0; color: #fff0ce; background: #49304f; border: 1px solid #6d4764; box-shadow: 0 3px #ab8559; }
+.acciones-ayuda-complementaria { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+.acciones-ayuda-complementaria .boton-pergamino { margin: 0; }
+#ver-ayuda-complementaria { margin-top: 12px; }
 
 @media (max-width: 700px) {
   .mapa .mapa-escena { aspect-ratio: auto; height: 510px; }

@@ -104,3 +104,26 @@ ACTUALIZACION VISUAL MEDIEVAL — 21 DE NOVIEMBRE DE 2026
 Material de coordinacion: TRABAJO_EN_EQUIPO.md. Los diagramas enviados al profesor
 no se modificaron. El limite de intentos por mision y las pistas adicionales
 siguen pendientes de decision; no se incorporaron como parte del cambio visual.
+
+
+AYUDA POR MISIÓN Y RECORRIDO COMPLETO
+Fecha: 25 de noviembre de 2026.
+Entorno: PHP, MariaDB 10.4.28 de XAMPP y Chromium local.
+
+- MariaDB confirmó 30 misiones publicadas, diez por región, y Abierta/Cerrada en rutas.
+- check_connections.php verificó ambos esquemas, la lectura de práctica y los permisos separados.
+- retroalimentacion_tests.php volvió a pasar con el catálogo y la base local.
+- Registro: nombre de 40 caracteres Unicode admitido; 41 rechazado por interfaz y PHP.
+  Se comprobó el acceso de una cuenta anterior con un nombre visible de 60 caracteres.
+- Cadena de ayuda: no se entrega la pista en los primeros nueve fallos. Error de sintaxis
+  e incorrecto cuentan. Un envío vacío no suma. El reloj se conserva al abrir de nuevo.
+  La ventana se abrió por diez fallos, por tiempo y se comprobó la respuesta con ambos
+  umbrales. Para probar el reloj se adelantó el tiempo transcurrido solo en cuentas temporales.
+  Se pudo cerrar, volver a abrir, seguir practicando y completar la misión.
+- Campamento: botón con número, bandera, panel de logros y su estado comprobados con
+  teclado en escritorio y a 390 px, sin desbordamiento horizontal.
+- Una cuenta nueva completó desde el navegador las 30 misiones, abrió las dos regiones
+  siguientes, acumuló 1.500 XP y recibió los tres logros. Se verificaron el historial,
+  la constancia con fecha estable y el progreso después de recargar.
+- Al repetir la misión 30 se mantuvieron los 1.500 XP y los tres logros.
+- La prueba retiró sus cinco cuentas temporales al terminar.

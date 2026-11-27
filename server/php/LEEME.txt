@@ -1,7 +1,7 @@
 QUERYQUEST - CONEXIONES PHP
 
-Estos archivos preparan la conexión y los permisos. La primera región ya se
-ejecuta desde el frontend mediante las rutas de api.php. Consulta GUIA_DE_USO.txt
+Estos archivos preparan la conexión y los permisos. Las tres regiones se
+ejecutan desde el frontend mediante las rutas de api.php. Consulta GUIA_DE_USO.txt
 en la raíz para iniciar el avance funcional. No se instala ninguna dependencia PHP.
 
 Archivos de server/php:
@@ -13,6 +13,10 @@ Archivos de server/php:
 - criterios.php: criterio admitido para cada misión y versión publicada.
 - retroalimentacion.php: mensajes sobre errores de SQL y resultados incorrectos.
 - intentos.php: transacción de intentos, puntos y logros.
+- ayuda_misiones.php: reloj, fallos y pistas complementarias por versión.
+- seguimiento.php: cursos, estudiantes matriculados e historial paginado.
+- constancias.php: emisión de la constancia al completar misiones y logros.
+- preparar_curso_demo.php: cuenta docente y matrícula local por nombre de usuario.
 - config.php y conexiones.php: configuración local y conexiones PDO separadas.
 - router.php: sirve public/ y envía /api/ a api.php en el servidor integrado.
 - setup_local.php: crea las cuentas de base de datos y sus claves locales.
@@ -28,11 +32,25 @@ GET   /api/regiones
 GET   /api/progreso
 PATCH /api/usuarios/me
 GET   /api/misiones/{id}
+GET   /api/misiones/{id}/ayuda
 POST  /api/misiones/{id}/ejecutar
+GET   /api/historial
+POST  /api/constancia
+GET   /api/docente/cursos
+GET   /api/docente/cursos/{id}/estudiantes
+GET   /api/docente/cursos/{id}/estudiantes/{idEstudiante}/historial
 
 La sesión entrega el token CSRF. Las peticiones que cambian datos lo envían en
 X-CSRF-Token. Las rutas de regiones, progreso, perfil y misiones requieren una
-cuenta activa de estudiante. El panel docente sigue pendiente.
+cuenta activa de estudiante. Las rutas docentes comprueban el rol y la
+matrícula del estudiante en un curso asignado a esa cuenta.
+
+Al abrir una misión pendiente, PHP registra el inicio por estudiante y versión.
+El detalle de misión, la consulta de ayuda y la respuesta de ejecución incluyen
+el estado de la ayuda. La pista se envía al cumplir diez minutos o acumular diez
+respuestas incorrectas o con error de sintaxis. Los fallos se guardan en la
+misma transacción del intento. Las misiones completadas mantienen la práctica
+libre y desactivan el reloj. La tabla requiere actualizacion_ayuda_misiones.sql.
 
 Preparación en el computador de Felipe:
 1. Iniciar el servidor MySQL/MariaDB de XAMPP.
@@ -76,10 +94,9 @@ Comprueba además una escritura de aplicación dentro de una transacción que
 se revierte. No deja cuentas, progreso ni intentos de prueba. Puede avanzar el
 contador AUTO_INCREMENT; los identificadores no tienen que ser consecutivos.
 
-El evaluador de las misiones 01 a 10, las sesiones y las rutas PHP están conectados.
-Las otras 20 misiones, el panel docente, la recuperación por correo y la
-constancia se implementarán en etapas posteriores. Los permisos de lectura
-se complementan con la validación y los límites de evaluador.php.
+El evaluador cubre las treinta misiones. Los permisos de lectura se complementan
+con la validación y los límites de evaluador.php. La recuperación por correo y
+la edición de misiones desde el panel siguen planificadas.
 
 Prueba completa del nivel Inicial y sus mensajes:
 C:\xampp\php\php.exe server/php/tests/retroalimentacion_tests.php

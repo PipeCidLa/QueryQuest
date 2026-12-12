@@ -8,13 +8,19 @@ function iniciarSesionWeb(): void
 {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
+    $directorioLocal = getenv('QUERYQUEST_SESSION_DIR');
+    if ($directorioLocal !== false && $directorioLocal !== '') {
+        session_save_path($directorioLocal);
+    }
     session_name('qq_php_session');
     session_set_cookie_params([
         'lifetime' => 0, 'path' => '/', 'httponly' => true,
         'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
         'samesite' => 'Lax',
     ]);
-    session_start();
+    if (!session_start()) {
+        fallo('No se pudo iniciar la sesión local de QueryQuest. Revisa el registro de PHP.', 503);
+    }
     if (isset($_SESSION['vence']) && time() >= $_SESSION['vence']) {
         $_SESSION = [];
         session_regenerate_id(true);
@@ -53,7 +59,10 @@ function comprobarCsrf(): void
 {
     $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if (!$token || !hash_equals($_SESSION['csrf'], $token)) {
-        fallo('La sesión de la página cambió. Recarga e intenta nuevamente.', 403);
+        responder([
+            'error' => 'La sesión de la página cambió. Recarga e intenta nuevamente.',
+            'codigo' => 'csrf_desactualizado',
+        ], 403);
     }
 }
 

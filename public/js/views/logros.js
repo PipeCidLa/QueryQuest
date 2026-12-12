@@ -1,5 +1,17 @@
 import { $ } from '../utils/dom.js';
 
+const INSIGNIAS = new Map([
+  ['El archivo en orden', 'archivo'],
+  ['Provisiones listas', 'provisiones'],
+  ['El cauce recuperado', 'cauce'],
+]);
+
+export function actualizarInsignia(imagen, nombre) {
+  const recurso = INSIGNIAS.get(nombre);
+  imagen.hidden = !recurso;
+  if (recurso) imagen.src = `assets/logros/${recurso}.svg`;
+}
+
 export function renderLogros(jugador) {
   const contenedor = $('lista-logros');
   contenedor.replaceChildren();
@@ -13,24 +25,18 @@ export function renderLogros(jugador) {
   $('nombre-ultimo-logro').textContent = destacado?.nombre ?? 'Logros de la aventura';
   $('detalle-ultimo-logro').textContent = ultimo ? ultimo.descripcion
     : destacado ? `Completa las diez misiones de la región «${destacado.region_nombre}».` : '';
-  // Solo el archivo tiene insignia propia por ahora; los otros logros usan su nombre.
-  $('insignia-ultimo-logro').hidden = !destacado || destacado.nombre !== 'El archivo en orden';
-  $('insignia-ultimo-logro').classList.toggle('insignia-pendiente', !ultimo);
+  const insignia = $('insignia-ultimo-logro');
+  actualizarInsignia(insignia, destacado?.nombre);
+  insignia.classList.toggle('insignia-pendiente', !ultimo);
   logros.forEach(logro => {
     const tarjeta = document.createElement('article');
     tarjeta.className = 'logro' + (logro.obtenido ? ' logro--obtenido' : '');
     tarjeta.dataset.logroId = logro.id_logro;
     tarjeta.dataset.obtenido = String(logro.obtenido);
-    const esArchivo = logro.nombre === 'El archivo en orden';
-    const icono = document.createElement(esArchivo ? 'img' : 'span');
+    const icono = document.createElement('img');
     icono.className = 'logro-icono';
-    if (esArchivo) {
-      icono.src = 'assets/logros/archivo.svg';
-      icono.alt = '';
-    } else {
-      icono.textContent = logro.nombre === 'Provisiones listas' ? '▤' : '◆';
-    }
-    icono.setAttribute('aria-hidden', 'true');
+    icono.alt = '';
+    actualizarInsignia(icono, logro.nombre);
     const nombre = document.createElement('h3');
     nombre.textContent = logro.nombre;
     const descripcion = document.createElement('p');

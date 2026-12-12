@@ -6,11 +6,41 @@ import { estado } from '../state/GameState.js';
 import { $, crearTabla, mostrarMensaje, reiniciarResultado } from '../utils/dom.js';
 import { mostrarVista } from './navegacion.js';
 
+function pintarObjetivo(mision) {
+  const identificadores = new Set(mision.tablas.flatMap(({ nombre, columnas }) => [
+    nombre, ...columnas.map(([columna]) => columna),
+  ]).map(identificador => identificador.toLowerCase()));
+  const partes = (mision.consigna ?? '').split(/([\p{L}\p{M}\p{N}_]+)/u);
+  $('objetivo').replaceChildren(...partes.map(parte => {
+    if (!identificadores.has(parte.toLowerCase())) return parte;
+    const codigo = document.createElement('code');
+    codigo.textContent = parte;
+    return codigo;
+  }));
+}
+
+function crearTablaMision(encabezados, filas) {
+  const contenedor = document.createElement('div');
+  contenedor.className = 'mision-tabla';
+  contenedor.append(crearTabla(encabezados, filas));
+  return contenedor;
+}
+
+function pintarGuia(contexto) {
+  const historia = contexto ?? '';
+  const dialogo = historia.match(/^(\p{Lu}[\p{L}\p{M}]+):\s*/u);
+  const nombre = dialogo?.[1] ?? historia.match(/\b(?:Mara|Elia|Darío)\b/u)?.[0];
+  const locutor = $('guia-locutor');
+  locutor.hidden = !nombre;
+  locutor.textContent = nombre ?? '';
+  $('historia').textContent = historia.slice(dialogo?.[0].length ?? 0);
+}
+
 export function pintarMisionEnPantalla(mision) {
   $('etapa').textContent = `${mision.nivel} · Misión ${String(mision.numero_orden).padStart(2, '0')}`;
   $('titulo-mision').textContent = 'Misión: ' + mision.titulo;
-  $('historia').textContent = mision.contexto_narrativo;
-  $('objetivo').textContent = mision.consigna;
+  pintarGuia(mision.contexto_narrativo);
+  pintarObjetivo(mision);
   $('sql').value = '';
   $('ejecutar').disabled = false;
   const tablas = $('tabla-datos');
@@ -23,8 +53,8 @@ export function pintarMisionEnPantalla(mision) {
     detalle.className = 'tipos-tecnicos';
     const etiqueta = document.createElement('summary');
     etiqueta.textContent = 'Ver tipos SQL';
-    detalle.append(etiqueta, crearTabla(['Columna', 'Tipo SQL', 'Admite NULL'], tabla.columnas));
-    tablas.append(titulo, crearTabla(['Columna', 'Tipo de dato', 'Dato obligatorio'], resumen), detalle);
+    detalle.append(etiqueta, crearTablaMision(['Columna', 'Tipo SQL', 'Admite NULL'], tabla.columnas));
+    tablas.append(titulo, crearTablaMision(['Columna', 'Tipo de dato', 'Dato obligatorio'], resumen), detalle);
   });
 
   $('texto-pista').textContent = mision.pista;
@@ -43,7 +73,7 @@ export function pintarResultado(resultado) {
     $('resultado').replaceChildren();
     return;
   }
-  $('resultado').append(crearTabla(resultado.columnas, resultado.filas));
+  $('resultado').append(crearTablaMision(resultado.columnas, resultado.filas));
 }
 
 export function pintarMensajeResultado(resultado) {

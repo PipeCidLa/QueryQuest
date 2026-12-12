@@ -1,0 +1,183 @@
+/* Respuestas visuales compartidas por controles y fichas. */
+:root {
+  --arcano-transicion: border-color .2s ease, box-shadow .2s ease, transform .15s ease, filter .2s ease, opacity .35s ease;
+  --arcano-dorado: #f8d070;
+  --arcano-lila: rgba(198, 154, 255, .75);
+  --arcano-aura-dorada: 0 0 16px rgba(244, 198, 97, .55), 0 0 32px rgba(244, 198, 97, .22);
+  --arcano-destello-dorado: 0 0 22px rgba(255, 224, 138, .75);
+  --arcano-aura-lila: 0 0 14px rgba(176, 122, 255, .35), inset 0 0 8px rgba(176, 122, 255, .12);
+  --arcano-destello-lila: 0 0 18px rgba(176, 122, 255, .48), inset 0 0 8px rgba(176, 122, 255, .16);
+  --arcano-aura-campo: 0 0 0 2px rgba(248, 208, 112, .28), 0 0 18px rgba(244, 198, 97, .32);
+  --arcano-elevar-boton: translateY(-1px);
+  --arcano-bajar-boton: translateY(1px);
+  --arcano-elevar-ficha: translateY(-2px);
+  --arcano-presionar: scale(.98);
+  --arcano-marco-lila: 186 136 255;
+  --arcano-marco-oro: 244 198 97;
+}
+
+:is(.campamento-portada, .campamento-accion, .dialogo) {
+  --arcano-marco-color: var(--arcano-marco-oro);
+}
+:is(.panel, #vista-campamento .panel, #vista-mision .panel, #vista-historial.panel,
+  #vista-campamento .campamento-recompensas, #vista-campamento .campamento-dato,
+  #vista-campamento .campamento-avance, #vista-mision .retrato, #vista-mision .dialogo,
+  .tarjeta-entrada.marco-medieval) {
+  --arcano-color-panel: var(--arcano-marco-color, var(--arcano-marco-lila));
+  border-color: rgb(var(--arcano-color-panel) / .34);
+  box-shadow: var(--aventura-sombra, 0 8px 24px #10091c60), 0 0 9px rgb(var(--arcano-color-panel) / .19);
+  transition: var(--arcano-transicion);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgb(var(--arcano-color-panel) / .65);
+      box-shadow: var(--aventura-sombra, 0 8px 24px #10091c60), 0 0 16px rgb(var(--arcano-color-panel) / .34);
+    }
+  }
+}
+
+:is(.editor-sql, .mision-tabla, .docente-mision-historial) {
+  border-color: rgb(var(--arcano-marco-lila) / .34);
+  box-shadow: 0 0 8px rgb(var(--arcano-marco-lila) / .16);
+  transition: var(--arcano-transicion);
+
+  @media (hover: hover) {
+    &:hover {
+      border-color: rgb(var(--arcano-marco-lila) / .57);
+      box-shadow: 0 0 13px rgb(var(--arcano-marco-lila) / .26);
+    }
+  }
+}
+
+#formulario-entrada::before,
+dialog {
+  filter: drop-shadow(0 0 7px rgb(var(--arcano-marco-oro) / .24));
+  transition: var(--arcano-transicion);
+}
+@media (hover: hover) {
+  #formulario-entrada:hover::before,
+  dialog:hover { filter: drop-shadow(0 0 13px rgb(var(--arcano-marco-oro) / .4)); }
+}
+
+:is(button, .boton, input, select, textarea, summary, .acceso-alternar a, .editor-sql,
+  .region-rotulo, .seguimiento-intento, .logro, #vista-campamento .lista-misiones .mision) {
+  transition: var(--arcano-transicion);
+}
+.acceso-alternar a { display: inline-block; border-radius: 3px; }
+
+.boton--principal {
+  --arcano-control-borde: var(--arcano-dorado);
+  --arcano-control-aura: var(--arcano-aura-dorada);
+  --arcano-control-destello: var(--arcano-destello-dorado);
+  --arcano-control-elevar: var(--arcano-elevar-boton);
+  --arcano-control-presionar: var(--arcano-bajar-boton);
+  --arcano-control-brillo: brightness(1.07);
+}
+
+:is(button, .boton, summary, .acceso-alternar a, #formulario-entrada #boton-acceso,
+  #ayuda-complementaria #seguir-practicando):not(:where(:disabled, [aria-disabled="true"],
+  .region, .mision, .seguimiento-intento > summary)) {
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--arcano-control-borde, var(--arcano-lila));
+      box-shadow: var(--arcano-control-aura, var(--arcano-aura-lila));
+      transform: var(--arcano-control-elevar, none);
+      filter: var(--arcano-control-brillo, none);
+    }
+  }
+  &:focus-visible {
+    border-color: var(--arcano-control-borde, var(--arcano-lila));
+    box-shadow: var(--arcano-control-aura, var(--arcano-aura-lila));
+    outline: 2px solid var(--arcano-dorado);
+    outline-offset: 2px;
+  }
+  &:active {
+    border-color: var(--arcano-control-borde, var(--arcano-lila));
+    box-shadow: var(--arcano-control-destello, var(--arcano-destello-lila));
+    transform: var(--arcano-control-presionar, var(--arcano-presionar));
+    filter: brightness(1.09);
+  }
+}
+
+@media (hover: hover) {
+  :is(input, select, textarea:not(#sql), #formulario-entrada input):not(:disabled):hover,
+  .editor-sql:hover {
+    border-color: rgba(244, 198, 97, .62);
+  }
+}
+:is(input, select, textarea:not(#sql), #formulario-entrada input):not(:disabled):focus,
+.editor-sql:focus-within {
+  border-color: var(--arcano-dorado);
+  box-shadow: var(--arcano-aura-campo);
+}
+
+:is(.region-rotulo, .mision, .seguimiento-intento, .logro) {
+  --arcano-ficha-color: 186 136 255;
+  --arcano-ficha-intensidad: .38;
+}
+:is(.grupo--completada .region-rotulo, .mision[data-estado="completada"],
+  .seguimiento-intento[data-estado="correcto"],
+  .seguimiento-intento:has(.docente-intento-estado[data-estado="correcto"]), .logro--obtenido) {
+  --arcano-ficha-color: 110 231 183;
+  --arcano-ficha-intensidad: .4;
+}
+:is(.grupo--actual .region-rotulo, .mision[data-estado="disponible"]) {
+  --arcano-ficha-color: 244 198 97;
+  --arcano-ficha-intensidad: .45;
+}
+
+:is(#vista-campamento .lista-misiones .mision, #vista-campamento .logro, .mapa .region-rotulo,
+  #vista-historial .seguimiento-intento, .seguimiento-intento) {
+  border-color: rgb(var(--arcano-ficha-color) / .35);
+  box-shadow: 0 4px 10px #10091c4d, 0 0 8px rgb(var(--arcano-ficha-color) / .16);
+}
+:is(#vista-campamento .mision:disabled, #vista-campamento .region:disabled .region-rotulo) {
+  border-color: rgb(var(--arcano-ficha-color) / .24);
+  box-shadow: 0 4px 9px #10091c4d, 0 0 6px rgb(var(--arcano-ficha-color) / .1);
+}
+
+@media (hover: hover) {
+  :is(.region:not(:disabled):hover, .mision:not(:disabled):hover,
+    .seguimiento-intento:has(> summary:hover), .logro:hover) {
+    transform: var(--arcano-elevar-ficha);
+  }
+  :is(.region:not(:disabled):hover .region-rotulo, #vista-campamento .mision:not(:disabled):hover,
+    .seguimiento-intento:has(> summary:hover), #vista-campamento .logro:hover) {
+    border-color: rgb(var(--arcano-ficha-color) / .68);
+    box-shadow: 0 0 14px rgb(var(--arcano-ficha-color) / var(--arcano-ficha-intensidad));
+  }
+}
+
+.mapa .region:not(:disabled):focus-visible { outline: none; }
+:is(.region:not(:disabled):focus-visible .region-rotulo, #vista-campamento .mision:not(:disabled):focus-visible,
+  .seguimiento-intento:has(> summary:focus-visible)) {
+  border-color: rgb(var(--arcano-ficha-color) / .8);
+  box-shadow: 0 0 14px rgb(var(--arcano-ficha-color) / var(--arcano-ficha-intensidad));
+  outline: 2px solid rgb(var(--arcano-ficha-color) / .86);
+  outline-offset: 2px;
+}
+.seguimiento-intento > summary:focus-visible {
+  outline: 2px solid var(--arcano-dorado);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+
+:is(.region:not(:disabled):active, #vista-campamento .mision:not(:disabled):active,
+  .seguimiento-intento:has(> summary:active)) {
+  transform: var(--arcano-presionar);
+}
+:is(.region:not(:disabled):active .region-rotulo, #vista-campamento .mision:not(:disabled):active,
+  .seguimiento-intento:has(> summary:active)) {
+  border-color: rgb(var(--arcano-ficha-color) / .88);
+  box-shadow: 0 0 18px rgb(var(--arcano-ficha-color) / var(--arcano-ficha-intensidad));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --arcano-transicion: none;
+    --arcano-elevar-boton: none;
+    --arcano-bajar-boton: none;
+    --arcano-elevar-ficha: none;
+    --arcano-presionar: none;
+  }
+}

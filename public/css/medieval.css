@@ -1,7 +1,119 @@
 /* Presentación medieval. Las reglas de estructura y tipografía siguen en styles.css. */
+@font-face {
+  font-family: "Almendra";
+  src: url("../assets/fonts/almendra-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/fonts/plus-jakarta-sans-400-700-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --marco-dorado: #d3ad63;
   --marco-sombra: #8d6d4e55;
+  --aventura-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --aventura-serif: "Almendra", Georgia, serif;
+  --aventura-dorado: #f4c661;
+  --aventura-dorado-suave: #f3d27a;
+  --aventura-metal: linear-gradient(#fff3c4 12%, #f4c661 58%, #c9922e 95%);
+}
+
+.pie-queryquest {
+  display: grid;
+  justify-items: center;
+  margin-top: auto;
+  padding: 16px 16px max(22px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.pie-queryquest-firma {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  width: min(100%, 460px);
+  opacity: .78;
+  transition: opacity .25s ease, filter .25s ease;
+}
+
+.pie-queryquest-ornamento {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 3px;
+  color: var(--aventura-dorado);
+}
+
+.pie-queryquest-ornamento::before,
+.pie-queryquest-ornamento::after {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244, 198, 97, .45));
+  content: "";
+}
+
+.pie-queryquest-ornamento::after { transform: scaleX(-1); }
+
+.pie-queryquest-autoria {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  margin: 0;
+  color: #f0e6fb;
+  font: 700 .7rem/1.4 var(--aventura-sans);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+
+.pie-queryquest-autoria strong {
+  color: var(--aventura-dorado);
+  font: 700 1.28rem/1.2 var(--aventura-serif);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+@supports (background-clip: text) {
+  .pie-queryquest-autoria strong {
+    color: transparent;
+    background-image: var(--aventura-metal);
+    background-clip: text;
+  }
+}
+
+.pie-queryquest-dedicatoria {
+  margin: 0;
+  color: rgb(243 210 122 / .75);
+  font: 600 .65rem/1.5 var(--aventura-sans);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  transition: color .25s ease;
+}
+
+@media (hover: hover) {
+  .pie-queryquest-firma:hover {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(244, 198, 97, .45));
+  }
+
+  .pie-queryquest-firma:hover .pie-queryquest-dedicatoria { color: #e3c8fa; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pie-queryquest-firma,
+  .pie-queryquest-dedicatoria { transition: none; }
+}
+
+@media (forced-colors: active) {
+  .pie-queryquest-firma { opacity: 1; }
+  .pie-queryquest-autoria strong { color: CanvasText; }
+}
+
+@media print {
+  .pie-queryquest { display: none; }
 }
 
 .marco-medieval {
@@ -51,13 +163,384 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.campamento-portada .campamento-cabecera { padding: 26px; }
-.campamento-avance progress::-webkit-progress-bar { background: #ffffff20; border-radius: 4px; }
-.campamento-avance progress::-webkit-progress-value { background: var(--naranja); border-radius: 4px; }
-.campamento-avance progress::-moz-progress-bar { background: var(--naranja); }
+.marca img.logo { object-fit: contain; image-rendering: pixelated; }
+#vista-menu {
+  padding-block: 130px 265px;
+}
+#vista-menu:has(#campos-registro:not([hidden])) { padding-block: 175px 380px; }
 
-/* Los destinos se ubican sobre el dibujo; su disponibilidad proviene de la API. */
-.mapa { border-color: var(--marco-dorado); border-radius: 3px; }
+.tarjeta-entrada--estandarte {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 56%) minmax(0, 1fr);
+  width: min(100%, 520px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font: 400 .875rem/1.45 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+.tarjeta-entrada--estandarte::before {
+  position: absolute;
+  z-index: -1;
+  /* Conserva aire sobre el travesaño y debajo del rectángulo útil. */
+  inset: -33% 0 -76%;
+  background: url("../assets/interfaz/inicio.png") 52% center / 250% 100% no-repeat;
+  content: "";
+  pointer-events: none;
+}
+.tarjeta-entrada--estandarte > * { grid-column: 2; min-width: 0; }
+.tarjeta-entrada--estandarte .sobretitulo {
+  color: #f3d27a;
+  font: 700 .7rem/1.4 "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.tarjeta-entrada--estandarte h1 {
+  margin: 6px 0 10px;
+  color: #f4c661;
+  font: 700 clamp(1.45rem, 7.8vw, 2.35rem)/1.03 "Almendra", Georgia, serif;
+  filter: drop-shadow(0 2px 2px #2a1134aa);
+}
+@supports (background-clip: text) {
+  .tarjeta-entrada--estandarte h1 {
+    background: linear-gradient(#fff3c4 12%, #f4c661 58%, #c9922e 95%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+.tarjeta-entrada--estandarte #descripcion-acceso {
+  margin: 0 0 15px;
+  color: #f3e2f5;
+  font-size: .78rem;
+}
+.tarjeta-entrada--estandarte:has(#campos-registro:not([hidden])) #descripcion-acceso {
+  margin-bottom: 12px;
+  font-size: clamp(.58rem, 2.8vw, .78rem);
+}
+
+.acceso-campos,
+#campos-registro {
+  display: grid;
+  gap: 10px;
+}
+.acceso-campos .campo-nombre { width: 100%; max-width: none; margin: 0; }
+.acceso-campos label {
+  margin-bottom: 4px;
+  color: #fff1d5;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.acceso-campo { position: relative; }
+.acceso-campo svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.acceso-icono {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 11px;
+  margin: auto 0;
+  color: #f3d27a;
+  pointer-events: none;
+}
+.acceso-campo input {
+  min-height: 44px;
+  padding: 9px 10px 9px 36px;
+  background: rgba(18, 7, 36, .62);
+  border: 1px solid rgba(244, 198, 97, .3);
+  border-radius: 10px;
+  color: #fff3f9;
+  font: inherit;
+}
+.acceso-campo input::placeholder { color: #d7c0df; opacity: 1; }
+.acceso-campo input:focus {
+  outline: none;
+  border-color: #f4c661;
+  box-shadow: 0 0 0 3px rgba(244, 198, 97, .2);
+}
+.acceso-campo input[aria-invalid="true"] { border-color: #ffb9ac; }
+.acceso-campo--password input { padding-right: 42px; }
+.tarjeta-entrada--estandarte:has(#campos-registro:not([hidden])) .acceso-campo input {
+  min-height: 39px;
+  padding-block: 6px;
+}
+.acceso-password {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  display: grid;
+  width: 37px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #f3d27a;
+}
+.acceso-password:hover { background: #f4c66124; }
+.acceso-password:focus-visible { outline: 2px solid #f4c661; outline-offset: -2px; }
+.acceso-password[aria-pressed="false"] .acceso-ojo-rayado { display: none; }
+
+#formulario-entrada #mensaje-auth {
+  margin: 10px 0 0;
+  padding: 6px 9px;
+  font-size: .73rem;
+}
+#formulario-entrada #boton-acceso {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 15px;
+  padding: 8px 10px;
+  border: 1px solid #ffe396;
+  border-radius: 10px;
+  background: linear-gradient(#ffe396, #f1be56 56%, #de9d31);
+  box-shadow: 0 2px 5px #2a113480;
+  color: #241038;
+  font: inherit;
+  font-weight: 700;
+}
+#formulario-entrada #boton-acceso:hover:not(:disabled) { filter: brightness(1.06); }
+#formulario-entrada #boton-acceso:disabled { opacity: .7; }
+.tarjeta-entrada--estandarte .acceso-alternar {
+  margin: 12px 0 0;
+  color: #f3e2f5;
+  font-size: clamp(.57rem, 2.69vw, .76rem);
+}
+.acceso-alternar a {
+  color: #ffe39c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.acceso-alternar a:hover { color: #fff3c4; }
+.acceso-alternar a:focus-visible { outline: 2px solid #f4c661; outline-offset: 3px; }
+.acceso-alternar a[aria-disabled="true"] { opacity: .7; cursor: default; }
+
+@media (max-width: 330px) {
+  .tarjeta-entrada--estandarte .acceso-alternar { margin-inline: -3%; }
+}
+@media (forced-colors: active) {
+  .tarjeta-entrada--estandarte h1 { color: CanvasText; }
+  .acceso-campo input:focus { outline: 2px solid Highlight; outline-offset: 1px; }
+}
+
+.sprite[src$="/aventurero.png"],
+#imagen-previa[src$="/aventurero.png"] { object-view-box: inset(14% 24% 5% 12%); }
+.sprite[src$="/aventurera.png"],
+#imagen-previa[src$="/aventurera.png"] { object-view-box: inset(13% 19% 7% 19%); }
+
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) {
+  isolation: isolate;
+  --aventura-boton: linear-gradient(#ffe396, #f1be56 56%, #de9d31);
+  --aventura-borde: rgba(244, 198, 97, .22);
+  --aventura-menta: rgba(110, 231, 183, .35);
+  --aventura-sombra: 0 8px 24px #10091c60;
+  --aventura-vidrio: rgba(24, 13, 44, .84);
+}
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden]))))::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(rgba(16, 8, 30, .62), rgba(16, 8, 30, .62)),
+    url("../assets/escenarios/fondo_bosque.png") center / cover no-repeat;
+  background-attachment: fixed;
+  filter: blur(5px);
+  scale: 1.025;
+  content: "";
+  pointer-events: none;
+}
+#vista-campamento,
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera { font-family: var(--aventura-sans); }
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera { background: #241533; border-color: var(--aventura-borde); }
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .logo {
+  background: #402842;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 10px;
+  box-shadow: none;
+}
+#vista-campamento :where(h1, h2, #titulo-region, .logro h3, .region strong),
+#vista-docente :where(h1, h2, h3),
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .nombre-app {
+  color: var(--aventura-dorado);
+  font-family: var(--aventura-serif);
+  font-weight: 700;
+  line-height: 1.15;
+}
+@supports (background-clip: text) {
+  #vista-campamento :where(h1, h2, #titulo-region, .logro h3, .region strong),
+  #vista-docente :where(h1, h2, h3),
+  :is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .nombre-app {
+    background-image: var(--aventura-metal);
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 1px #21122f99);
+  }
+}
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .nombre-app { font-size: 1.85rem; }
+#vista-campamento .sobretitulo {
+  color: var(--aventura-dorado-suave);
+  font: 700 .7rem/1.4 var(--aventura-sans);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+#vista-campamento :is(#titulo-campamento, #titulo-mapa, #titulo-region):focus { outline: none; }
+#vista-campamento :is(.panel, .campamento-recompensas, .logro) {
+  border: 1px solid var(--aventura-borde);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #322043e8, #21132fe8);
+  box-shadow: var(--aventura-sombra);
+}
+#vista-campamento :is(.panel, .campamento-recompensas),
+#vista-historial.panel {
+  background: var(--aventura-vidrio);
+  backdrop-filter: blur(10px);
+}
+#vista-historial.panel {
+  padding: clamp(14px, 2.8vw, 24px);
+  border: 1px solid var(--aventura-borde);
+  border-radius: 16px;
+  box-shadow: var(--aventura-sombra);
+  font-family: var(--aventura-sans);
+}
+#titulo-historial-propio {
+  margin-block: 12px;
+  color: var(--aventura-dorado);
+  font: 700 clamp(1.85rem, 4vw, 2.55rem)/1.1 var(--aventura-serif);
+}
+#vista-historial .boton {
+  border-color: var(--aventura-borde);
+  border-radius: 10px;
+  background: #1a1028a6;
+  font: 600 .83rem/1.4 var(--aventura-sans);
+}
+#vista-historial .boton:hover { background: #4b3059b3; }
+#vista-historial .seguimiento-intento {
+  border-color: var(--aventura-borde);
+  border-radius: 12px;
+  background: #2b1b3acf;
+}
+#vista-campamento .marco-medieval::before,
+#vista-campamento .marco-medieval::after { content: none; }
+#vista-campamento .boton,
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .boton {
+  padding: 9px 13px;
+  border-color: var(--aventura-borde);
+  border-radius: 10px;
+  background: #1a1028a6;
+  font: 600 .83rem/1.4 var(--aventura-sans);
+}
+#vista-campamento .boton:hover:not(:disabled),
+:is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .boton:hover:not(:disabled) {
+  border-color: #f4c66186;
+  background: #4b3059b3;
+}
+#vista-campamento .boton--principal {
+  border-color: #ffe396;
+  background: var(--aventura-boton);
+  color: #241038;
+  box-shadow: 0 3px 8px #150d28a6;
+  font-weight: 700;
+}
+#vista-campamento .boton--principal:hover:not(:disabled) {
+  background: var(--aventura-boton);
+  filter: brightness(1.07);
+}
+#vista-campamento .enlace-menu { color: #e3cda7; }
+#vista-campamento :is(.enlace-menu, .campamento-logros summary):focus-visible {
+  outline: 2px solid var(--aventura-dorado);
+  outline-offset: 4px;
+}
+
+#vista-campamento .campamento-cabecera {
+  padding: clamp(22px, 3.2vw, 39px);
+  background: linear-gradient(110deg, #40264f4d, transparent 88%);
+}
+#vista-campamento .campamento-cabecera h1 {
+  margin: 6px 0 10px;
+  font-size: clamp(2.25rem, 4vw, 3.3rem);
+  overflow-wrap: anywhere;
+}
+#vista-campamento .campamento-cabecera p { font-size: .87rem; }
+.campamento-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+#vista-campamento .campamento-escena { mask-image: linear-gradient(90deg, transparent, #000 36%); }
+
+#vista-campamento .campamento-datos {
+  gap: 10px;
+  align-items: stretch;
+  padding: 15px 0;
+}
+#vista-campamento :is(.campamento-dato, .campamento-avance) {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 2px 9px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 14px;
+  background: #251735e8;
+  box-shadow: 0 4px 10px #10091c40;
+}
+.hud-icono {
+  grid-row: 1 / span 2;
+  display: block;
+  width: 34px;
+  height: 34px;
+  padding: 7px;
+  border: 1px solid #f4c6612b;
+  border-radius: 50%;
+  background: #f4c66112;
+  fill: none;
+  stroke: var(--aventura-dorado-suave);
+  stroke-width: 1.55;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#vista-campamento :is(.campamento-dato small, .campamento-avance label) {
+  font: 500 .69rem/1.28 var(--aventura-sans);
+}
+#vista-campamento .campamento-dato strong { font: 700 1.03rem/1.3 var(--aventura-sans); }
+#porcentaje-campamento { color: var(--aventura-dorado-suave); font-weight: 700; }
+#vista-campamento progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-top: 5px;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #140d22;
+  color: var(--aventura-dorado);
+}
+#vista-campamento progress::-webkit-progress-bar { background: #140d22; border-radius: 999px; }
+#vista-campamento progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #d6953d, #f9d77e);
+  border-radius: 999px;
+  box-shadow: 0 0 7px #f4c66165;
+}
+#vista-campamento progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #d6953d, #f9d77e);
+  border-radius: 999px;
+  box-shadow: 0 0 7px #f4c66165;
+}
+
+#vista-campamento :is(#destino-aventura, #titulo-mapa, #titulo-region, #nombre-ultimo-logro) {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+#vista-campamento .campamento-accion { padding: 18px 22px; }
+#vista-campamento .mapa-cabecera { padding: 18px 22px; }
+#vista-campamento .mapa-jugador { font: 700 .8rem/1.4 var(--aventura-sans); }
+
+/* Las banderas conservan sus anclajes separados de los edificios. */
 .mapa .mapa-escena { min-height: 0; aspect-ratio: 3 / 2; background: #eac68b; }
 .mapa-ilustracion { display: block; width: 100%; height: 100%; object-fit: cover; }
 .mapa-rio {
@@ -71,58 +554,266 @@
   pointer-events: none;
 }
 .mapa .mapa-ruta { position: absolute; inset: 0; display: block; padding: 0; }
-.mapa .mapa-ruta .grupo { position: absolute; width: 28%; margin: 0; }
-.mapa .grupo[data-nivel="inicial"] { left: 4%; top: 67%; }
-.mapa .grupo[data-nivel="intermedio"] { left: 43%; top: 51%; }
-.mapa .grupo[data-nivel="aplicacion"] { right: 4%; top: 10%; }
-.mapa .region {
-  position: relative;
-  max-width: none;
-  padding: 12px;
-  gap: 5px;
-  min-height: 100px;
-  background: #281a39ed;
-  border: 1px solid var(--marco-dorado);
-  border-radius: 2px;
-  box-shadow: 3px 3px #29192966;
-}
-.mapa .region strong { overflow-wrap: anywhere; }
-.mapa .region small { color: #e2d0ec; }
-.mapa .region:disabled { opacity: 1; background: #292231e8; border-color: #8e7a69; color: #e2d0ec; }
-.mapa .region:disabled .mapa-icono { opacity: .6; }
-.mapa .grupo--actual .region { border: 2px solid #ffe4a0; }
-.mapa .mapa-icono { font-size: 18px; margin: 0; color: var(--dorado); }
-.mapa .grupo--actual .mapa-icono {
+.mapa .mapa-ruta .grupo {
   position: absolute;
-  top: -39px;
-  left: 14px;
-  font-size: 37px;
-  line-height: 1;
-  color: #6c254c;
-  text-shadow: 1px 1px #ffecaa;
+  width: min(30%, 188px);
+  margin: 0;
+  translate: -50% 0;
 }
-.region-accion { color: var(--dorado); font-size: 12px; }
-.lista-misiones .mision[aria-current="step"] { border: 2px solid var(--dorado); background: #4d3464; }
-.insignia-pendiente { filter: saturate(.45); opacity: .8; }
-.logro img.logro-icono { width: 52px; height: 60px; object-fit: contain; image-rendering: pixelated; }
-.logro:not(.logro--obtenido) img.logro-icono { filter: saturate(.45); opacity: .6; }
+.mapa .grupo[data-nivel="inicial"] { left: 16%; bottom: 47%; }
+.mapa .grupo[data-nivel="intermedio"] { left: 58.5%; top: 50%; }
+.mapa .grupo[data-nivel="aplicacion"] { left: 85%; top: 30%; }
+.mapa .region {
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  padding: 0;
+  gap: 4px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.region-rotulo {
+  display: grid;
+  gap: 3px;
+  max-width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 12px;
+  background: #22132de8;
+  box-shadow: 0 6px 13px #140b23a3;
+  backdrop-filter: blur(6px);
+}
+.mapa .region strong { font-size: 1rem; overflow-wrap: anywhere; }
+.mapa .region small { color: #e4d5eb; font-size: .68rem; }
+.mapa .grupo--completada .region-rotulo { border-color: #6ee7b38c; }
+.mapa .grupo--completada .region-rotulo small { color: #b6efcc; }
+.mapa .grupo--actual .region-rotulo {
+  border-color: #f4c6618c;
+  background: #31203af0;
+}
+.mapa .region:disabled { opacity: 1; }
+.mapa .region:disabled .region-rotulo { border-color: #b294af70; background: #251a30eb; }
+#vista-campamento .mapa .region:disabled strong { background: none; color: #d6bdd2; }
+.mapa .region:disabled .mapa-icono { opacity: .82; filter: saturate(.72) drop-shadow(0 2px 3px #1b1026c9); }
+.mapa .region:disabled small::before {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  vertical-align: -1px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23d6bdd2' stroke-width='1.5'%3E%3Crect x='3.5' y='7' width='9' height='6.5' rx='1.5'/%3E%3Cpath d='M5.5 7V5a2.5 2.5 0 0 1 5 0v2'/%3E%3C/svg%3E");
+  content: "";
+}
+.mapa .region:not(:disabled):hover .region-rotulo,
+.mapa .region[aria-expanded="true"] .region-rotulo { background-color: #432c50f2; }
+.mapa .mapa-icono {
+  width: clamp(82px, 8.5vw, 114px);
+  aspect-ratio: 1;
+  margin: 0;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 3px #1b1026c9);
+}
+.region-accion { color: var(--aventura-dorado-suave); font-size: .69rem; font-weight: 700; }
+
+#vista-campamento .region-detalle {
+  padding: 20px;
+  border-top-color: var(--aventura-borde);
+}
+#vista-campamento .lista-misiones .mision {
+  min-height: 120px;
+  padding: 10px;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 14px;
+  background: linear-gradient(150deg, #342047, #221532);
+  box-shadow: 0 4px 10px #10091c4d;
+}
+#vista-campamento .lista-misiones .mision[data-estado="completada"] { border-color: var(--aventura-menta); }
+#vista-campamento .lista-misiones .mision[aria-current="step"] {
+  border-color: #f4c6619c;
+  background: linear-gradient(150deg, #472c50, #2b193b);
+}
+#vista-campamento .lista-misiones .mision:disabled { opacity: 1; color: #cbbad6; background: #241832; }
+#vista-campamento .lista-misiones .mision strong { overflow-wrap: anywhere; }
+#vista-campamento :is(.numero-mision, .mision-estado) {
+  margin: 0;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font: 700 .66rem/1.3 var(--aventura-sans);
+}
+#vista-campamento .numero-mision {
+  min-width: 27px;
+  background: #f4c66118;
+  color: var(--aventura-dorado-suave);
+  text-align: center;
+}
+#vista-campamento .mision-estado { background: #aca1bc1c; color: #d7c5e0; }
+#vista-campamento [data-estado="completada"] .mision-estado { background: #6ee7b322; color: #b6efcc; }
+#vista-campamento [aria-current="step"] .mision-estado { background: #f4c66126; color: #ffe5a7; }
+
+#vista-campamento .campamento-recompensas { padding: 16px; }
+.campamento-recompensas .ultimo-logro h2 { margin: 3px 0; }
+.campamento-recompensas .ultimo-logro img:not(.insignia-pendiente),
+#vista-campamento .logro--obtenido img {
+  background: radial-gradient(ellipse closest-side, #f4c66163, transparent);
+  filter: drop-shadow(0 0 5px #f4c66154);
+}
+.insignia-pendiente,
+#vista-campamento .logro:not(.logro--obtenido) img { filter: saturate(.62); opacity: .8; }
+#vista-campamento .logro {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-content: start;
+  gap: 3px 10px;
+  padding: 11px;
+  border-radius: 14px;
+}
+#vista-campamento .logro--obtenido { border-color: #f4c66170; background: linear-gradient(140deg, #483245, #2a1a38); }
+#vista-campamento .logro img {
+  grid-row: span 3;
+  align-self: center;
+  width: 54px;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#vista-campamento .logro :is(h3, p, small) { grid-column: 2; margin: 0; overflow-wrap: anywhere; }
+#vista-campamento .logro h3 { font-size: 1.18rem; }
+#vista-campamento .logro :is(p, small) { font-size: .74rem; }
+#vista-campamento .logro--obtenido small { color: #f3d27a; }
+
+@media (max-width: 700px) {
+  #vista-campamento .campamento-escena { mask-image: linear-gradient(transparent, #000 34%); }
+  #vista-campamento .campamento-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #vista-campamento .campamento-avance { grid-column: auto; }
+  #vista-campamento .campamento-avance label { gap: 3px; }
+  #vista-campamento .campamento-accion,
+  #vista-campamento .mapa-cabecera,
+  #vista-campamento .region-detalle { padding: 15px; }
+  #vista-campamento .logros-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 380px) {
+  #vista-campamento :is(.campamento-dato, .campamento-avance) { grid-template-columns: 25px minmax(0, 1fr); gap: 2px 6px; padding: 8px; }
+  .hud-icono { width: 25px; height: 25px; padding: 4px; }
+}
+@media (forced-colors: active) {
+  #vista-campamento :where(h1, h2, #titulo-region, .logro h3, .region strong),
+  #vista-docente :where(h1, h2, h3),
+  :is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) #cabecera .nombre-app { color: CanvasText; }
+}
+
 .dialogo { color: #493022; background: #efd8ad; border: 2px solid #b78650; box-shadow: 0 3px #170f24; }
 .dialogo::before { background: #efd8ad; border-color: #b78650; }
 .dialogo .dialogo-etiqueta { color: #6d422b; }
 
-/* Cierre de región: se conserva el momento de concesión confirmado por PHP. */
-.cierre-region { padding: 28px 34px 30px; background: linear-gradient(#3c2853, #251831); border-color: var(--marco-dorado); }
-.cierre-banderola {
-  color: var(--dorado);
-  background: #5c386e;
-  border-top: 2px solid var(--marco-dorado);
-  padding: 9px 15px 17px;
-  clip-path: polygon(0 0,100% 0,100% 75%,92% 75%,92% 100%,50% 83%,8% 100%,8% 75%,0 75%);
-  font-weight: bold;
-  letter-spacing: 1px;
+/* Las tres regiones comparten la presentación del logro. */
+#cierre-region {
+  width: min(560px, calc(100vw - 32px));
+  max-width: 560px;
+  padding: clamp(20px, 5vw, 34px);
+  border: 1px solid var(--aventura-borde, #f4c66138);
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 50% 12%, #5d3c514f, transparent 54%),
+    linear-gradient(145deg, #352144, #21142e);
+  box-shadow: 0 20px 60px #14091eeb;
+  font-family: var(--aventura-sans, "Plus Jakarta Sans", system-ui, sans-serif);
 }
-.cierre-region .insignia-cierre { margin-top: 10px; }
-.cierre-resumen { padding: 15px 0; border-block: 1px solid #795d72; }
+#cierre-region::before,
+#cierre-region::after { content: none; }
+#cierre-region::backdrop { background: #0c0718c9; backdrop-filter: blur(4px); }
+#cerrar-cierre {
+  top: 9px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #f4c66138;
+  border-radius: 10px;
+  background: #180d28b0;
+  color: #f3d27a;
+  line-height: 1;
+}
+#cerrar-cierre:hover { background: #4b3059; }
+#cierre-region .insignia-cierre {
+  margin: 0 auto 8px;
+  background: radial-gradient(ellipse closest-side, #f4c6616b, transparent);
+  filter: drop-shadow(0 0 9px #f4c66143);
+}
+#cierre-region .cierre-banderola {
+  display: inline-block;
+  margin: 0 auto 7px;
+  padding: 3px 9px;
+  border: 1px solid #f4c66155;
+  border-radius: 999px;
+  background: #f4c66115;
+  color: #f3d27a;
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+#cierre-region h2 {
+  margin: 0 0 9px;
+  color: #f4c661;
+  font: 700 clamp(2rem, 5.8vw, 2.75rem)/1.1 var(--aventura-serif, "Almendra", Georgia, serif);
+}
+@supports (background-clip: text) {
+  #cierre-region h2 {
+    background: var(--aventura-metal, linear-gradient(#fff3c4, #f4c661, #c9922e));
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 2px #20112e99);
+  }
+}
+#cierre-historia {
+  max-width: 45ch;
+  margin: 0 auto 12px;
+  color: #eadbef;
+  font-size: .86rem;
+}
+#cierre-region .cierre-resumen {
+  margin: 0 0 14px;
+  padding: 8px 10px;
+  border: 1px solid #f4c66138;
+  border-radius: 10px;
+  background: #180e26a6;
+  color: #f4d797;
+  font-size: .75rem;
+}
+#cierre-region .acciones-entrada { gap: 8px; }
+#cierre-region .boton {
+  padding: 8px 11px;
+  border: 1px solid #f4c66153;
+  border-radius: 10px;
+  background: #190f26b5;
+  font: 700 .78rem/1.4 var(--aventura-sans, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+#cierre-region .boton:not(.boton--principal):hover { background: #4b3059; }
+#cierre-region .boton--principal {
+  border-color: #ffe396;
+  background: var(--aventura-boton, linear-gradient(#ffe396, #f1be56 56%, #de9d31));
+  color: #241038;
+}
+#cierre-region .boton--principal:hover { filter: brightness(1.07); }
+#cierre-region[data-cierre="aventura"] {
+  border-color: #f4c661b8;
+  background: radial-gradient(ellipse at 50% 13%, #b578435c, transparent 59%),
+    linear-gradient(145deg, #402443, #21142e);
+  box-shadow: 0 0 30px #f4c66149, 0 20px 60px #130817ed;
+}
+#cierre-region[data-cierre="aventura"] .cierre-banderola {
+  border-color: #ffe3a0;
+  background: linear-gradient(#ffe3a0, #edb84c);
+  color: #38203d;
+}
+#cierre-region[data-cierre="aventura"] .insignia-cierre {
+  background: radial-gradient(ellipse closest-side, #f4c661bc, transparent);
+  filter: drop-shadow(0 0 13px #f4c66180);
+}
+#cierre-region[data-cierre="aventura"] .cierre-resumen { border-color: #f4c66170; }
+@media (forced-colors: active) {
+  #cierre-region h2 { color: CanvasText; }
+}
 
 /* Ayuda inicial en pergamino. En móvil el diálogo puede desplazarse sin ocultar sus botones. */
 .pergamino-inicial {
@@ -152,17 +843,28 @@
 #ver-ayuda-complementaria { margin-top: 12px; }
 
 @media (max-width: 700px) {
-  .mapa .mapa-escena { aspect-ratio: auto; height: 510px; }
-  .mapa-ilustracion { height: 510px; }
-  .mapa .mapa-ruta .grupo { width: 64%; }
-  .mapa .grupo[data-nivel="inicial"] { left: 5%; top: 73%; }
-  .mapa .grupo[data-nivel="intermedio"] { left: auto; right: 5%; top: 43%; }
-  .mapa .grupo[data-nivel="aplicacion"] { right: 5%; top: 10%; }
-  .mapa .region { padding: 10px 8px; min-height: 90px; }
-  .mapa .region strong { font-size: 13px; }
+  .mapa .mapa-escena { aspect-ratio: auto; }
+  .mapa-ilustracion { height: auto; aspect-ratio: 3 / 2; }
+  .mapa .mapa-ruta {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    padding: 10px 6px 14px;
+    background: #301d40;
+  }
+  .mapa .mapa-ruta .grupo {
+    position: static;
+    width: 100%;
+    translate: none;
+  }
+  .mapa .region { width: 100%; min-width: 0; }
+  .mapa .mapa-icono { width: min(100%, 82px); }
+  .mapa .region strong { font-size: 12px; }
+  .mapa .region-rotulo { width: 100%; min-width: 0; padding-inline: 5px; }
+  .mapa .region-accion { overflow-wrap: anywhere; }
   .mapa-rio { font-size: 12px; }
   .campamento-portada .campamento-cabecera { padding: 23px; }
   .campamento-portada #continuar-aventura { max-width: 100%; }
   .pergamino-inicial { padding: 28px 19px 22px; border-width: 5px; }
-  .cierre-region { padding: 28px 20px 24px; }
 }

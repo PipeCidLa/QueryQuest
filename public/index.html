@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/medieval.css">
   <link rel="stylesheet" href="css/seguimiento.css">
+  <link rel="stylesheet" href="css/mision.css">
+  <link rel="stylesheet" href="css/interacciones.css">
 </head>
 <body>
 
@@ -16,7 +18,7 @@
   <header id="cabecera" class="cabecera" hidden>
     <div class="barra">
       <div class="marca">
-        <div class="logo" aria-hidden="true">Q</div>
+        <img class="logo" src="assets/interfaz/borrador_escudo.png" alt="">
         <div>
           <div class="nombre-app">QueryQuest</div>
           <div class="texto-menor">CAMPAMENTO SQL</div>
@@ -34,40 +36,56 @@
 
   <!-- Pantalla 1: menú de entrada -->
   <section id="vista-menu" class="pantalla-entrada" aria-labelledby="titulo-menu">
-    <form id="formulario-entrada" class="tarjeta-entrada marco-medieval" novalidate>
+    <form id="formulario-entrada" class="tarjeta-entrada tarjeta-entrada--estandarte" novalidate>
       <div class="sobretitulo">Reino de Datos</div>
       <h1 id="titulo-menu" tabindex="-1">QueryQuest</h1>
       <p id="descripcion-acceso">Ingresa con tu usuario y contraseña para continuar tu aventura.</p>
 
-      <div class="campo-nombre">
-        <label for="nombre-usuario">Nombre de usuario</label>
-        <input id="nombre-usuario" type="text" minlength="3" maxlength="60" required aria-describedby="mensaje-auth"
-               placeholder="De 3 a 15 caracteres" autocomplete="username">
-      </div>
-      <div class="campo-nombre">
-        <label for="password">Contraseña</label>
-        <input id="password" type="password" minlength="6" maxlength="72" required
-               placeholder="Mínimo 6 caracteres" autocomplete="current-password" aria-describedby="mensaje-auth">
-      </div>
-      <div id="campos-registro" hidden>
+      <div class="acceso-campos">
         <div class="campo-nombre">
-          <label for="nombre-visible">Nombre para mostrar</label>
-          <input id="nombre-visible" type="text" minlength="2"
-                 placeholder="De 2 a 40 caracteres" autocomplete="nickname"
-                 aria-describedby="mensaje-auth">
+          <label for="nombre-usuario">Nombre de usuario</label>
+          <div class="acceso-campo">
+            <svg class="acceso-icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+            <input id="nombre-usuario" type="text" minlength="3" maxlength="60" required aria-describedby="mensaje-auth"
+                   placeholder="Tu usuario" autocomplete="username">
+          </div>
         </div>
         <div class="campo-nombre">
-          <label for="correo">Correo electrónico</label>
-          <input id="correo" type="email" maxlength="180"
-                 placeholder="nombre@ejemplo.cl" autocomplete="email" aria-describedby="mensaje-auth">
+          <label for="password">Contraseña</label>
+          <div class="acceso-campo acceso-campo--password">
+            <svg class="acceso-icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+            <input id="password" type="password" minlength="6" maxlength="72" required
+                   placeholder="Tu clave" autocomplete="current-password" aria-describedby="mensaje-auth">
+            <button id="alternar-password" class="acceso-password" type="button" aria-label="Mostrar contraseña" aria-controls="password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>
+                <path class="acceso-ojo-rayado" d="m4 4 16 16"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="campos-registro" hidden>
+          <div class="campo-nombre">
+            <label for="nombre-visible">Nombre para mostrar</label>
+            <div class="acceso-campo">
+              <svg class="acceso-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg>
+              <input id="nombre-visible" type="text" minlength="2"
+                     placeholder="Tu nombre" autocomplete="nickname" aria-describedby="mensaje-auth">
+            </div>
+          </div>
+          <div class="campo-nombre">
+            <label for="correo">Correo electrónico</label>
+            <div class="acceso-campo">
+              <svg class="acceso-icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              <input id="correo" type="email" maxlength="180"
+                     placeholder="nombre@ejemplo.cl" autocomplete="email" aria-describedby="mensaje-auth">
+            </div>
+          </div>
         </div>
       </div>
       <p id="mensaje-auth" role="alert" aria-live="assertive" hidden></p>
-      <div class="acciones-entrada">
-        <button class="boton boton--principal" type="submit" id="boton-acceso">Iniciar sesión</button>
-        <button class="boton" type="button" id="boton-registro">Crear cuenta</button>
-      </div>
-      <p id="ayuda-acceso" class="ayuda-acceso">¿Es tu primera vez? Selecciona «Crear cuenta» antes de completar el registro.</p>
+      <button class="boton boton--principal" type="submit" id="boton-acceso">Iniciar sesión</button>
+      <p class="acceso-alternar"><span id="texto-alternar-acceso">¿Primera vez en el reino?</span> <a id="boton-registro" href="#formulario-entrada">Crea tu cuenta</a></p>
     </form>
   </section>
 
@@ -109,26 +127,45 @@
               <strong id="jugador-campamento">Estudiante</strong>
               <small id="personaje-campamento">Aventurero</small>
             </div>
-            <button id="continuar-aventura" class="boton boton--principal" type="button" aria-describedby="proxima-aventura">⚑ Jugar misión 01</button>
-            <button id="abrir-historial-propio" class="boton" type="button">Ver mis intentos</button>
-            <button id="abrir-constancia" class="boton" type="button" hidden>Ver constancia</button>
+            <div class="campamento-acciones">
+              <button id="continuar-aventura" class="boton boton--principal" type="button" aria-describedby="proxima-aventura">⚑ Jugar misión 01</button>
+              <button id="abrir-historial-propio" class="boton" type="button">Ver mis intentos</button>
+              <button id="abrir-constancia" class="boton" type="button" hidden>Ver constancia</button>
+            </div>
             <p id="constancia-error" role="status"></p>
             <button id="volver-menu" class="enlace-menu" type="button">← Menú principal</button>
           </div>
           <div class="campamento-escena" role="group" aria-label="Tu personaje junto a la fogata">
-            <img class="campamento-fondo" src="assets/escenarios/campamento.svg" alt="Bosque nocturno en pixel art con una fogata">
-            <!-- El personaje elegido se coloca junto a la fogata. -->
-            <div class="campamento-personaje">
-              <img class="sprite" id="icono-campamento" src="assets/personajes/aventurero.png" alt="Tu personaje">
+            <div class="campamento-paisaje">
+              <img class="campamento-fondo" src="assets/escenarios/campamento-bosque-pixel.png" alt="Bosque nocturno en pixel art con una fogata">
+              <div class="campamento-personaje">
+                <img class="sprite" id="icono-campamento" src="assets/personajes/aventurero.png" alt="Tu personaje">
+              </div>
             </div>
           </div>
         </section>
 
         <div class="campamento-datos" aria-label="Resumen de tu progreso">
-          <div class="campamento-dato"><small>Nivel actual</small><strong id="nivel-campamento">Inicial</strong></div>
-          <div class="campamento-dato"><small>XP total</small><strong id="xp-campamento">0 XP</strong></div>
-          <div class="campamento-dato"><small>Misiones completadas</small><strong id="misiones-campamento">0 / 30</strong></div>
-          <div class="campamento-avance"><label for="progreso-campamento">Avance de la aventura <span id="porcentaje-campamento">0 %</span></label><progress id="progreso-campamento" value="0" max="30"></progress></div>
+          <div class="campamento-dato">
+            <svg class="hud-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 7-6 7 6M5 18l7-6 7 6"/></svg>
+            <small>Nivel actual</small>
+            <strong id="nivel-campamento">Inicial</strong>
+          </div>
+          <div class="campamento-dato">
+            <svg class="hud-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3-8 11h6l-1 7 9-11h-6l1-7z"/></svg>
+            <small>XP total</small>
+            <strong id="xp-campamento">0 XP</strong>
+          </div>
+          <div class="campamento-dato">
+            <svg class="hud-icono" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>
+            <small>Misiones completadas</small>
+            <strong id="misiones-campamento">0 / 30</strong>
+          </div>
+          <div class="campamento-avance">
+            <svg class="hud-icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V5c4-4 8 4 14 0v9c-6 4-10-4-14 0"/></svg>
+            <label for="progreso-campamento">Avance de la aventura <span id="porcentaje-campamento">0 %</span></label>
+            <progress id="progreso-campamento" value="0" max="30"></progress>
+          </div>
         </div>
 
         <div class="campamento-trabajo">
@@ -204,7 +241,7 @@
         <div class="docente-portada panel marco-medieval">
           <div class="docente-ilustracion" aria-hidden="true"></div>
           <div class="docente-sello" aria-hidden="true">
-            <img class="sprite" src="assets/logros/archivo.svg" alt="" width="40" height="48">
+            <img class="sprite" src="assets/interfaz/insignia-docente.png" alt="" width="40" height="40">
           </div>
           <div class="docente-identidad">
             <h1 id="titulo-docente" tabindex="-1">Panel docente</h1>
@@ -241,7 +278,7 @@
               <h2 id="titulo-historial-docente" tabindex="-1">Historial de intentos</h2>
             </div>
             <div id="guia-historial-docente" class="docente-historial-vacio">
-              <img class="sprite" src="assets/logros/archivo.svg" alt="" width="38" height="46">
+              <img class="sprite" src="assets/interfaz/insignia-docente.png" alt="" width="38" height="38">
               <p>Selecciona un estudiante para ver sus intentos.</p>
             </div>
             <div id="historial-docente" hidden>
@@ -299,10 +336,16 @@
           <!-- Guía de la misión -->
           <aside class="panel guia" aria-label="Personaje de la misión">
             <div class="retrato">
-              <img class="sprite" id="icono-mision" src="assets/personajes/aventurero.png" alt="">
+              <div class="campamento-paisaje">
+                <img class="campamento-fondo" src="assets/escenarios/campamento-bosque-pixel.png" alt="">
+                <div class="campamento-personaje">
+                  <img class="sprite" id="icono-mision" src="assets/personajes/aventurero.png" alt="">
+                </div>
+              </div>
             </div>
             <div class="dialogo">
               <span class="dialogo-etiqueta">Guía de la misión</span>
+              <strong id="guia-locutor" hidden></strong>
               <p id="historia"></p>
             </div>
             <button class="boton" id="pista" aria-controls="texto-pista" aria-expanded="false">Ver pista</button>
@@ -316,9 +359,14 @@
             <h2>Objetivo</h2>
             <p id="objetivo" class="objetivo"></p>
 
-            <h2><label for="sql">Editor SQL</label></h2>
-            <textarea id="sql" spellcheck="false" autocomplete="off" maxlength="5000"
-                      placeholder="Escribe tu consulta SQL aquí"></textarea>
+            <div class="editor-sql">
+              <div class="editor-sql-barra">
+                <label for="sql">Consulta SQL</label>
+                <span class="editor-sql-atajo"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+              </div>
+              <textarea id="sql" spellcheck="false" autocomplete="off" maxlength="5000"
+                        placeholder="Escribe tu consulta SQL aquí"></textarea>
+            </div>
 
             <div class="acciones">
               <button class="boton boton--principal" id="ejecutar">▶ Ejecutar</button>
@@ -331,7 +379,7 @@
                 <p id="mensaje" role="status">Aquí verás el resultado al pulsar Ejecutar.</p>
                 <div id="resultado" class="tabla-contenedor"></div>
               </div>
-              <button id="siguiente" class="boton boton--principal" hidden>Siguiente misión</button>
+              <button id="siguiente" class="boton boton--principal" hidden>Siguiente misión →</button>
             </div>
 
             <details class="datos">
@@ -350,16 +398,32 @@
     </main>
   </div>
 
+  <footer class="pie-queryquest">
+    <div class="pie-queryquest-firma">
+      <div class="pie-queryquest-ornamento" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" focusable="false">
+          <path fill="currentColor" d="M3 3 7 4l9.5 9.5-3 3L4 7 3 3Zm18 0-4 1-9.5 9.5 3 3L20 7l1-4Z"/>
+          <path d="m13 19 6-6m-2 4 3 3m-1.2 1.2 2.4-2.4M5 13l6 6m-4-2-3 3m-1.2-1.2 2.4 2.4"
+                fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="pie-queryquest-autoria">
+        <span>Forjado por</span> <strong>Rosso &amp; Cid</strong>
+      </p>
+      <p class="pie-queryquest-dedicatoria">Maestros de la Forja SQL · MMXXVI</p>
+    </div>
+  </footer>
+
   <dialog id="cierre-region" class="cierre-region marco-medieval" aria-labelledby="cierre-titulo" aria-describedby="cierre-historia">
     <button id="cerrar-cierre" class="cerrar-cierre" type="button" aria-label="Cerrar resumen de la región">×</button>
-    <img class="insignia-cierre" src="assets/logros/archivo.svg" alt="Insignia del archivo de Tabularia" width="96" height="96">
-    <p class="cierre-banderola">Región completada</p>
+    <img id="insignia-cierre-region" class="insignia-cierre" src="assets/logros/archivo.svg" alt="" width="96" height="96">
+    <p id="cierre-banderola" class="cierre-banderola">Región completada</p>
     <h2 id="cierre-titulo">El archivo en orden</h2>
     <p id="cierre-historia"></p>
     <p id="cierre-resumen" class="cierre-resumen"></p>
     <div class="acciones-entrada">
       <button id="cierre-campamento" class="boton boton--principal" type="button">Volver al campamento</button>
-      <button id="cierre-continuar" class="boton" type="button" hidden>Continuar al almacén</button>
+      <button id="cierre-continuar" class="boton" type="button" hidden>Continuar al mapa →</button>
     </div>
   </dialog>
 
@@ -369,14 +433,16 @@
     <p class="origen-pergamino">Archivo de Caminos · Tabularia</p>
     <h2 id="bienvenida-mision-titulo">Un encargo de Mara</h2>
     <p id="bienvenida-mision-historia">La expedición comienza en el archivo. Antes de partir, necesitamos consultar sus registros y saber con quién contamos.</p>
-    <p class="encargo-pergamino">«Empecemos por revisar a todos los habitantes. Cada consulta nos ayudará a preparar el siguiente paso.»</p>
-    <h3>Tu primera consulta</h3>
-    <ol>
-      <li><strong>Lee el objetivo</strong> y escribe tu consulta en el editor SQL.</li>
-      <li><strong>Consulta las tablas</strong> debajo del editor para conocer sus columnas.</li>
-      <li><strong>Usa Ver pista</strong> si necesitas una orientación.</li>
-      <li><strong>Pulsa Ejecutar</strong> para ver el resultado y la retroalimentación.</li>
-    </ol>
+    <blockquote class="encargo-pergamino">«Empecemos por revisar a todos los habitantes. Cada consulta nos ayudará a preparar el siguiente paso.»</blockquote>
+    <div class="carta-pasos">
+      <h3>Tu primera consulta</h3>
+      <ol>
+        <li><strong>Lee el objetivo</strong> y escribe tu consulta en el editor SQL.</li>
+        <li><strong>Consulta las tablas</strong> debajo del editor para conocer sus columnas.</li>
+        <li><strong>Usa Ver pista</strong> si necesitas una orientación.</li>
+        <li><strong>Pulsa Ejecutar</strong> para ver el resultado y la retroalimentación.</li>
+      </ol>
+    </div>
     <button id="entendido-bienvenida-mision" class="boton boton-pergamino" type="button">Entendido · Abrir el editor →</button>
   </dialog>
 

@@ -40,12 +40,39 @@
 /* Panel docente. Comparte la paleta, la tipografía y los marcos del Campamento. */
 .docente {
   display: grid;
-  gap: 16px;
-  margin-block: 20px 32px;
+  gap: clamp(14px, 2vw, 20px);
+  margin-block: 0 18px;
+  font: 400 .875rem/1.55 var(--aventura-sans);
 }
 
 body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   display: none;
+}
+
+#vista-docente .panel {
+  border: 1px solid var(--aventura-borde);
+  border-radius: 16px;
+  background: var(--aventura-vidrio);
+  box-shadow: var(--aventura-sombra);
+  backdrop-filter: blur(10px);
+}
+
+#vista-docente :is(h1, h2)[tabindex="-1"]:focus {
+  outline: none;
+}
+
+#vista-docente .marco-medieval::before,
+#vista-docente .marco-medieval::after {
+  content: none;
+}
+
+#vista-docente .boton {
+  min-height: 42px;
+  padding: 8px 12px;
+  border-color: var(--aventura-borde);
+  border-radius: 10px;
+  background: #1a1028a6;
+  font: 700 .82rem/1.35 var(--aventura-sans);
 }
 
 .docente-portada {
@@ -54,20 +81,21 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   display: flex;
   align-items: center;
   gap: clamp(12px, 2.8vw, 24px);
-  min-height: 150px;
+  --arcano-marco-color: var(--arcano-marco-oro);
+  min-height: clamp(150px, 18vw, 214px);
   overflow: hidden;
-  padding: clamp(18px, 4vw, 38px);
-  background: linear-gradient(110deg, #38224b, var(--panel) 55%);
+  padding: clamp(16px, 4vw, 38px);
 }
 
 .docente-ilustracion {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 52%;
+  inset: 0 0 0 34%;
   background:
-    linear-gradient(90deg, #261937, #26193733 50%, #26193700),
-    url("../assets/escenarios/mapa-tabularia.webp") center 24% / cover;
-  opacity: .85;
+    linear-gradient(120deg, #180d2c77, transparent 80%),
+    url("../assets/escenarios/mapa-tabularia.webp") center 44% / cover;
+  mask-image: linear-gradient(90deg, transparent, #000 58%);
+  opacity: .86;
   pointer-events: none;
 }
 
@@ -77,16 +105,16 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   width: clamp(52px, 8vw, 70px);
   aspect-ratio: 1;
   place-items: center;
-  background: #211431;
-  border: 1px solid var(--marco-dorado);
-  outline: 1px solid var(--marco-sombra);
-  outline-offset: 3px;
-  box-shadow: 0 4px #170f2480;
+  background: radial-gradient(ellipse at 50% 52%, #69455c, #271735 75%);
+  border: 1px solid #f4c66160;
+  border-radius: 18px;
+  box-shadow: 0 0 22px #f4c66124, inset 0 0 0 3px #2a183c;
 }
 
 .docente-sello img {
-  width: clamp(30px, 5vw, 40px);
+  width: clamp(30px, 5vw, 43px);
   height: auto;
+  filter: drop-shadow(0 3px 4px #140a20);
 }
 
 .docente-identidad {
@@ -95,50 +123,50 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 
 .docente-identidad h1 {
   margin: 0;
-  color: var(--dorado);
-  font: 700 clamp(23px, 4vw, 36px)/1.15 var(--fuente-mono);
+  font-size: clamp(2.05rem, 4.3vw, 3.65rem);
   overflow-wrap: anywhere;
 }
 
 .docente-identidad p {
-  margin: 8px 0 0;
-  color: var(--tenue);
+  margin: 5px 0 0;
+  color: #eee0f9;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .docente-curso {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
-  gap: 12px 20px;
-  padding: 15px clamp(14px, 2.5vw, 20px);
-  border-radius: 4px;
-  background: linear-gradient(110deg, #2b1b3d, var(--panel));
+  align-items: center;
+  gap: 12px 16px;
+  padding: clamp(13px, 2vw, 20px);
 }
 
 .docente-curso-campo {
   display: grid;
   flex: 1 1 15rem;
   min-width: 0;
-  gap: 4px;
+  gap: 5px;
 }
 
 .docente-curso-campo label,
 .docente-resumen dt {
-  color: var(--tenue);
-  font-size: 12px;
+  color: var(--aventura-dorado-suave);
+  font-size: .7rem;
   font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 
 #curso-docente {
   width: 100%;
   min-width: 0;
-  min-height: 38px;
-  padding: 6px 10px;
+  min-height: 44px;
+  padding: 7px 10px;
   color: var(--texto);
-  background: var(--campo);
-  border: 1px solid var(--borde-fuerte);
-  border-radius: 4px;
+  background: #120724a8;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 10px;
   font: inherit;
   text-overflow: ellipsis;
 }
@@ -150,28 +178,26 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 }
 
 .docente-resumen {
-  display: flex;
-  flex: 0 1 auto;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-self: stretch;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   margin: 0;
 }
 
 .docente-resumen > div {
-  padding-inline-start: 12px;
-  border-inline-start: 2px solid var(--marco-sombra);
+  padding: 7px 12px;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 11px;
+  background: #1a1028a6;
 }
 
 .docente-resumen dd {
   margin: 0;
-  color: var(--dorado);
-  font: 700 19px/1.3 var(--fuente-mono);
-}
-
-#actualizar-docente {
-  min-height: 38px;
+  color: var(--aventura-dorado);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
 
 .docente-distribucion {
@@ -184,26 +210,26 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 .docente-seccion {
   min-width: 0;
   padding: clamp(13px, 2vw, 20px);
-  border-radius: 4px;
-  border-top: 2px solid var(--marco-dorado);
 }
 
 .docente-seccion-titulo {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding-bottom: 11px;
-  border-bottom: 1px solid var(--borde);
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--aventura-borde);
 }
 
 .docente-seccion-titulo h2 {
   margin: 0;
+  font-size: clamp(1.4rem, 2.8vw, 1.85rem);
   overflow-wrap: anywhere;
 }
 
 .docente-marca {
-  color: var(--marco-dorado);
-  font-size: 12px;
+  color: var(--aventura-dorado);
+  font-size: .68rem;
+  text-shadow: 0 0 9px #f4c66172;
 }
 
 .seguimiento-estudiantes {
@@ -223,19 +249,18 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   padding: 11px;
   text-align: left;
   color: var(--texto);
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 4px;
-}
-
-.docente-estudiante:hover,
-.docente-estudiante[aria-pressed="true"] {
-  background: #39264b;
-  border-color: var(--marco-dorado);
+  background: linear-gradient(110deg, #352447, #251636c7);
+  border: 1px solid var(--aventura-borde);
+  border-radius: 12px;
+  --arcano-control-elevar: var(--arcano-elevar-ficha);
 }
 
 .docente-estudiante[aria-pressed="true"] {
-  box-shadow: inset 3px 0 var(--dorado);
+  --arcano-control-borde: var(--arcano-dorado);
+  --arcano-control-aura: var(--arcano-aura-dorada);
+  background: linear-gradient(110deg, #463047, #2a1939);
+  border-color: #f4c66185;
+  box-shadow: 0 0 9px #f4c66128;
 }
 
 .docente-estudiante-icono {
@@ -243,10 +268,11 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   width: 38px;
   aspect-ratio: 1;
   place-items: center;
-  color: var(--dorado);
-  background: #39264b;
-  border: 1px solid var(--borde-fuerte);
-  font: 700 16px var(--fuente-mono);
+  color: var(--aventura-dorado-suave);
+  background: #422b50;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 10px;
+  font-weight: 700;
 }
 
 .docente-estudiante-datos {
@@ -265,10 +291,12 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 }
 
 .docente-estudiante progress {
+  display: block;
+  width: 100%;
   height: 5px;
   appearance: none;
   border: 0;
-  border-radius: 3px;
+  border-radius: 999px;
   background: #5c4766;
 }
 
@@ -278,12 +306,12 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 }
 
 .docente-estudiante progress::-webkit-progress-value {
-  background: var(--dorado);
+  background: var(--aventura-boton);
   border-radius: 3px;
 }
 
 .docente-estudiante progress::-moz-progress-bar {
-  background: var(--dorado);
+  background: var(--aventura-boton);
   border-radius: 3px;
 }
 
@@ -303,9 +331,9 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   padding: 16px;
   color: var(--tenue);
   text-align: center;
-  background: var(--superficie);
-  border: 1px dashed var(--borde-fuerte);
-  border-radius: 4px;
+  background: radial-gradient(ellipse at 50% 35%, #4a305275, #1a1028a6 72%);
+  border: 1px solid var(--aventura-borde);
+  border-radius: 12px;
 }
 
 .docente-historial-vacio p {
@@ -327,7 +355,7 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   background: #401f37;
   border: 1px solid #ae6378;
   border-inline-start-width: 3px;
-  border-radius: 4px;
+  border-radius: 10px;
   color: var(--rojo);
 }
 
@@ -337,9 +365,9 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 
 .seguimiento-intento.docente-intento {
   padding: 0;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 4px;
+  background: #221430;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 10px;
 }
 
 .docente-regiones {
@@ -349,17 +377,18 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   margin-top: 12px;
 }
 
-.docente-region-boton {
-  min-height: 38px;
+#vista-docente .docente-region-boton {
   min-width: 0;
-  padding-inline: 5px;
-  font-size: 13px;
+  padding-inline: 4px;
+  font-size: .74rem;
 }
 
-.docente-region-boton[aria-pressed="true"] {
-  color: #261437;
-  background: var(--dorado);
-  border-color: var(--dorado);
+#vista-docente .docente-region-boton[aria-pressed="true"] {
+  --arcano-control-borde: var(--arcano-dorado);
+  --arcano-control-aura: var(--arcano-aura-dorada);
+  color: #241038;
+  background: var(--aventura-boton);
+  border-color: var(--aventura-dorado);
 }
 
 .docente-region-titulo {
@@ -376,8 +405,7 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 }
 
 .docente-region-titulo h3 {
-  color: var(--texto);
-  font-size: 14px;
+  font-size: 1.24rem;
 }
 
 .docente-misiones {
@@ -398,9 +426,9 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 
 .docente-mision-historial {
   min-width: 0;
-  border: 1px solid var(--borde);
-  border-radius: 4px;
-  background: var(--superficie);
+  border: 1px solid var(--aventura-borde);
+  border-radius: 12px;
+  background: #291a3b;
 }
 
 .docente-mision-historial[open] {
@@ -414,6 +442,8 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   min-height: 44px;
   gap: 6px 10px;
   padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 11px;
   list-style: none;
   cursor: pointer;
 }
@@ -433,8 +463,10 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 }
 
 .docente-mision-historial[open] > summary {
-  background: #36234a;
-  border-bottom: 1px solid var(--borde);
+  background: #39264d;
+  border-bottom-color: var(--aventura-borde);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .docente-mision-detalle {
@@ -511,7 +543,7 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   color: #eadcf3;
   background: #432f57;
   border: 1px solid #77598c;
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   text-align: center;
@@ -545,8 +577,17 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   padding: 8px 10px;
   color: var(--texto);
   background: #342143;
-  border-inline-start: 2px solid var(--marco-dorado);
+  border-inline-start: 2px solid var(--aventura-dorado);
+  border-radius: 6px;
   overflow-wrap: anywhere;
+}
+
+.docente .seguimiento-sql {
+  color: #f3e5f6;
+  background: #160c23;
+  border: 1px solid var(--aventura-borde);
+  border-radius: 8px;
+  font: .82rem/1.55 "JetBrains Mono", ui-monospace, monospace;
 }
 
 @media (max-width: 760px) {
@@ -555,8 +596,15 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   }
 
   .docente-ilustracion {
-    inset-inline-start: 43%;
-    opacity: .52;
+    inset-inline-start: 28%;
+    mask-image: linear-gradient(90deg, transparent, #000 88%);
+    opacity: .66;
+  }
+
+  .docente-misiones {
+    max-height: none;
+    overflow: visible;
+    padding-inline: 0;
   }
 
   .docente-curso-campo {
@@ -565,6 +613,29 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
 
   .docente-resumen {
     flex-grow: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .contenedor:has(#vista-docente:not([hidden])) {
+    padding: 16px 12px 24px;
+  }
+
+  body:has(#vista-docente:not([hidden])) .barra {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  body:has(#vista-docente:not([hidden])) :is(.marca, .estadisticas) {
+    gap: 8px;
+  }
+
+  .docente-resumen {
+    flex-basis: 100%;
+  }
+
+  #vista-docente #actualizar-docente {
+    width: 100%;
   }
 }
 

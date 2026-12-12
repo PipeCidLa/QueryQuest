@@ -24,6 +24,11 @@ function cambiarPersonaje(paso) {
   aplicarPersonaje();
 }
 
+function mostrarPassword(visible) {
+  $('password').type = visible ? 'text' : 'password';
+  $('alternar-password').setAttribute('aria-pressed', String(visible));
+}
+
 function cambiarModo(crearCuenta) {
   registro = crearCuenta;
   $('campos-registro').hidden = !registro;
@@ -31,14 +36,13 @@ function cambiarModo(crearCuenta) {
   $('nombre-visible').required = registro;
   $('correo').required = registro;
   $('password').autocomplete = registro ? 'new-password' : 'current-password';
+  mostrarPassword(false);
   $('boton-acceso').textContent = registro ? 'Crear mi cuenta' : 'Iniciar sesión';
-  $('boton-registro').textContent = registro ? 'Ya tengo cuenta' : 'Crear cuenta';
+  $('boton-registro').textContent = registro ? 'Inicia sesión' : 'Crea tu cuenta';
+  $('texto-alternar-acceso').textContent = registro ? '¿Ya tienes cuenta?' : '¿Primera vez en el reino?';
   $('descripcion-acceso').textContent = registro
-    ? 'Crea tu cuenta para guardar tus misiones y tu progreso.'
+    ? 'Crea tu cuenta y guarda tu progreso.'
     : 'Ingresa con tu usuario y contraseña para continuar tu aventura.';
-  $('ayuda-acceso').textContent = registro
-    ? '¿Ya te registraste? Selecciona «Ya tengo cuenta».'
-    : '¿Es tu primera vez? Selecciona «Crear cuenta» antes de completar el registro.';
   limpiarErrores();
   mostrarMensajeAuth('');
   $('nombre-usuario').focus();
@@ -89,8 +93,9 @@ async function enviarAcceso(evento) {
   }
 
   enviando = true;
+  mostrarPassword(false);
   $('boton-acceso').disabled = true;
-  $('boton-registro').disabled = true;
+  $('boton-registro').setAttribute('aria-disabled', 'true');
   $('formulario-entrada').setAttribute('aria-busy', 'true');
   mostrarMensajeAuth(registro ? 'Creando tu cuenta…' : 'Comprobando tus datos…');
   try {
@@ -105,13 +110,13 @@ async function enviarAcceso(evento) {
     }
   } catch (error) {
     const mensaje = !registro && error.status === 401
-      ? 'Usuario o contraseña incorrectos. Si todavía no tienes una cuenta, selecciona «Crear cuenta».'
+      ? 'Usuario o contraseña incorrectos.'
       : error.message;
     mostrarMensajeAuth(mensaje, 'error');
   } finally {
     enviando = false;
     $('boton-acceso').disabled = false;
-    $('boton-registro').disabled = false;
+    $('boton-registro').removeAttribute('aria-disabled');
     $('formulario-entrada').removeAttribute('aria-busy');
   }
 }
@@ -145,7 +150,11 @@ async function cerrarSesion() {
 
 export function initEntrada() {
   $('formulario-entrada').onsubmit = enviarAcceso;
-  $('boton-registro').onclick = () => cambiarModo(!registro);
+  $('boton-registro').onclick = evento => {
+    evento.preventDefault();
+    if (!enviando) cambiarModo(!registro);
+  };
+  $('alternar-password').onclick = () => mostrarPassword($('password').type === 'password');
   $('volver-entrada').onclick = () => mostrarVista('menu', 'titulo-menu');
   $('personaje-anterior').onclick = () => cambiarPersonaje(-1);
   $('personaje-siguiente').onclick = () => cambiarPersonaje(1);

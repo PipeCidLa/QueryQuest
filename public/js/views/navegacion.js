@@ -5,6 +5,8 @@ import { $, enfocar } from '../utils/dom.js';
 
 export function mostrarVista(vista, idTitulo) {
   document.body.classList.toggle('en-campamento', vista === 'campamento');
+  document.body.classList.toggle('en-mision', vista === 'mision');
+  document.body.classList.toggle('en-historial', vista === 'historial');
   document.body.classList.toggle('en-constancia', vista === 'constancia');
   const esEntrada = vistasEntrada.includes(vista);
   $('cabecera').hidden = esEntrada;

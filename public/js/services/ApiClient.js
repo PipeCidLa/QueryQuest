@@ -3,7 +3,7 @@ import { API_BASE } from '../config.js';
 
 let csrfToken = null;
 
-async function request(metodo, ruta, body) {
+async function request(metodo, ruta, body, renovarAcceso = true) {
   if (metodo !== 'GET' && !csrfToken) {
     await request('GET', '/auth/sesion');
   }
@@ -23,6 +23,12 @@ async function request(metodo, ruta, body) {
   const data = await res.json().catch(() => null);
   if (data?.csrf_token) csrfToken = data.csrf_token;
   if (!res.ok || data === null) {
+    const esAcceso = metodo === 'POST' && (ruta === '/auth/login' || ruta === '/auth/registro');
+    // PHP comprueba el token antes de procesar el formulario de acceso.
+    if (esAcceso && renovarAcceso && res.status === 403 && data?.codigo === 'csrf_desactualizado') {
+      csrfToken = null;
+      return request(metodo, ruta, body, false);
+    }
     const err = new Error(data?.retroalimentacion || data?.error || 'El servidor no devolvió una respuesta válida.');
     err.status = res.status;
     if (res.status === 401 || res.status === 403) csrfToken = null;

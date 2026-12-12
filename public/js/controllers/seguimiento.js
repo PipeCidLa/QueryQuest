@@ -35,6 +35,7 @@ function elemento(etiqueta, texto, clase) {
 
 function tarjetaIntento(intento) {
   const ficha = elemento('details', undefined, 'seguimiento-intento');
+  ficha.dataset.estado = intento.estado;
   const estado = nombresEstado[intento.estado] ?? intento.estado;
   const titulo = `${intento.numero_orden} · ${intento.titulo} · ${estado}`;
   const resumen = elemento('summary', titulo);

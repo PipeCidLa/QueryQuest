@@ -2,7 +2,11 @@ import { ESTADOS_MISION } from '../config.js';
 import { estado } from '../state/GameState.js';
 import { $ } from '../utils/dom.js';
 
-const ICONOS = { inicial: '▣', intermedio: '▤', aplicacion: '◆' };
+const BANDERAS = {
+  inicial: 'bandera1.png',
+  intermedio: 'bandera2.png',
+  aplicacion: 'bandera3.png',
+};
 let regionSeleccionada = null;
 
 function pintarMisiones(region, abrirMision, enfocar) {
@@ -26,12 +30,13 @@ function pintarMisiones(region, abrirMision, enfocar) {
     boton.disabled = mision.estado_usuario === ESTADOS_MISION.BLOQUEADA;
     const numero = document.createElement('span');
     numero.className = 'numero-mision';
-    numero.textContent = (mision.estado_usuario === 'disponible' ? '⚑ ' : '') + String(mision.numero_orden).padStart(2, '0');
+    numero.textContent = String(mision.numero_orden).padStart(2, '0');
     if (mision.estado_usuario === 'disponible') boton.setAttribute('aria-current', 'step');
     const titulo = document.createElement('strong');
     titulo.textContent = mision.titulo;
     const situacion = document.createElement('small');
-    situacion.textContent = mision.completada ? 'Completada' : boton.disabled ? 'Bloqueada' : 'Disponible';
+    situacion.className = 'mision-estado';
+    situacion.textContent = mision.completada ? '✓ Completada' : boton.disabled ? 'Bloqueada' : 'Disponible';
     boton.append(numero, titulo, situacion);
     boton.onclick = () => abrirMision(mision.id_mision);
     lista.append(boton);
@@ -54,6 +59,7 @@ export function renderMapa(abrirMision) {
     const grupo = document.createElement('div');
     grupo.className = 'grupo';
     grupo.dataset.nivel = region.nivel;
+    grupo.classList.toggle('grupo--completada', region.completadas >= 10);
     const boton = document.createElement('button');
     boton.className = 'region';
     boton.type = 'button';
@@ -66,22 +72,25 @@ export function renderMapa(abrirMision) {
     boton.disabled = !region.desbloqueada;
     boton.setAttribute('aria-controls', 'region-detalle');
     boton.setAttribute('aria-expanded', String(region.id_region === regionSeleccionada));
-    const icono = document.createElement('span');
+    const icono = document.createElement('img');
     icono.className = 'mapa-icono';
-    icono.textContent = actual ? '⚑' : ICONOS[region.nivel] ?? '◆';
-    icono.setAttribute('aria-hidden', 'true');
+    icono.src = `assets/mapa/${BANDERAS[region.nivel] ?? BANDERAS.inicial}`;
+    icono.alt = '';
     const nombre = document.createElement('strong');
     nombre.textContent = region.nombre;
     const avance = document.createElement('small');
     avance.textContent = !region.desbloqueada ? 'Bloqueada'
       : !region.misiones.length ? 'Camino abierto · Próximamente'
         : `${region.completadas} / 10 misiones`;
-    boton.append(icono, nombre, avance);
+    const rotulo = document.createElement('span');
+    rotulo.className = 'region-rotulo';
+    rotulo.append(nombre, avance);
+    boton.append(icono, rotulo);
     if (actual && region.misiones.length) {
       const indicacion = document.createElement('span');
       indicacion.className = 'region-accion';
       indicacion.textContent = region.completadas === 0 ? 'Comenzar aquí →' : 'Continuar aquí →';
-      boton.append(indicacion);
+      rotulo.append(indicacion);
     }
     boton.onclick = () => pintarMisiones(region, abrirMision, true);
     grupo.append(boton);

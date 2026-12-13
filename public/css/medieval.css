@@ -331,10 +331,139 @@
   .acceso-campo input:focus { outline: 2px solid Highlight; outline-offset: 1px; }
 }
 
-.sprite[src$="/aventurero.png"],
-#imagen-previa[src$="/aventurero.png"] { object-view-box: inset(14% 24% 5% 12%); }
-.sprite[src$="/aventurera.png"],
-#imagen-previa[src$="/aventurera.png"] { object-view-box: inset(13% 19% 7% 19%); }
+.sprite[src$="/aventurero.png"] { object-view-box: inset(14% 24% 5% 12%); }
+.sprite[src$="/aventurera.png"] { object-view-box: inset(13% 19% 7% 19%); }
+
+/* Las dos opciones comparten el selector del registro y del Campamento. */
+#vista-personaje .tarjeta-personaje {
+  width: min(100%, 566px);
+  padding: clamp(18px, 4.6vw, 37px);
+  border: 1px solid rgba(232, 184, 90, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #302042f7, #1e142ef7);
+  box-shadow: 0 16px 42px #10091d99;
+  font-family: var(--aventura-sans);
+}
+
+#vista-personaje .sobretitulo {
+  color: #f0c578;
+  font: 700 .7rem/1.4 var(--aventura-sans);
+  letter-spacing: .17em;
+}
+
+#titulo-personaje {
+  margin: 7px 0 0;
+  color: #f7cf73;
+  font: 700 clamp(2rem, 6.6vw, 2.85rem)/1.12 var(--aventura-serif);
+}
+
+.selector-personaje {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-inline-size: 0;
+  margin: 24px 0 21px;
+  padding: 0;
+  border: 0;
+}
+
+.personaje-opcion {
+  --arcano-control-borde: #e8b85a;
+  --arcano-control-aura: 0 0 14px #e8b85a3b;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: clamp(9px, 2.5vw, 15px);
+  border: 1px solid #755c896e;
+  border-radius: 10px;
+  background: #21172df7;
+  color: #f1e2fa;
+  font: 700 .87rem/1.35 var(--aventura-sans);
+}
+
+.personaje-opcion[aria-pressed="true"] {
+  border-color: #e8b85a;
+  background: #30203bf7;
+  color: #ffe4a4;
+  box-shadow: inset 0 0 0 1px #e8b85a26, 0 0 15px #e8b85a3b;
+}
+
+.personaje-opcion-retrato {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  padding-block: 5px;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at 50% 65%, #c5965733, #6d4b9829 47%, transparent 75%);
+}
+
+.personaje-opcion-retrato::before {
+  position: absolute;
+  z-index: -1;
+  bottom: 5px;
+  left: 50%;
+  width: min(52%, 74px);
+  height: 11px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #120b1aa6;
+  box-shadow: 0 0 6px #120b1a8c;
+  content: "";
+}
+
+.personaje-opcion-retrato .sprite {
+  display: block;
+  width: min(100%, 114px);
+  height: clamp(115px, 26vw, 153px);
+}
+
+.personaje-opcion-estado {
+  visibility: hidden;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e8b85a24;
+  color: #f7cf73;
+  font-size: .67rem;
+}
+
+.personaje-opcion[aria-pressed="true"] .personaje-opcion-estado { visibility: visible; }
+
+#vista-personaje .acciones-entrada .boton {
+  min-height: 42px;
+  padding-inline: 16px;
+  border-radius: 10px;
+  font: 700 .84rem/1.4 var(--aventura-sans);
+}
+
+#vista-personaje .acciones-entrada .boton--principal {
+  border-color: #ffe396;
+  background: linear-gradient(#ffe396, #f1be56 56%, #de9d31);
+}
+
+#mensaje-personaje { font-size: .83rem; overflow-wrap: anywhere; }
+#mensaje-personaje[data-estado="error"] { color: var(--rojo); }
+
+@media (max-width: 340px) {
+  .selector-personaje { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .personaje-opcion {
+    grid-template-columns: 78px minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    justify-items: start;
+    align-items: end;
+    column-gap: 11px;
+    text-align: left;
+  }
+  .personaje-opcion-retrato { grid-row: span 2; align-self: stretch; }
+  .personaje-opcion-retrato .sprite { height: 86px; }
+  .personaje-opcion-estado { align-self: start; }
+}
+
+@media (forced-colors: active) {
+  .personaje-opcion[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
+}
 
 :is(.en-campamento, .en-mision, .en-historial, :where(body:has(#vista-docente:not([hidden])))) {
   isolation: isolate;
@@ -468,8 +597,54 @@
   overflow-wrap: anywhere;
 }
 #vista-campamento .campamento-cabecera p { font-size: .87rem; }
-.campamento-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+
+.campamento-acciones {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.campamento-acciones > .boton {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.campamento-historial {
+  margin-top: 14px;
+  padding-top: 6px;
+  border-top: 1px solid #eed3a324;
+}
+
+.campamento-historial .enlace-menu {
+  width: fit-content;
+  min-height: 34px;
+  margin: 0;
+}
+
 #vista-campamento .campamento-escena { mask-image: linear-gradient(90deg, transparent, #000 36%); }
+/* Reserva sitio para el botón aunque el fondo se recorte o se desplace. */
+.campamento-portada .campamento-personaje { bottom: max(58px, 22%); }
+
+#vista-campamento #cambiar-personaje {
+  --arcano-control-borde: var(--arcano-dorado);
+  --arcano-control-aura: 0 0 13px #f4c66150;
+  position: absolute;
+  z-index: 1;
+  right: clamp(12px, 1.8vw, 22px);
+  bottom: 12px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-color: #f4c66170;
+  border-radius: 999px;
+  background: #23172cdb;
+  color: #f8e3b1;
+}
+
+@media (width < 720px) {
+  #vista-campamento .campamento-escena { mask-image: linear-gradient(transparent, #000 34%); }
+  #vista-campamento .campamento-cabecera { padding: 20px; }
+  #vista-campamento .campamento-acciones .boton { padding-inline: 9px; }
+}
 
 #vista-campamento .campamento-datos {
   gap: 10px;
@@ -540,19 +715,9 @@
 #vista-campamento .mapa-cabecera { padding: 18px 22px; }
 #vista-campamento .mapa-jugador { font: 700 .8rem/1.4 var(--aventura-sans); }
 
-/* Las banderas conservan sus anclajes separados de los edificios. */
-.mapa .mapa-escena { min-height: 0; aspect-ratio: 3 / 2; background: #eac68b; }
-.mapa-ilustracion { display: block; width: 100%; height: 100%; object-fit: cover; }
-.mapa-rio {
-  position: absolute;
-  top: 8%;
-  left: 7%;
-  color: #583d29;
-  font-weight: bold;
-  letter-spacing: 2px;
-  transform: rotate(-7deg);
-  pointer-events: none;
-}
+/* Las banderas señalan los destinos sin tapar sus rótulos en la ilustración. */
+.mapa .mapa-escena { min-height: 0; aspect-ratio: 16 / 9; background: #eac68b; }
+.mapa-ilustracion { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mapa .mapa-ruta { position: absolute; inset: 0; display: block; padding: 0; }
 .mapa .mapa-ruta .grupo {
   position: absolute;
@@ -560,9 +725,9 @@
   margin: 0;
   translate: -50% 0;
 }
-.mapa .grupo[data-nivel="inicial"] { left: 16%; bottom: 47%; }
-.mapa .grupo[data-nivel="intermedio"] { left: 58.5%; top: 50%; }
-.mapa .grupo[data-nivel="aplicacion"] { left: 85%; top: 30%; }
+.mapa .grupo[data-nivel="inicial"] { left: 18%; bottom: 54%; }
+.mapa .grupo[data-nivel="intermedio"] { left: 65%; top: 39%; }
+.mapa .grupo[data-nivel="aplicacion"] { left: 87%; bottom: 60%; }
 .mapa .region {
   width: max-content;
   max-width: 100%;
@@ -608,7 +773,7 @@
 .mapa .region:not(:disabled):hover .region-rotulo,
 .mapa .region[aria-expanded="true"] .region-rotulo { background-color: #432c50f2; }
 .mapa .mapa-icono {
-  width: clamp(82px, 8.5vw, 114px);
+  width: clamp(62px, 7vw, 96px);
   aspect-ratio: 1;
   margin: 0;
   object-fit: contain;
@@ -684,7 +849,6 @@
 #vista-campamento .logro--obtenido small { color: #f3d27a; }
 
 @media (max-width: 700px) {
-  #vista-campamento .campamento-escena { mask-image: linear-gradient(transparent, #000 34%); }
   #vista-campamento .campamento-datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #vista-campamento .campamento-avance { grid-column: auto; }
   #vista-campamento .campamento-avance label { gap: 3px; }
@@ -694,6 +858,8 @@
   #vista-campamento .logros-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 380px) {
+  #vista-campamento .campamento-cabecera { padding-inline: 15px; }
+  #vista-campamento .campamento-acciones .boton { font-size: .77rem; }
   #vista-campamento :is(.campamento-dato, .campamento-avance) { grid-template-columns: 25px minmax(0, 1fr); gap: 2px 6px; padding: 8px; }
   .hud-icono { width: 25px; height: 25px; padding: 4px; }
 }
@@ -844,7 +1010,7 @@
 
 @media (max-width: 700px) {
   .mapa .mapa-escena { aspect-ratio: auto; }
-  .mapa-ilustracion { height: auto; aspect-ratio: 3 / 2; }
+  .mapa-ilustracion { height: auto; }
   .mapa .mapa-ruta {
     position: static;
     display: grid;
@@ -863,8 +1029,5 @@
   .mapa .region strong { font-size: 12px; }
   .mapa .region-rotulo { width: 100%; min-width: 0; padding-inline: 5px; }
   .mapa .region-accion { overflow-wrap: anywhere; }
-  .mapa-rio { font-size: 12px; }
-  .campamento-portada .campamento-cabecera { padding: 23px; }
-  .campamento-portada #continuar-aventura { max-width: 100%; }
   .pergamino-inicial { padding: 28px 19px 22px; border-width: 5px; }
 }

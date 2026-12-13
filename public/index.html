@@ -6,11 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="QueryQuest: aprende SQL resolviendo misiones en el Reino de Datos.">
   <title>QueryQuest · Campamento SQL</title>
+  <link rel="icon" type="image/png" href="assets/interfaz/borrador_escudo.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/medieval.css">
   <link rel="stylesheet" href="css/seguimiento.css">
   <link rel="stylesheet" href="css/mision.css">
   <link rel="stylesheet" href="css/interacciones.css">
+  <link rel="stylesheet" href="css/constancia.css">
 </head>
 <body>
 
@@ -91,23 +93,23 @@
 
   <!-- Pantalla 2: elegir personaje -->
   <section id="vista-personaje" class="pantalla-entrada" hidden aria-labelledby="titulo-personaje">
-    <div class="tarjeta-entrada marco-medieval">
+    <div class="tarjeta-entrada tarjeta-personaje">
       <div class="sobretitulo">Prepara tu aventura</div>
       <h1 id="titulo-personaje" tabindex="-1">Elige tu personaje</h1>
 
-      <div class="selector-personaje">
-        <button id="personaje-anterior" class="boton" aria-label="Personaje anterior">‹</button>
-        <div class="previa-personaje">
-          <img id="imagen-previa" src="assets/personajes/aventurero.png" alt="">
-          <strong id="nombre-personaje" aria-live="polite">Aventurero</strong>
-        </div>
-        <button id="personaje-siguiente" class="boton" aria-label="Personaje siguiente">›</button>
-      </div>
+      <fieldset id="selector-personaje" class="selector-personaje" aria-label="Personajes disponibles"></fieldset>
+      <template id="plantilla-personaje">
+        <button class="personaje-opcion" type="button" aria-pressed="false">
+          <span class="personaje-opcion-retrato"><img class="sprite" alt=""></span>
+          <strong class="personaje-opcion-nombre"></strong>
+          <span class="personaje-opcion-estado" aria-hidden="true">✓ Seleccionado</span>
+        </button>
+      </template>
 
       <p id="mensaje-personaje" role="status" hidden></p>
       <div class="acciones-entrada">
-        <button id="volver-entrada" class="boton">← Volver</button>
-        <button id="comenzar" class="boton boton--principal">Entrar al campamento</button>
+        <button id="volver-entrada" class="boton" type="button">← Volver</button>
+        <button id="comenzar" class="boton boton--principal" type="button">Entrar al campamento</button>
       </div>
     </div>
   </section>
@@ -122,26 +124,28 @@
           <div class="campamento-cabecera">
             <div class="sobretitulo">Tu refugio</div>
             <h1 id="titulo-campamento" tabindex="-1">Campamento</h1>
-            <p id="bienvenida"></p>
-            <div class="campamento-identidad">
+            <p class="campamento-identidad">
               <strong id="jugador-campamento">Estudiante</strong>
+              <span aria-hidden="true">·</span>
               <small id="personaje-campamento">Aventurero</small>
-            </div>
+            </p>
             <div class="campamento-acciones">
               <button id="continuar-aventura" class="boton boton--principal" type="button" aria-describedby="proxima-aventura">⚑ Jugar misión 01</button>
-              <button id="abrir-historial-propio" class="boton" type="button">Ver mis intentos</button>
               <button id="abrir-constancia" class="boton" type="button" hidden>Ver constancia</button>
             </div>
             <p id="constancia-error" role="status"></p>
-            <button id="volver-menu" class="enlace-menu" type="button">← Menú principal</button>
+            <div class="campamento-historial">
+              <button id="abrir-historial-propio" class="enlace-menu" type="button">Ver mis intentos</button>
+            </div>
           </div>
           <div class="campamento-escena" role="group" aria-label="Tu personaje junto a la fogata">
             <div class="campamento-paisaje">
               <img class="campamento-fondo" src="assets/escenarios/campamento-bosque-pixel.png" alt="Bosque nocturno en pixel art con una fogata">
-              <div class="campamento-personaje">
-                <img class="sprite" id="icono-campamento" src="assets/personajes/aventurero.png" alt="Tu personaje">
-              </div>
             </div>
+            <div class="campamento-personaje">
+              <img class="sprite" id="icono-campamento" src="assets/personajes/aventurero.png" alt="Tu personaje">
+            </div>
+            <button id="cambiar-personaje" class="boton" type="button">Cambiar personaje</button>
           </div>
         </section>
 
@@ -207,8 +211,8 @@
           </div>
 
           <div class="mapa-escena">
-            <img class="mapa-ilustracion" src="assets/escenarios/mapa-tabularia.webp" alt="Mapa de Tabularia junto al río Indexia, el almacén entre árboles y las minas de Vetatabla">
-            <span class="mapa-rio" aria-hidden="true">Río Indexia</span>
+            <img class="mapa-ilustracion" src="assets/escenarios/mapa-tabularia-campamento.webp"
+                 width="2720" height="1530" alt="Mapa de Tabularia con el Archivo, el Almacén del Paso y la Sierra de Vetatabla junto al río Indexia">
             <!-- Los botones de región/misión los crea js/views/mapa.js -->
             <nav class="mapa-ruta" id="ruta-misiones" aria-label="Regiones de la aventura"></nav>
           </div>
@@ -306,18 +310,91 @@
         <button id="siguiente-historial-propio" class="boton" type="button" hidden>Ver intentos anteriores</button>
       </section>
 
-      <section id="vista-constancia" class="panel seguimiento constancia" hidden aria-labelledby="titulo-constancia">
+      <section id="vista-constancia" class="constancia" hidden aria-labelledby="titulo-constancia">
         <div class="constancia-acciones">
           <button id="volver-constancia" class="boton" type="button">Volver al campamento</button>
           <button id="imprimir-constancia" class="boton boton--principal" type="button">Imprimir o guardar PDF</button>
         </div>
-        <p>QueryQuest · La compuerta de Tabularia</p>
-        <h1 id="titulo-constancia" tabindex="-1">Constancia de finalización</h1>
-        <h2 id="constancia-nombre"></h2>
-        <p id="constancia-resumen"></p>
-        <h3>Logros obtenidos</h3>
-        <ul id="constancia-logros"></ul>
-        <p id="constancia-fecha"></p>
+
+        <div class="constancia-pergamino">
+          <svg class="constancia-grano" width="100%" height="100%" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="grano-pergamino">
+                <feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="3" stitchTiles="stitch"/>
+                <feColorMatrix type="saturate" values="0"/>
+              </filter>
+              <symbol id="esquina-pergamino" viewBox="0 0 72 72">
+                <path d="M4 66V21Q4 4 21 4h45M10 56V25q0-15 15-15h31" fill="none" stroke="#a26d29" stroke-width="1.4"/>
+                <path d="M10 44c12-1 4-15 12-22s21 0 22-12M16 36c4 1 10-3 10-10 8 0 12-6 10-10M14 51c12-5 17-13 20-21 7-3 13-8 17-16" fill="none" stroke="#4b2d69" stroke-width="1.7" stroke-linecap="round"/>
+                <path d="M14 14l9 3-6 6zm14 19 5-5 5 5-5 5zM8 59l3-3 3 3-3 3zM56 11l3-3 3 3-3 3z" fill="#b98934"/>
+                <circle cx="14" cy="14" r="2.7" fill="#8b202e"/>
+              </symbol>
+            </defs>
+            <rect width="100%" height="100%" filter="url(#grano-pergamino)"/>
+          </svg>
+          <span class="constancia-rodillo constancia-rodillo--izquierdo" aria-hidden="true"></span>
+          <span class="constancia-rodillo constancia-rodillo--derecho" aria-hidden="true"></span>
+          <div class="constancia-marco" aria-hidden="true">
+            <svg class="constancia-esquina" viewBox="0 0 72 72" focusable="false"><use href="#esquina-pergamino"/></svg>
+            <svg class="constancia-esquina" viewBox="0 0 72 72" focusable="false"><use href="#esquina-pergamino"/></svg>
+            <svg class="constancia-esquina" viewBox="0 0 72 72" focusable="false"><use href="#esquina-pergamino"/></svg>
+            <svg class="constancia-esquina" viewBox="0 0 72 72" focusable="false"><use href="#esquina-pergamino"/></svg>
+          </div>
+
+          <div class="constancia-cuerpo">
+            <p class="constancia-estandarte">
+              <svg viewBox="0 0 28 32" aria-hidden="true" focusable="false">
+                <path d="M3 3h22v12c0 7-4.5 11-11 14C7.5 26 3 22 3 15Z" fill="#38234f" stroke="#e7b958" stroke-width="2"/>
+                <path d="M7 9h14M8 14h12M9 19h10M12 9v12m4-12v12" fill="none" stroke="#f8dfa0" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              QueryQuest · La compuerta de Tabularia
+            </p>
+            <h1 id="titulo-constancia" tabindex="-1">Constancia de finalización</h1>
+            <p class="constancia-otorgante">El Consejo del Río Indexia otorga el presente pergamino a</p>
+            <h2 id="constancia-nombre"></h2>
+            <div class="constancia-divisor" aria-hidden="true">
+              <svg viewBox="0 0 32 14" focusable="false">
+                <path d="m16 1 6 6-6 6-6-6Z" fill="#4b2d69" stroke="#b98934"/>
+                <path d="m16 4 3 3-3 3-3-3zM4 4l3 3-3 3-3-3zm24 0 3 3-3 3-3-3z" fill="#b98934"/>
+              </svg>
+            </div>
+            <p class="constancia-rango">Guardián del Cauce de Tabularia · Nivel Aplicación SQL</p>
+            <p id="constancia-resumen"></p>
+
+            <ul class="constancia-cifras" aria-label="Resumen del progreso">
+              <li><strong id="constancia-misiones"></strong> Misiones</li>
+              <li><strong id="constancia-xp"></strong> XP Acumulados</li>
+              <li><strong id="constancia-regiones"></strong> Regiones</li>
+            </ul>
+            <h3 id="constancia-titulo-logros">Logros regionales obtenidos</h3>
+            <ul id="constancia-logros" class="constancia-logros" aria-labelledby="constancia-titulo-logros"></ul>
+
+            <div class="constancia-pie">
+              <time id="constancia-fecha"></time>
+              <p class="constancia-firma">
+                <strong>QueryQuest · Forjado por Rosso &amp; Cid</strong>
+                <span>AIEP Sede Valparaíso</span>
+              </p>
+            </div>
+          </div>
+
+          <svg class="constancia-sello" viewBox="0 0 108 116" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="lacre-tabularia" cx=".35" cy=".28" r=".72">
+                <stop stop-color="#b53344"/>
+                <stop offset=".62" stop-color="#8b202e"/>
+                <stop offset="1" stop-color="#58101a"/>
+              </radialGradient>
+            </defs>
+            <path d="M28 62 19 112l18-9l12 11l7-47Z" fill="#5e141f" stroke="#491018"/>
+            <path d="m51 65 15 49 9-15 17 6-16-46Z" fill="#7c1c29" stroke="#491018"/>
+            <path d="M53 6c6-2 11 4 16 4 6 0 10 0 14 5 3 4 7 7 10 11 4 5 0 11 2 16 2 6 3 10 0 15-3 5-8 7-10 12-2 5-6 9-12 10-5 1-7 6-14 6-6 1-9-2-15-2-5 1-9-2-14-4-6-1-7-6-11-9-4-3-9-5-10-11-1-5 1-10-1-15-2-5 1-10 4-15 3-4 7-6 9-11 3-5 8-6 14-7 6-1 11-5 18-5Z" fill="url(#lacre-tabularia)" stroke="#6c1925" stroke-width="2"/>
+            <circle cx="53" cy="45" r="33" fill="none" stroke="#ecc46f" stroke-dasharray="1 3.1" stroke-linecap="round" stroke-width="1.7"/>
+            <path d="M33 33h40m-40 25h40" stroke="#ecc46f" stroke-opacity=".55"/>
+            <text id="constancia-sello-misiones" x="53" y="49" text-anchor="middle" class="constancia-sello-numero"></text>
+            <text x="53" y="69" text-anchor="middle" class="constancia-sello-lugar">TABULARIA</text>
+          </svg>
+        </div>
       </section>
 
       <!-- Pantalla 4: misión -->
@@ -327,6 +404,8 @@
           <div>
             <div class="sobretitulo" id="etapa"></div>
             <h1 id="titulo-mision" tabindex="-1"></h1>
+            <button id="volver-a-ver-logro" class="boton boton--principal" type="button"
+                    aria-haspopup="dialog" aria-controls="cierre-region" hidden>Volver a ver logro</button>
           </div>
           <button id="volver-mapa" class="boton">← Volver al campamento</button>
         </div>
@@ -429,7 +508,9 @@
 
   <dialog id="bienvenida-mision" class="pergamino-inicial" aria-labelledby="bienvenida-mision-titulo" aria-describedby="bienvenida-mision-historia">
     <button id="cerrar-bienvenida-mision" class="cerrar-pergamino" type="button" aria-label="Cerrar ayuda de la primera misión">×</button>
-    <div class="sello-pergamino" aria-hidden="true">Q</div>
+    <div class="sello-pergamino" aria-hidden="true">
+      <img src="assets/interfaz/borrador_escudo.png" alt="" width="30" height="30">
+    </div>
     <p class="origen-pergamino">Archivo de Caminos · Tabularia</p>
     <h2 id="bienvenida-mision-titulo">Un encargo de Mara</h2>
     <p id="bienvenida-mision-historia">La expedición comienza en el archivo. Antes de partir, necesitamos consultar sus registros y saber con quién contamos.</p>

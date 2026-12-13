@@ -320,35 +320,6 @@ th {
   border-radius: 6px;
 }
 
-.selector-personaje {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 40px;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0;
-}
-
-.selector-personaje button { font: bold 24px var(--fuente-mono); }
-
-.previa-personaje {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  padding: 10px;
-  background: var(--superficie);
-  border: 1px solid #8256a4;
-  border-radius: 8px;
-  color: var(--dorado);
-}
-
-.previa-personaje img {
-  width: 112px;
-  height: 140px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
-
 /* ---------- Campamento ---------- */
 .campamento-cabecera,
 .campamento-accion {
@@ -767,9 +738,23 @@ button:disabled { cursor: wait; opacity: .65; }
 .campamento-portada { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); overflow: hidden; }
 .campamento-portada .campamento-cabecera { display: block; padding: 24px; min-width: 0; }
 .campamento-portada .campamento-cabecera p { overflow-wrap: anywhere; }
-.campamento-identidad { display: grid; gap: 3px; margin: 18px 0; overflow-wrap: anywhere; }
-.campamento-identidad strong { color: var(--dorado); }
-.campamento-identidad small { color: var(--tenue); }
+.campamento-cabecera .campamento-identidad {
+  display: flex;
+  align-items: baseline;
+  gap: .45rem;
+  margin: 0 0 20px;
+  color: var(--tenue);
+}
+
+.campamento-identidad strong {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--dorado);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.campamento-identidad small { flex-shrink: 0; font-size: inherit; }
 .campamento-portada .campamento-escena {
   min-height: 285px;
   container-type: size;
@@ -834,9 +819,13 @@ button:disabled { cursor: wait; opacity: .65; }
 .campamento-logros[open] .logros-indicador { transform: rotate(90deg); }
 .campamento-trabajo .mapa-cabecera { flex-wrap: wrap; gap: 15px; }
 .campamento-trabajo .mapa-ruta { padding-left: 16px; padding-right: 16px; gap: 10px; }
-@media (max-width: 700px) {
+@media (width < 720px) {
   .campamento-portada { grid-template-columns: 1fr; }
   .campamento-portada .campamento-escena { min-height: 230px; }
+  .campamento-portada .campamento-personaje .sprite { width: 80px; height: 100px; }
+}
+
+@media (max-width: 700px) {
   .campamento-personaje .sprite { width: 80px; height: 100px; }
   .campamento-datos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
   .campamento-avance { grid-column: 1 / -1; }

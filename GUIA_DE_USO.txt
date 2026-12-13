@@ -7,22 +7,23 @@ INICIO
 3. Abrir http://127.0.0.1:8080 y mantener abierta la terminal del servidor.
    Ctrl+C detiene el servidor. No usar Live Server ni abrir el HTML directamente.
 
-La instalación completa para otro computador está en README.md. Después de un
-pull, conservar .env.php-local y la base existente. Si ya están cargadas las
-treinta misiones y la constancia, importar actualizacion_ayuda_misiones.sql.
-Si ya existen las cuentas y la configuración, conservar setup_local.php para
-una instalación nueva. reset.sh elimina las bases locales.
+Consultar README.md para una instalación nueva, la revisión de permisos de
+MariaDB y las actualizaciones necesarias después de un pull.
 
 RECORRIDO PARA PRESENTAR
 - Crear cuenta: usuario, contraseña, nombre para mostrar y correo. Luego elegir
   personaje y entrar al campamento. Una cuenta existente entra con usuario y clave.
-- En el campamento, la bienvenida queda junto al bosque y el personaje aparece
-  al lado de la fogata. El resumen de nivel, XP y misiones está en una fila.
+- En el campamento, el nombre y el personaje aparecen bajo el título. Debajo
+  están la acción de misión, «Ver constancia» al completarlas y «Ver mis intentos».
+- «Cambiar personaje», junto a la fogata, abre el selector. «Guardar» aplica el
+  avatar a la cuenta. «Cancelar» vuelve al campamento con el personaje anterior.
+  Las misiones, los XP y los logros se conservan en ambos casos.
 - «Jugar misión 01» abre el primer ejercicio. Con avance, el botón muestra el
   número de la siguiente misión. En el mapa, pulsar la región marcada con la
   bandera abre su lista de misiones.
-- Leer la consigna, consultar la estructura de las tablas de la misión y abrir la pista si hace
-  falta. El editor acepta Ctrl+Enter o el botón Ejecutar.
+- La misión 01 abre un pergamino de bienvenida con el escudo y una explicación
+  del editor, las tablas y la pista. Se puede reabrir desde esa misión.
+- El editor acepta Ctrl+Enter o el botón Ejecutar.
 - El resultado aparece al ejecutar. Limpiar vacía el editor y oculta el resultado.
 - La ayuda complementaria aparece al cumplirse diez minutos desde la primera
   apertura de la misión o al décimo fallo por respuesta incorrecta o error de
@@ -30,13 +31,16 @@ RECORRIDO PARA PRESENTAR
 - Una respuesta correcta entrega 50 XP solo la primera vez y abre la misión
   siguiente. Los ejercicios completados se pueden repetir.
 - Al terminar las diez misiones aparece el cierre de historia con la insignia.
-  Se cierra con Escape o Volver al campamento. No se repite al volver a resolver.
+  Se cierra con Escape o Volver al campamento. Al abrir de nuevo la última
+  misión de la región, «Volver a ver logro» muestra su historia e insignia
+  sin ejecutar una consulta ni registrar un intento.
 - El botón «Logros», junto al mapa, abre el catálogo. «Ocultar logros» lo pliega.
   En móvil, las tres tarjetas se recorren con el desplazamiento de la página.
 - La primera región suma 500 XP. Recargar o volver a entrar conserva el personaje,
   las misiones, los puntos y el logro. El mapa abre el almacén y, al cerrar esa
   región, la sierra. Completar las 30 misiones otorga 1.500 XP y habilita la
-  constancia cuando se reúnen los tres logros.
+  constancia cuando se reúnen los tres logros. «Imprimir o guardar PDF» abre el
+  diálogo del navegador con el pergamino en formato A4 horizontal.
 - Ver mis intentos abre el historial de la cuenta desde el Campamento.
 
 DEMO DOCENTE
@@ -77,50 +81,10 @@ Límites: 5.000 bytes de consulta, 2 segundos de ejecución en MariaDB, 200 fila
 20 columnas y 128 KiB de resultados. En esta etapa se escribe SELECT sin
 comentarios SQL. Las pruebas no equivalen a una certificación de seguridad.
 
-DÓNDE TRABAJA CADA UNO
-- Carla: server/php/ para cuentas, evaluación e intentos; server/db/ para datos.
-- Felipe: public/index.html, public/css/styles.css y public/assets/ para interfaz
-  y recursos; public/js/views/ para su presentación y controllers/ para eventos.
-- public/js/config.js centraliza las rutas de los dos personajes.
-- public/js/services/ApiClient.js centraliza cookies, token CSRF y peticiones.
-- server/php/LEEME.txt describe los archivos y las rutas del backend actual.
-- README.md contiene instalación, estructura y sustitución de imágenes.
-
-El código anterior de Express se conserva como referencia en server/app.js y
-sus carpetas config, controllers, middleware, models, routes y services.
-No se usa npm start para este recorrido. public/js/services sí se usa.
-
-COMPROBACIONES DESDE LA RAÍZ
-C:\xampp\php\php.exe server/php/check_connections.php
-C:\xampp\php\php.exe server/php/tests/retroalimentacion_tests.php
-El segundo comando incluye las pruebas del nivel Inicial y del evaluador.
-Los resultados están en server/php/tests/RESULTADOS.txt.
-
-ANTES DEL COMMIT
-- Revisar git status y git diff para conocer los archivos que se compartirán.
-- Incluir las semillas y actualizaciones SQL junto con el código que las utiliza.
-- .env.php-local contiene claves de este computador y debe permanecer ignorado.
-  La plantilla .env.php-local.example sí se comparte.
-- El commit comparte archivos; Felipe importa los SQL necesarios en su base local.
-- No se cambió la configuración de Git ni se ejecutaron commit o push.
-
 SI NO ABRE
-- Confirmar la dirección http://127.0.0.1:8080 y que la terminal siga abierta.
-- Si el puerto está ocupado, revisar la terminal: puede haber otro servidor
-  anterior abierto. Detener ese proceso desde su terminal antes de iniciar otro.
-- Si la página no refleja cambios de estilos, recargar con Ctrl+F5.
-- Si PHP no conecta, iniciar MySQL y ejecutar check_connections.php.
-- El parallax y las entradas al bajar se desactivan con movimiento reducido.
-
-SIGUIENTE ETAPA
-Pendientes de este avance: recuperación por correo, edición de misiones desde el panel y despliegue definitivo.
-La decisión de dejar el mapa abierto y la propuesta de misiones adicionales
-se conversarán con Felipe; esta versión mantiene el mapa desplegable.
-
-PRESENTACIÓN MEDIEVAL Y COORDINACIÓN
-- public/css/medieval.css agrupa marcos, pergamino, mapa y cierre de región.
-- La tipografía y la evaluación SQL real se conservan.
-- La banderita indica la región y la misión disponibles. El mapa puede ocultarse.
-- La introducción de la misión 01 explica las tablas debajo del editor y las pistas.
-  Su cierre se recuerda por cuenta en ese navegador; no modifica progreso ni XP.
-- El trabajo de Felipe y las decisiones del equipo están en TRABAJO_EN_EQUIPO.md.
+- Confirmar que la terminal del servidor siga abierta y que la dirección sea
+  http://127.0.0.1:8080.
+- Si PHP informa un error de conexión, comprobar MySQL en XAMPP y ejecutar
+  C:\xampp\php\php.exe server/php/check_connections.php desde la raíz.
+- Si la página conserva estilos anteriores, recargar con Ctrl+F5.
+- Consultar las pruebas, instalación y actualización en README.md.

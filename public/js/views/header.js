@@ -56,7 +56,6 @@ export function renderHeader() {
         : 'Explora el mapa para comenzar tu aventura.';
   $('estado-aventura').hidden = !faseTerminada || hechas >= total;
   $('estado-aventura').textContent = 'Las próximas misiones todavía no están disponibles. Puedes repetir las del archivo.';
-  $('bienvenida').textContent = `Bienvenido a tu campamento, ${nombre}.`;
   renderLogros(p);
   mostrarAccesoConstancia(p);
 }

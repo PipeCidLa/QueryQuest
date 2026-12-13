@@ -47,8 +47,6 @@ export function initCampamento() {
     if (destino) abrirMision(destino.id_mision);
   };
 
-  $('volver-menu').onclick = () => mostrarVista('menu', 'titulo-menu');
-
   $('alternar-mapa').onclick = () => {
     const abrir = $('vista-mapa').hidden;
     abrirMapa(abrir);

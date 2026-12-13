@@ -75,6 +75,7 @@
   }
 }
 #vista-mision #titulo-mision:focus { outline: none; }
+#vista-mision #volver-a-ver-logro { margin-top: 10px; }
 #vista-mision .boton {
   min-height: 38px;
   padding: 8px 12px;
@@ -384,9 +385,8 @@
   outline-offset: 0;
   background: radial-gradient(circle at 37% 30%, #815077, #401e49 72%);
   box-shadow: 0 3px 7px #622e4c52;
-  color: #ffe4a4;
-  font: 700 1.18rem/1 var(--aventura-serif, "Almendra", Georgia, serif);
 }
+#bienvenida-mision .sello-pergamino img { display: block; object-fit: contain; image-rendering: pixelated; }
 #bienvenida-mision h2 { color: #3b210e; }
 #bienvenida-mision .encargo-pergamino {
   margin: 0 0 18px;

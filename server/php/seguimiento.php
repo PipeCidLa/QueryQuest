@@ -30,7 +30,11 @@ function estudiantesDocente(int $idDocente, int $idCurso): array
         GROUP BY u.id_usuario, u.nombre_usuario, u.nombre_visible
         ORDER BY u.nombre_visible, u.id_usuario");
     $consulta->execute([$idCurso, $idDocente]);
-    return ['curso' => $curso, 'estudiantes' => $consulta->fetchAll()];
+    $estudiantes = $consulta->fetchAll();
+    foreach ($estudiantes as $indice => $estudiante) {
+        $estudiantes[$indice]['xp_total'] = (int) $estudiante['xp_total'];
+    }
+    return ['curso' => $curso, 'estudiantes' => $estudiantes];
 }
 
 function estudianteDelCurso(int $idDocente, int $idCurso, int $idEstudiante): array

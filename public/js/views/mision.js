@@ -2,6 +2,7 @@
 
 import { prepararBienvenidaMision } from './bienvenida_mision.js';
 import { prepararAyudaMision } from './ayuda_mision.js';
+import { actualizarAccesoCierreRegion } from './cierre_region.js';
 import { estado } from '../state/GameState.js';
 import { $, crearTabla, mostrarMensaje, reiniciarResultado } from '../utils/dom.js';
 import { mostrarVista } from './navegacion.js';
@@ -63,6 +64,7 @@ export function pintarMisionEnPantalla(mision) {
   $('pista').setAttribute('aria-expanded', 'false');
 
   reiniciarResultado();
+  actualizarAccesoCierreRegion(mision);
   mostrarVista('mision', 'titulo-mision');
   prepararBienvenidaMision(mision);
   prepararAyudaMision(mision);

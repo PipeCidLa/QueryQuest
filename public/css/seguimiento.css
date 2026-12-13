@@ -29,6 +29,7 @@
 }
 
 .seguimiento-sql {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin-block: .5rem;
@@ -73,6 +74,11 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   border-radius: 10px;
   background: #1a1028a6;
   font: 700 .82rem/1.35 var(--aventura-sans);
+}
+
+#actualizar-docente:hover:not(:disabled) {
+  border-color: #f4c66186;
+  background: #4b3059b3;
 }
 
 .docente-portada {
@@ -587,7 +593,8 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   background: #160c23;
   border: 1px solid var(--aventura-borde);
   border-radius: 8px;
-  font: .82rem/1.55 "JetBrains Mono", ui-monospace, monospace;
+  font-size: .82rem;
+  line-height: 1.55;
 }
 
 @media (max-width: 760px) {
@@ -664,55 +671,5 @@ body:has(#vista-docente:not([hidden])) #jugador-cabecera {
   .docente-intento > summary::after {
     grid-column: 2;
     grid-row: 1;
-  }
-}
-
-.constancia {
-  text-align: center;
-}
-
-.constancia ul {
-  padding: 0;
-  list-style: none;
-}
-
-.constancia-acciones {
-  display: flex;
-  justify-content: center;
-  gap: .75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1.2rem;
-}
-
-#constancia-error:empty {
-  display: none;
-}
-
-@media print {
-  body.en-constancia {
-    background: white;
-    color: #1f2933;
-  }
-
-  body.en-constancia .cabecera,
-  body.en-constancia .constancia-acciones {
-    display: none;
-  }
-
-  body.en-constancia .constancia {
-    margin: 1.5cm auto;
-    padding: 1.5cm;
-    max-width: 16cm;
-    break-inside: avoid;
-    background: white;
-    color: #1f2933;
-    box-shadow: none;
-    border: 1px solid #555;
-  }
-
-  body.en-constancia .constancia h1,
-  body.en-constancia .constancia h2,
-  body.en-constancia .constancia h3 {
-    color: inherit;
   }
 }

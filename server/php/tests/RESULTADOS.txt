@@ -33,8 +33,7 @@ Las cuentas temporales y sus datos dependientes se eliminaron al terminar.
 La carga de misiones se repitio sin duplicar contenido y sin modificar los
 intentos, puntos ni logros que existian antes de la prueba.
 
-Alcance: nivel Inicial. Faltan veinte misiones, panel docente, recuperacion
-por correo, constancia, pruebas de esos modulos y despliegue definitivo.
+Alcance de la prueba del 20 de noviembre: nivel Inicial.
 Estas pruebas no equivalen a una certificacion de seguridad.
 
 REVISION ANTERIOR DE EXPERIENCIA Y RETROALIMENTACION
@@ -101,9 +100,7 @@ ACTUALIZACION VISUAL MEDIEVAL — 21 DE NOVIEMBRE DE 2026
 - Sin cambios en los scripts SQL, el evaluador PHP ni las credenciales locales.
 - git diff --check sin errores; .env.php-local ignorado y fuera del indice.
 
-Material de coordinacion: TRABAJO_EN_EQUIPO.md. Los diagramas enviados al profesor
-no se modificaron. El limite de intentos por mision y las pistas adicionales
-siguen pendientes de decision; no se incorporaron como parte del cambio visual.
+La ayuda complementaria se probó en la revisión posterior.
 
 
 AYUDA POR MISIÓN Y RECORRIDO COMPLETO
@@ -127,3 +124,14 @@ Entorno: PHP, MariaDB 10.4.28 de XAMPP y Chromium local.
   la constancia con fecha estable y el progreso después de recargar.
 - Al repetir la misión 30 se mantuvieron los 1.500 XP y los tres logros.
 - La prueba retiró sus cinco cuentas temporales al terminar.
+
+REGRESIÓN DE LA AUDITORÍA QA
+Fecha: 12 de diciembre de 2026.
+- php -l pasó en los 23 archivos PHP.
+- evaluador_tests.php, region_inicial_tests.php y retroalimentacion_tests.php
+  terminaron con código 0 contra MariaDB.
+- Chromium comprobó JetBrains Mono en el historial, los botones de constancia
+  hasta 480 px y el estado al pasar el cursor en Actualizar.
+- Las seis etiquetas de estado coincidieron en las funciones de renderizado.
+  El XP se convirtió a entero en la prueba con filas simuladas.
+- Quedaron pendientes las sesiones habituales de Carla y del docente.

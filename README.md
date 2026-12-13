@@ -13,7 +13,7 @@ El catálogo contiene treinta misiones distribuidas en Inicial, Intermedio y Apl
 Para detener el servidor, pulsar Ctrl+C en esa terminal. No hace falta iniciar
 Apache para este recorrido. No abrir `index.html` con doble clic ni usar Live Server.
 
-## Preparación en el computador de Felipe
+## Instalación en otro computador
 
 Abrir la carpeta del repositorio en Visual Studio Code. Todos los comandos se
 ejecutan en una terminal PowerShell situada en esa carpeta.
@@ -38,6 +38,8 @@ ejecutan en una terminal PowerShell situada en esa carpeta.
    C:\xampp\php\php.exe server/php/check_connections.php
    ```
 
+   `setup_local.php` prepara los permisos de MariaDB. `iniciar_php.bat` arranca PHP.
+
 4. Ejecutar `iniciar_php.bat`. La ruta utilizada es `C:\xampp\php\php.exe`;
    si XAMPP está en otra ubicación, ajustar esa ruta en el lanzador.
 
@@ -56,7 +58,8 @@ Los archivos SQL se comparten por Git; las bases locales y las credenciales no.
 Si ya tienes el nivel Inicial funcionando, importa los SQL que falten en el orden
 de instalación. Si ya tienes las treinta misiones y la constancia, importa solo
 `actualizacion_ayuda_misiones.sql` en phpMyAdmin con la cuenta de administración local.
-Las actualizaciones conservan los usuarios y su progreso.
+Las actualizaciones conservan los usuarios y su progreso. Los cambios de escudo,
+mapa, pergamino y constancia no requieren importar SQL de nuevo.
 
 ## Curso local de demostración
 
@@ -67,7 +70,9 @@ docente y matricular estudiantes existentes en el curso local, ejecuta desde la 
 C:\xampp\php\php.exe server/php/preparar_curso_demo.php alumno_uno alumno_dos
 ```
 
-Usa los nombres de usuario de las cuentas que ya existen. El comando crea
+Para preparar el curso sin matricular estudiantes todavía, ejecuta el comando sin
+argumentos. Para matricular, usa los nombres de usuario de las cuentas existentes.
+El comando crea
 `docente_demo` y `QQ-DEMO` en su primera ejecución. Muestra la contraseña inicial
 una sola vez. Guárdala fuera del repositorio. Puedes ejecutar el mismo comando con
 otro estudiante después de registrarlo. Las matrículas previas y la contraseña
@@ -78,7 +83,7 @@ del docente se conservan.
 ```text
 public/
   index.html                 Pantallas y elementos utilizados por las vistas
-  css/styles.css             Estilos, distribución y adaptación a móvil
+  css/                       Estilos generales, misiones, panel y constancia
   assets/                    Personajes, escenario e insignias
   js/
     main.js                  Inicio de la interfaz
@@ -115,14 +120,18 @@ mapa y treinta misiones progresivas en las tres regiones de Tabularia. Las consu
 ejecutan en la base de práctica con una cuenta de solo lectura. El servidor guarda
 intentos y concede 50 XP por misión únicamente en su primera resolución correcta.
 
-El campamento muestra al personaje junto a la fogata. «Jugar misión 01» y
+El Campamento muestra al personaje junto a la fogata. «Cambiar personaje» permite
+elegir otro avatar, guardar o cancelar. «Jugar misión 01» y
 «Continuar misión» con su número abren el ejercicio disponible. La bandera del
 mapa señala la región y la misión correspondiente. «Logros», junto al botón del
 mapa, abre el catálogo, donde se puede volver a plegar con «Ocultar logros».
 
 Cada región entrega un logro y muestra su cierre narrativo al completar sus
 diez misiones. El almacén se habilita al terminar el archivo y la sierra al
-terminar el almacén. Después de 30 misiones y tres logros, se habilita la constancia.
+terminar el almacén. Desde la última misión de cada región completada se puede
+volver a ver su logro. Con 30 misiones y tres logros se habilita la constancia
+en pergamino, con fecha de emisión y opción de guardar un PDF A4 horizontal.
+El estudiante consulta sus intentos y el docente los de su curso.
 La sesión y el progreso se conservan al recargar. Repetir una misión completada
 permite practicar sin volver a sumar XP.
 
@@ -141,14 +150,14 @@ Ambos efectos respetan la preferencia de movimiento reducido. No se animan los
 personajes. Los mensajes SQL identifican errores de escritura y diferencias
 de columnas, cantidad de filas, repetidos y orden.
 
-## Recursos visuales de Felipe
+## Recursos visuales
 
-- Personajes: `public/assets/personajes/aventurero.png` y `aventurera.png`.
-- Fondo de la fogata: `public/assets/escenarios/campamento.svg`.
-- Insignia: `public/assets/logros/archivo.svg`.
-- Catálogo de personajes y rutas: `public/js/config.js`.
-- Posición y tamaño junto al fuego: `.campamento-portada .campamento-personaje`
-  en `public/css/styles.css`.
+- Personajes en `public/assets/personajes/`. Las rutas se definen en `public/js/config.js`.
+- Fondo de la fogata en `public/assets/escenarios/campamento-bosque-pixel.png`.
+- El Campamento usa `public/assets/escenarios/mapa-tabularia-campamento.webp`. El panel docente usa `mapa-tabularia.webp` para su cabecera.
+- El escudo de la cabecera, la pestaña y el pergamino de bienvenida está en `public/assets/interfaz/borrador_escudo.png`.
+- La bienvenida de la misión 01 se define en `public/index.html` y sus estilos están en `public/css/mision.css`.
+- La constancia de finalización se estiliza en `public/css/constancia.css`. Sus tres insignias están en `public/assets/logros/`.
 
 Para reemplazar imágenes, conservar el nombre y formato o actualizar sus
 referencias. Los sprites admiten transparencia y se muestran completos con
@@ -168,10 +177,6 @@ alcance de las pruebas ejecutadas se registran en `server/php/tests/RESULTADOS.t
 
 ## Pendientes
 
-El estudiante puede consultar sus intentos y obtener la constancia imprimible
-después de completar el recorrido y conseguir los tres logros. El docente puede
-ver el progreso y los intentos de los estudiantes matriculados en su curso.
-
 Quedan pendientes la recuperación por correo, la edición y publicación de
 versiones desde el panel docente y la preparación del despliegue definitivo.
 
@@ -179,21 +184,8 @@ El servidor integrado está limitado a `127.0.0.1` y se utiliza para desarrollo.
 Para Apache, la raíz del sitio debe ser `public/` con la reescritura de `.htaccess`
 habilitada. El despliegue definitivo necesita su propia revisión.
 
-## Actualización visual del 21 de noviembre de 2026
+## Coordinación y entrega local
 
-La presentación medieval se organiza en `public/css/medieval.css`, conservando
-la tipografía de `styles.css`. El mapa ilustrado abre al entrar al campamento
-y puede ocultarse. La banderita marca el destino disponible y el botón principal
-abre directamente la primera misión pendiente, o permite volver a practicar.
-
-La misión 01 muestra una introducción en pergamino para cuentas sin misiones
-completadas. `public/js/views/bienvenida_mision.js` recuerda su cierre por cuenta
-en el almacenamiento local del navegador; no almacena puntos ni consultas.
-Las otras misiones no muestran esa introducción. La ayuda se puede volver a abrir
-desde la misión 01. El cierre de región conserva su condición de logro nuevo
-confirmado por PHP y ahora utiliza una banderola y la insignia.
-
-El reparto de tareas, rutas de recursos y observaciones pendientes del profesor
-está en [TRABAJO_EN_EQUIPO.md](TRABAJO_EN_EQUIPO.md). El mapa es una imagen generada
-para la propuesta visual, pendiente de revisión o sustitución por Felipe.
-Esta actualización no requiere cambios SQL ni nuevas dependencias.
+El reparto de trabajo está en [TRABAJO_EN_EQUIPO.md](TRABAJO_EN_EQUIPO.md).
+El paquete académico en `entrega_entregable_II/` se guarda localmente y queda
+excluido de Git junto con las credenciales de cada equipo.

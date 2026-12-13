@@ -17,14 +17,6 @@ let revisionHistorialDocente = 0;
 
 const totalMisiones = 30;
 const fechaIntento = new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium', timeStyle: 'short' });
-const estadosDocente = {
-  correcto: 'Correcta',
-  incorrecto: 'Resultado distinto',
-  error_sintaxis: 'Error de sintaxis',
-  rechazado_seguridad: 'Consulta no permitida',
-  timeout: 'Tiempo agotado',
-  error_evaluador: 'Fallo técnico',
-};
 
 function elemento(etiqueta, texto, clase) {
   const nodo = document.createElement(etiqueta);
@@ -47,7 +39,7 @@ function tarjetaIntento(intento) {
 }
 
 function indicadorDocente(resultado) {
-  const indicador = elemento('span', estadosDocente[resultado] ?? resultado, 'docente-intento-estado');
+  const indicador = elemento('span', nombresEstado[resultado] ?? resultado, 'docente-intento-estado');
   indicador.dataset.estado = resultado;
   return indicador;
 }

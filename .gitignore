@@ -61,5 +61,8 @@ temp/
 *.tmp
 *.bak
 
+# --- Paquete local del Aula Virtual -------------------------------------------
+/entrega_entregable_II/
+
 # Plantilla PHP sin credenciales reales
 !.env.php-local.example

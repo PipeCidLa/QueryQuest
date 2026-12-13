@@ -1,10 +1,11 @@
 // Entrada y registro comparten el formulario; cada modo valida solo sus campos.
-import { PERSONAJES } from '../config.js';
 import { estado } from '../state/GameState.js';
 import { $, mostrarMensajeAuth } from '../utils/dom.js';
 import { validarAcceso } from '../utils/validaciones.js';
 import { mostrarVista, abrirMapa } from '../views/navegacion.js';
-import { aplicarPersonaje, personajeActual } from '../views/personaje.js';
+import {
+  aplicarPersonajePorCodigo, iniciarSelectorPersonaje, marcarPersonajeEnSelector, personajeActual,
+} from '../views/personaje.js';
 import { ApiClient } from '../services/ApiClient.js';
 import { AuthService } from '../services/AuthService.js';
 import { MissionService } from '../services/MissionService.js';
@@ -16,12 +17,30 @@ import { iniciarConstancia, limpiarConstancia } from '../views/constancia.js';
 
 let registro = false;
 let enviando = false;
+let editandoPersonaje = false;
+let seleccionPersonaje;
 let abrirMisionDesdeMapa = () => {};
 export function registrarAbrirMision(fn) { abrirMisionDesdeMapa = fn; }
 
-function cambiarPersonaje(paso) {
-  estado.personajeActual = (estado.personajeActual + paso + PERSONAJES.length) % PERSONAJES.length;
-  aplicarPersonaje();
+function seleccionarPersonaje(codigo) {
+  seleccionPersonaje = codigo;
+  marcarPersonajeEnSelector(codigo);
+}
+
+function abrirSelectorPersonaje(editar = false) {
+  editandoPersonaje = editar;
+  seleccionarPersonaje(personajeActual().codigo);
+  $('titulo-personaje').textContent = editar ? 'Cambiar personaje' : 'Elige tu personaje';
+  $('volver-entrada').textContent = editar ? 'Cancelar' : '← Volver';
+  $('comenzar').textContent = editar ? 'Guardar' : 'Entrar al campamento';
+  mostrarMensajeAuth('');
+  mostrarVista('personaje', 'titulo-personaje');
+}
+
+function volverDelSelector() {
+  mostrarMensajeAuth('');
+  if (editandoPersonaje) mostrarVista('campamento', 'cambiar-personaje');
+  else mostrarVista('menu', 'titulo-menu');
 }
 
 function mostrarPassword(visible) {
@@ -59,8 +78,7 @@ async function irAlInicioDeSesion() {
     await abrirPanelDocente(estado.usuario.nombre_visible);
     return;
   }
-  estado.personajeActual = Math.max(0, PERSONAJES.findIndex(p => p.codigo === estado.usuario.personaje));
-  aplicarPersonaje();
+  aplicarPersonajePorCodigo(estado.usuario.personaje);
   await irAlCampamento();
 }
 
@@ -101,8 +119,8 @@ async function enviarAcceso(evento) {
   try {
     if (registro) {
       await AuthService.registrar(datos);
-      mostrarMensajeAuth('');
-      mostrarVista('personaje', 'titulo-personaje');
+      aplicarPersonajePorCodigo(estado.usuario.personaje);
+      abrirSelectorPersonaje();
     } else {
       await AuthService.login(datos);
       await irAlInicioDeSesion();
@@ -121,17 +139,25 @@ async function enviarAcceso(evento) {
   }
 }
 
-async function comenzarAventura() {
-  $('comenzar').disabled = true;
+async function guardarPersonaje() {
+  const controles = ['comenzar', 'volver-entrada', 'selector-personaje'];
+  controles.forEach(id => { $(id).disabled = true; });
+  mostrarMensajeAuth('Guardando personaje…');
   try {
-    const { usuario } = await ApiClient.patch('/usuarios/me', { personaje: personajeActual().codigo });
+    const { usuario } = await ApiClient.patch('/usuarios/me', { personaje: seleccionPersonaje });
     estado.usuario = usuario;
-    await irAlCampamento();
+    aplicarPersonajePorCodigo(usuario.personaje);
+    if (editandoPersonaje) {
+      estado.progreso.personajeCodigo = usuario.personaje;
+      mostrarVista('campamento', 'cambiar-personaje');
+    } else {
+      await irAlCampamento();
+    }
     mostrarMensajeAuth('');
   } catch (error) {
     mostrarMensajeAuth(error.message, 'error');
   } finally {
-    $('comenzar').disabled = false;
+    controles.forEach(id => { $(id).disabled = false; });
   }
 }
 
@@ -155,10 +181,10 @@ export function initEntrada() {
     if (!enviando) cambiarModo(!registro);
   };
   $('alternar-password').onclick = () => mostrarPassword($('password').type === 'password');
-  $('volver-entrada').onclick = () => mostrarVista('menu', 'titulo-menu');
-  $('personaje-anterior').onclick = () => cambiarPersonaje(-1);
-  $('personaje-siguiente').onclick = () => cambiarPersonaje(1);
-  $('comenzar').onclick = comenzarAventura;
+  $('cambiar-personaje').onclick = () => abrirSelectorPersonaje(true);
+  $('volver-entrada').onclick = volverDelSelector;
+  iniciarSelectorPersonaje(seleccionarPersonaje);
+  $('comenzar').onclick = guardarPersonaje;
   $('cerrar-sesion').onclick = cerrarSesion;
   iniciarSeguimiento();
   iniciarConstancia();

@@ -63,6 +63,9 @@ temp/
 
 # --- Paquete local del Aula Virtual -------------------------------------------
 /entrega_entregable_II/
+*.zip
+*.7z
+*.rar
 
 # Plantilla PHP sin credenciales reales
 !.env.php-local.example

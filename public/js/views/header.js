@@ -3,7 +3,23 @@
 import { estado } from '../state/GameState.js';
 import { $ } from '../utils/dom.js';
 import { renderLogros } from './logros.js';
-import { mostrarAccesoConstancia } from './constancia.js';
+
+export function actualizarTituloBarra(titulo, subtitulo = '', tituloPestana = titulo) {
+  document.title = tituloPestana === 'QueryQuest' ? tituloPestana : tituloPestana + ' · QueryQuest';
+  const principal = $('header-titulo');
+  const ruta = $('header-subtitulo');
+  if (principal.textContent === titulo && ruta.textContent === subtitulo) return;
+
+  principal.textContent = titulo;
+  ruta.textContent = subtitulo;
+  ruta.hidden = subtitulo === '';
+
+  const bloque = $('header-textos');
+  bloque.getAnimations().forEach(animacion => animacion.cancel());
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bloque.animate([{ opacity: .65 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  }
+}
 
 export function renderHeader() {
   const p = estado.progreso;
@@ -57,5 +73,5 @@ export function renderHeader() {
   $('estado-aventura').hidden = !faseTerminada || hechas >= total;
   $('estado-aventura').textContent = 'Las próximas misiones todavía no están disponibles. Puedes repetir las del archivo.';
   renderLogros(p);
-  mostrarAccesoConstancia(p);
+  $('abrir-constancia').hidden = p?.misiones_completadas !== 30 || p?.logros?.length !== 3;
 }

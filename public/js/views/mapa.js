@@ -57,7 +57,7 @@ export function renderMapa(abrirMision) {
     : 'Selecciona una región para volver a practicar sus misiones.';
   estado.regiones.forEach(region => {
     const grupo = document.createElement('div');
-    grupo.className = 'grupo';
+    grupo.className = 'grupo nodo-region';
     grupo.dataset.nivel = region.nivel;
     grupo.classList.toggle('grupo--completada', region.completadas >= 10);
     const boton = document.createElement('button');
@@ -72,10 +72,13 @@ export function renderMapa(abrirMision) {
     boton.disabled = !region.desbloqueada;
     boton.setAttribute('aria-controls', 'region-detalle');
     boton.setAttribute('aria-expanded', String(region.id_region === regionSeleccionada));
+    const banderin = document.createElement('span');
+    banderin.className = 'banderin';
     const icono = document.createElement('img');
-    icono.className = 'mapa-icono';
+    icono.className = 'mapa-icono banderin-grafico';
     icono.src = `assets/mapa/${BANDERAS[region.nivel] ?? BANDERAS.inicial}`;
     icono.alt = '';
+    banderin.append(icono);
     const nombre = document.createElement('strong');
     nombre.textContent = region.nombre;
     const avance = document.createElement('small');
@@ -83,9 +86,15 @@ export function renderMapa(abrirMision) {
       : !region.misiones.length ? 'Camino abierto · Próximamente'
         : `${region.completadas} / 10 misiones`;
     const rotulo = document.createElement('span');
-    rotulo.className = 'region-rotulo';
+    rotulo.className = 'region-rotulo etiqueta-region';
+    if (region.completadas >= 10 && region.desbloqueada) {
+      const marca = document.createElement('span');
+      marca.setAttribute('aria-hidden', 'true');
+      marca.textContent = '✓ ';
+      avance.prepend(marca);
+    }
     rotulo.append(nombre, avance);
-    boton.append(icono, rotulo);
+    boton.append(banderin, rotulo);
     if (actual && region.misiones.length) {
       const indicacion = document.createElement('span');
       indicacion.className = 'region-accion';

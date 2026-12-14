@@ -90,7 +90,6 @@ export function iniciarAyudaMision() {
     dialogo.close();
     if (enMision(contexto)) $('sql').focus();
   };
-  $('cerrar-ayuda-complementaria').onclick = cerrar;
   $('seguir-practicando').onclick = cerrar;
   $('ver-ayuda-complementaria').onclick = abrirAyuda;
   $('abrir-pista-desde-ayuda').onclick = () => {

@@ -213,10 +213,13 @@ th {
 .marca {
   display: flex;
   align-items: center;
-  gap: 13px;
+  flex: 1 1 260px;
+  min-width: 0;
+  gap: 11px;
 }
 
 .logo {
+  flex: none;
   display: grid;
   place-items: center;
   width: 42px;
@@ -227,7 +230,21 @@ th {
   box-shadow: 4px 4px #58386d;
 }
 
-.nombre-app { font: bold 23px var(--fuente-mono); }
+.barra-textos { min-width: 0; }
+.barra-titulo,
+.barra-subtitulo { overflow-wrap: anywhere; }
+.barra-titulo { font: 700 clamp(1.2rem, 2.75vw, 1.85rem)/1.15 var(--aventura-serif, Georgia, serif); }
+.barra-subtitulo {
+  margin-top: 3px;
+  font: 600 .75rem/1.3 var(--aventura-sans, system-ui, sans-serif);
+}
+@media (max-width: 640px) {
+  .barra { gap: 8px; }
+  .barra .marca { flex-basis: 100%; gap: 8px; }
+  .barra-subtitulo { display: none; }
+  .barra .estadisticas { width: 100%; align-items: center; gap: 6px; }
+  .barra #cerrar-sesion { margin-left: auto; white-space: nowrap; }
+}
 
 .estadisticas {
   display: flex;
@@ -803,7 +820,14 @@ button:disabled { cursor: wait; opacity: .65; }
 #estado-aventura { margin-top: 8px; }
 .campamento-recompensas { padding: 16px 8px; }
 .ultimo-logro { display: flex; align-items: center; gap: 14px; }
-.ultimo-logro img { flex-shrink: 0; object-fit: contain; image-rendering: pixelated; }
+:is(.ultimo-logro img, .logro-icono, .insignia-cierre) {
+  width: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.ultimo-logro img { height: 78px; }
+.logro-icono { height: 88px; }
 .ultimo-logro h2 { margin: 4px 0; }
 .ultimo-logro p { margin: 0; color: var(--tenue); }
 .campamento-recompensas .campamento-logros { margin: 12px 0 0; padding: 0; }
@@ -840,8 +864,7 @@ button:disabled { cursor: wait; opacity: .65; }
 .cierre-region::backdrop { background: #0c0717ce; }
 .cierre-region h2 { color: var(--dorado); margin: 8px 0 16px; }
 .cierre-region p { line-height: 1.65; }
-.cerrar-cierre { position: absolute; top: 8px; right: 12px; border: 0; background: transparent; color: var(--tenue); font-size: 27px; cursor: pointer; }
-.insignia-cierre { display: block; margin: 0 auto 12px; image-rendering: pixelated; }
+
 .cierre-resumen { color: var(--dorado); font-weight: bold; }
 @media (max-width: 550px) {
   .campamento-trabajo .lista-misiones { grid-template-columns: repeat(2, minmax(0, 1fr)); }

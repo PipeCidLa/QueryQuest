@@ -40,7 +40,6 @@ export function prepararBienvenidaMision(mision) {
 export function iniciarBienvenidaMision() {
   const dialogo = $('bienvenida-mision');
   const cerrar = () => { guardarVista(); dialogo.close(); $('sql').focus(); };
-  $('cerrar-bienvenida-mision').onclick = cerrar;
   $('entendido-bienvenida-mision').onclick = cerrar;
   $('ver-ayuda-inicial').onclick = abrirAyuda;
   dialogo.addEventListener('cancel', evento => { evento.preventDefault(); cerrar(); });

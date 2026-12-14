@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="QueryQuest: aprende SQL resolviendo misiones en el Reino de Datos.">
-  <title>QueryQuest · Campamento SQL</title>
-  <link rel="icon" type="image/png" href="assets/interfaz/borrador_escudo.png">
+  <title>QueryQuest</title>
+  <link rel="icon" type="image/png" href="assets/interfaz/escudo-sql.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/medieval.css">
   <link rel="stylesheet" href="css/seguimiento.css">
@@ -16,14 +16,16 @@
 </head>
 <body>
 
-  <!-- Cabecera (solo se ve después de las pantallas de entrada) -->
-  <header id="cabecera" class="cabecera" hidden>
+  <!-- La barra de acceso muestra la marca. Las estadísticas requieren sesión. -->
+  <header id="cabecera" class="cabecera">
     <div class="barra">
       <div class="marca">
-        <img class="logo" src="assets/interfaz/borrador_escudo.png" alt="">
-        <div>
-          <div class="nombre-app">QueryQuest</div>
-          <div class="texto-menor">CAMPAMENTO SQL</div>
+        <div class="logo" aria-hidden="true">
+          <img src="assets/interfaz/escudo-sql.png" alt="" width="32" height="40">
+        </div>
+        <div id="header-textos" class="barra-textos">
+          <div id="header-titulo" class="barra-titulo">QueryQuest</div>
+          <div id="header-subtitulo" class="barra-subtitulo">Tabularia · Reino de los Datos</div>
         </div>
       </div>
 
@@ -213,7 +215,7 @@
           <div class="mapa-escena">
             <img class="mapa-ilustracion" src="assets/escenarios/mapa-tabularia-campamento.webp"
                  width="2720" height="1530" alt="Mapa de Tabularia con el Archivo, el Almacén del Paso y la Sierra de Vetatabla junto al río Indexia">
-            <!-- Los botones de región/misión los crea js/views/mapa.js -->
+            <!-- Cada nodo de región se construye en js/views/mapa.js. -->
             <nav class="mapa-ruta" id="ruta-misiones" aria-label="Regiones de la aventura"></nav>
           </div>
           <section id="region-detalle" class="region-detalle" hidden aria-labelledby="titulo-region">
@@ -225,7 +227,7 @@
           </div>
           <section class="campamento-recompensas" aria-label="Logros de la aventura">
             <div class="ultimo-logro">
-              <img id="insignia-ultimo-logro" src="assets/logros/archivo.svg" alt="" width="50" height="50" hidden>
+              <img id="insignia-ultimo-logro" src="assets/logros/medalla1.png" alt="" height="78" hidden>
               <div><div class="sobretitulo" id="etiqueta-ultimo-logro">Tu próximo logro</div><h2 id="nombre-ultimo-logro">El archivo en orden</h2><p id="detalle-ultimo-logro" class="texto-menor">Completa las diez misiones del archivo de Tabularia.</p></div>
             </div>
           <details id="panel-logros" class="campamento-logros">
@@ -245,7 +247,7 @@
         <div class="docente-portada panel marco-medieval">
           <div class="docente-ilustracion" aria-hidden="true"></div>
           <div class="docente-sello" aria-hidden="true">
-            <img class="sprite" src="assets/interfaz/insignia-docente.png" alt="" width="40" height="40">
+            <img class="sprite" src="assets/interfaz/escudo-docente.png" alt="" width="40" height="50">
           </div>
           <div class="docente-identidad">
             <h1 id="titulo-docente" tabindex="-1">Panel docente</h1>
@@ -282,7 +284,7 @@
               <h2 id="titulo-historial-docente" tabindex="-1">Historial de intentos</h2>
             </div>
             <div id="guia-historial-docente" class="docente-historial-vacio">
-              <img class="sprite" src="assets/interfaz/insignia-docente.png" alt="" width="38" height="38">
+              <img class="sprite" src="assets/interfaz/escudo-docente.png" alt="" width="32" height="40">
               <p>Selecciona un estudiante para ver sus intentos.</p>
             </div>
             <div id="historial-docente" hidden>
@@ -493,48 +495,53 @@
     </div>
   </footer>
 
-  <dialog id="cierre-region" class="cierre-region marco-medieval" aria-labelledby="cierre-titulo" aria-describedby="cierre-historia">
-    <button id="cerrar-cierre" class="cerrar-cierre" type="button" aria-label="Cerrar resumen de la región">×</button>
-    <img id="insignia-cierre-region" class="insignia-cierre" src="assets/logros/archivo.svg" alt="" width="96" height="96">
-    <p id="cierre-banderola" class="cierre-banderola">Región completada</p>
-    <h2 id="cierre-titulo">El archivo en orden</h2>
-    <p id="cierre-historia"></p>
-    <p id="cierre-resumen" class="cierre-resumen"></p>
-    <div class="acciones-entrada">
-      <button id="cierre-campamento" class="boton boton--principal" type="button">Volver al campamento</button>
-      <button id="cierre-continuar" class="boton" type="button" hidden>Continuar al mapa →</button>
+  <dialog id="cierre-region" class="cierre-region dialogo-pergamino" aria-labelledby="cierre-titulo" aria-describedby="cierre-historia">
+    <div class="contenido-pergamino">
+      <div class="halo-insignia-cierre" aria-hidden="true">
+        <img id="insignia-cierre-region" class="insignia-cierre" src="assets/logros/medalla1.png" alt="" height="86">
+      </div>
+      <p id="cierre-banderola" class="cierre-banderola">Región completada</p>
+      <h2 id="cierre-titulo" tabindex="-1" autofocus>El archivo en orden</h2>
+      <p id="cierre-historia"></p>
+      <p id="cierre-resumen" class="cierre-resumen cartela-pergamino"></p>
+      <div class="acciones-entrada">
+        <button id="cierre-campamento" class="boton boton-pergamino" type="button">Volver al campamento</button>
+        <button id="cierre-continuar" class="boton boton-pergamino" type="button" hidden>Continuar al mapa →</button>
+      </div>
     </div>
   </dialog>
 
-  <dialog id="bienvenida-mision" class="pergamino-inicial" aria-labelledby="bienvenida-mision-titulo" aria-describedby="bienvenida-mision-historia">
-    <button id="cerrar-bienvenida-mision" class="cerrar-pergamino" type="button" aria-label="Cerrar ayuda de la primera misión">×</button>
-    <div class="sello-pergamino" aria-hidden="true">
-      <img src="assets/interfaz/borrador_escudo.png" alt="" width="30" height="30">
+  <dialog id="bienvenida-mision" class="pergamino-inicial dialogo-pergamino" aria-labelledby="bienvenida-mision-titulo" aria-describedby="bienvenida-mision-historia">
+    <div class="contenido-pergamino">
+      <div class="sello-pergamino" aria-hidden="true">
+        <img src="assets/interfaz/escudo-sql.png" alt="" width="32" height="40">
+      </div>
+      <p class="origen-pergamino">Archivo de Caminos · Tabularia</p>
+      <h2 id="bienvenida-mision-titulo" tabindex="-1" autofocus>Un encargo de Mara</h2>
+      <p id="bienvenida-mision-historia">La expedición comienza en el archivo. Antes de partir, necesitamos consultar sus registros y saber con quién contamos.</p>
+      <blockquote class="cartela-pergamino">«Empecemos por revisar a todos los habitantes. Cada consulta nos ayudará a preparar el siguiente paso.»</blockquote>
+      <div class="carta-pasos">
+        <h3>Tu primera consulta</h3>
+        <ol role="list">
+          <li><strong>Lee el objetivo</strong> y escribe tu consulta en el editor SQL.</li>
+          <li><strong>Consulta las tablas</strong> debajo del editor para conocer sus columnas.</li>
+          <li><strong>Usa Ver pista</strong> si necesitas una orientación.</li>
+          <li><strong>Pulsa Ejecutar</strong> para ver el resultado y la retroalimentación.</li>
+        </ol>
+      </div>
+      <button id="entendido-bienvenida-mision" class="boton boton-pergamino" type="button">Entendido · Abrir el editor →</button>
     </div>
-    <p class="origen-pergamino">Archivo de Caminos · Tabularia</p>
-    <h2 id="bienvenida-mision-titulo">Un encargo de Mara</h2>
-    <p id="bienvenida-mision-historia">La expedición comienza en el archivo. Antes de partir, necesitamos consultar sus registros y saber con quién contamos.</p>
-    <blockquote class="encargo-pergamino">«Empecemos por revisar a todos los habitantes. Cada consulta nos ayudará a preparar el siguiente paso.»</blockquote>
-    <div class="carta-pasos">
-      <h3>Tu primera consulta</h3>
-      <ol>
-        <li><strong>Lee el objetivo</strong> y escribe tu consulta en el editor SQL.</li>
-        <li><strong>Consulta las tablas</strong> debajo del editor para conocer sus columnas.</li>
-        <li><strong>Usa Ver pista</strong> si necesitas una orientación.</li>
-        <li><strong>Pulsa Ejecutar</strong> para ver el resultado y la retroalimentación.</li>
-      </ol>
-    </div>
-    <button id="entendido-bienvenida-mision" class="boton boton-pergamino" type="button">Entendido · Abrir el editor →</button>
   </dialog>
 
-  <dialog id="ayuda-complementaria" class="pergamino-inicial pergamino-complementario" aria-labelledby="titulo-ayuda-complementaria" aria-describedby="orientacion-ayuda-complementaria">
-    <button id="cerrar-ayuda-complementaria" class="cerrar-pergamino" type="button" aria-label="Cerrar ayuda complementaria">×</button>
-    <h2 id="titulo-ayuda-complementaria">Una pista para avanzar</h2>
-    <p id="orientacion-ayuda-complementaria">Puedes seguir practicando a tu ritmo. Revisa la pista de la misión o pide orientación a tu docente si la necesitas.</p>
-    <p id="pista-complementaria" class="encargo-pergamino" hidden></p>
-    <div class="acciones-ayuda-complementaria">
-      <button id="seguir-practicando" class="boton boton-pergamino" type="button" autofocus>Seguir practicando</button>
-      <button id="abrir-pista-desde-ayuda" class="boton boton-pergamino" type="button">Ver pista de la misión</button>
+  <dialog id="ayuda-complementaria" class="pergamino-inicial pergamino-complementario dialogo-pergamino" aria-labelledby="titulo-ayuda-complementaria" aria-describedby="orientacion-ayuda-complementaria">
+    <div class="contenido-pergamino">
+      <h2 id="titulo-ayuda-complementaria" tabindex="-1" autofocus>Una pista para avanzar</h2>
+      <p id="orientacion-ayuda-complementaria">Puedes seguir practicando a tu ritmo. Revisa la pista de la misión o pide orientación a tu docente si la necesitas.</p>
+      <p id="pista-complementaria" class="cartela-pergamino" hidden></p>
+      <div class="acciones-ayuda-complementaria">
+        <button id="seguir-practicando" class="boton boton-pergamino" type="button">Seguir practicando</button>
+        <button id="abrir-pista-desde-ayuda" class="boton boton-pergamino" type="button">Ver pista de la misión</button>
+      </div>
     </div>
   </dialog>
 

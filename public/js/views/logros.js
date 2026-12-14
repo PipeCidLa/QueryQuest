@@ -1,15 +1,15 @@
 import { $ } from '../utils/dom.js';
 
 const INSIGNIAS = new Map([
-  ['El archivo en orden', 'archivo'],
-  ['Provisiones listas', 'provisiones'],
-  ['El cauce recuperado', 'cauce'],
+  ['El archivo en orden', { archivo: 'medalla1.png', region: 'archivo' }],
+  ['Provisiones listas', { archivo: 'medalla2.png', region: 'almacen' }],
+  ['El cauce recuperado', { archivo: 'medalla3.png', region: 'sierra' }],
 ]);
 
 export function actualizarInsignia(imagen, nombre) {
   const recurso = INSIGNIAS.get(nombre);
   imagen.hidden = !recurso;
-  if (recurso) imagen.src = `assets/logros/${recurso}.svg`;
+  if (recurso) imagen.src = `assets/logros/${recurso.archivo}`;
 }
 
 export function renderLogros(jugador) {
@@ -33,6 +33,7 @@ export function renderLogros(jugador) {
     tarjeta.className = 'logro' + (logro.obtenido ? ' logro--obtenido' : '');
     tarjeta.dataset.logroId = logro.id_logro;
     tarjeta.dataset.obtenido = String(logro.obtenido);
+    tarjeta.dataset.region = INSIGNIAS.get(logro.nombre)?.region ?? '';
     const icono = document.createElement('img');
     icono.className = 'logro-icono';
     icono.alt = '';
@@ -50,6 +51,16 @@ export function renderLogros(jugador) {
       if (!Number.isNaN(fecha.getTime())) estado.textContent += ` · ${fecha.toLocaleDateString('es-CL')}`;
     }
     tarjeta.append(icono, nombre, descripcion, estado);
+    if (logro.obtenido) {
+      const ver = document.createElement('button');
+      ver.type = 'button';
+      ver.className = 'logro-reabrir';
+      ver.dataset.logroId = logro.id_logro;
+      ver.setAttribute('aria-label', `Ver pergamino de ${logro.nombre}`);
+      ver.setAttribute('aria-haspopup', 'dialog');
+      ver.setAttribute('aria-controls', 'cierre-region');
+      tarjeta.append(ver);
+    }
     contenedor.append(tarjeta);
   });
 }

@@ -155,9 +155,12 @@ de columnas, cantidad de filas, repetidos y orden.
 - Personajes en `public/assets/personajes/`. Las rutas se definen en `public/js/config.js`.
 - Fondo de la fogata en `public/assets/escenarios/campamento-bosque-pixel.png`.
 - El Campamento usa `public/assets/escenarios/mapa-tabularia-campamento.webp`. El panel docente usa `mapa-tabularia.webp` para su cabecera.
-- El escudo de la cabecera, la pestaña y el pergamino de bienvenida está en `public/assets/interfaz/borrador_escudo.png`.
-- La bienvenida de la misión 01 se define en `public/index.html` y sus estilos están en `public/css/mision.css`.
-- La constancia de finalización se estiliza en `public/css/constancia.css`. Sus tres insignias están en `public/assets/logros/`.
+- El escudo SQL dorado de QueryQuest se usa en la cabecera, la pestaña y la ayuda inicial. Se conserva el PNG transparente de Felipe en `public/assets/interfaz/escudo-sql.png`.
+- `public/assets/interfaz/pergamino.png`, obra de Felipe, es el fondo de las ventanas de cierre de región y de ayuda.
+- Las tres medallas de Felipe se comparten entre el Campamento, los cierres y la constancia. En `public/assets/logros/`, `medalla1.png` es El archivo en orden, `medalla2.png` es Provisiones listas y `medalla3.png` es El cauce recuperado. La constancia horizontal usa `public/css/constancia.css`.
+
+- Los banderines de las regiones están en `public/assets/mapa/`. Las rutas y su orden se definen en `public/js/views/mapa.js`.
+- La interfaz usa flecha dorada y guante interactivo en `public/assets/interfaz/`. El editor SQL usa el cursor de texto.
 
 Para reemplazar imágenes, conservar el nombre y formato o actualizar sus
 referencias. Los sprites admiten transparencia y se muestran completos con
@@ -187,5 +190,5 @@ habilitada. El despliegue definitivo necesita su propia revisión.
 ## Coordinación y entrega local
 
 El reparto de trabajo está en [TRABAJO_EN_EQUIPO.md](TRABAJO_EN_EQUIPO.md).
-El paquete académico en `entrega_entregable_II/` se guarda localmente y queda
-excluido de Git junto con las credenciales de cada equipo.
+La documentación académica se mantiene en la carpeta local Codequest. Los
+paquetes del Aula Virtual se guardan fuera de ambos proyectos.

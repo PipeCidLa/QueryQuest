@@ -344,96 +344,6 @@
 #vista-mision #resultado:not(:empty) { margin-top: 8px; }
 #vista-mision #siguiente { margin-top: 10px; }
 
-:is(#bienvenida-mision, #ayuda-complementaria) {
-  border: 1px solid #996641;
-  border-radius: 14px;
-  background: radial-gradient(ellipse at 44% 14%, #fff0cf, #ebd2a9 73%, #dfbe8d);
-  box-shadow: inset 0 0 0 3px #a8744a38, 0 22px 64px #13091df2;
-  font-family: var(--aventura-sans, "Plus Jakarta Sans", system-ui, sans-serif);
-}
-:is(#bienvenida-mision, #ayuda-complementaria) :is(h2, h3) {
-  color: #3d2410;
-  font: 700 1.65rem/1.2 var(--aventura-serif, "Almendra", Georgia, serif);
-}
-#bienvenida-mision h2,
-#ayuda-complementaria h2 { font-size: clamp(1.8rem, 4vw, 2.35rem); }
-#bienvenida-mision {
-  --carta-rombo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%239b663e' d='M5 0l5 5-5 5-5-5Z'/%3E%3Cpath fill='%23e6c58c' d='M5 2l3 3-3 3-3-3Z'/%3E%3C/svg%3E");
-  padding-inline: clamp(22px, 6vw, 36px);
-  box-shadow: inset 0 0 22px #a3653b49, 0 22px 64px #13091df2;
-}
-#bienvenida-mision::before {
-  position: absolute;
-  inset: 10px;
-  border: 1px solid #a57449a6;
-  border-radius: 8px;
-  background: var(--carta-rombo) left top / 9px 9px no-repeat,
-    var(--carta-rombo) right top / 9px 9px no-repeat,
-    var(--carta-rombo) left bottom / 9px 9px no-repeat,
-    var(--carta-rombo) right bottom / 9px 9px no-repeat;
-  content: "";
-  pointer-events: none;
-}
-#bienvenida-mision .cerrar-pergamino { top: 12px; right: 17px; z-index: 1; }
-#bienvenida-mision .sello-pergamino {
-  width: 44px;
-  height: 44px;
-  margin: 1px auto 12px;
-  border: 4px double #ebc57b;
-  border-radius: 50%;
-  outline: 1px solid #764359;
-  outline-offset: 0;
-  background: radial-gradient(circle at 37% 30%, #815077, #401e49 72%);
-  box-shadow: 0 3px 7px #622e4c52;
-}
-#bienvenida-mision .sello-pergamino img { display: block; object-fit: contain; image-rendering: pixelated; }
-#bienvenida-mision h2 { color: #3b210e; }
-#bienvenida-mision .encargo-pergamino {
-  margin: 0 0 18px;
-  padding: 8px 11px;
-  border-color: #b27b42;
-  border-radius: 7px;
-  background: #a9664020;
-  font-style: italic;
-}
-#bienvenida-mision .carta-pasos {
-  position: relative;
-  padding: 10px 11px;
-  border: 1px solid #a5744954;
-  border-radius: 9px;
-  background: #a56d3a20;
-}
-#bienvenida-mision .carta-pasos::before {
-  position: absolute;
-  inset: -14px 4px auto;
-  height: 9px;
-  background: var(--carta-rombo) center / 9px 9px no-repeat,
-    linear-gradient(90deg, transparent, #a57449c0 35% 65%, transparent) center / 100% 1px no-repeat;
-  content: "";
-  pointer-events: none;
-}
-#bienvenida-mision .carta-pasos h3 { margin: 0 0 6px; }
-#bienvenida-mision .carta-pasos ol { margin: 0; padding-left: 20px; font-size: .88rem; }
-#bienvenida-mision .carta-pasos li + li { margin-top: 5px; }
-:is(#bienvenida-mision, #ayuda-complementaria) .boton-pergamino {
-  border-radius: 9px;
-  border-color: #66415c;
-  background: #3b2146;
-  color: #fff1d8;
-  font: 700 .78rem/1.4 var(--aventura-sans, "Plus Jakarta Sans", system-ui, sans-serif);
-}
-#ayuda-complementaria #seguir-practicando {
-  background: transparent;
-  border-color: #76513f;
-  color: #56334b;
-  box-shadow: none;
-}
-#ayuda-complementaria #seguir-practicando:hover { background: #70425e20; }
-:is(#bienvenida-mision, #ayuda-complementaria) .boton-pergamino:focus-visible {
-  outline: 2px solid #75485d;
-  outline-offset: 3px;
-}
-
 @media (max-width: 800px) {
   #vista-mision .mision-grid { grid-template-columns: 1fr; }
   #vista-mision .guia {
@@ -449,11 +359,6 @@
   #vista-mision .guia :is(.pista, #ver-ayuda-complementaria, #ver-ayuda-inicial) { margin: 0; }
 }
 @media (max-width: 550px) {
-  :is(.en-mision, .en-historial) #cabecera .barra { position: relative; gap: 9px; }
-  :is(.en-mision, .en-historial) #cabecera .nombre-app { font-size: 1.5rem; }
-  :is(.en-mision, .en-historial) #cabecera .logo { width: 36px; height: 36px; }
-  :is(.en-mision, .en-historial) #cerrar-sesion { position: absolute; top: 13px; right: 14px; }
-  :is(.en-mision, .en-historial) #cabecera .estadisticas { width: 100%; gap: 5px; }
   :is(.en-mision, .en-historial) #cabecera .etiqueta { gap: 3px; padding: 4px 7px; font-size: .66rem; }
   :is(.en-mision, .en-historial) #cabecera .etiqueta::before { width: 12px; height: 12px; }
   #vista-mision #sql { font-size: 1rem; }

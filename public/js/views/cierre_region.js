@@ -21,33 +21,39 @@ export function actualizarAccesoCierreRegion(mision) {
   $('volver-a-ver-logro').hidden = !cierreObtenido(mision);
 }
 
-function abrirCierre(logro, orden, consulta = false) {
+function abrirCierre(logro, orden, consulta = '') {
   const modal = $('cierre-region');
   if (modal.open) return;
   const aventuraCompleta = orden === 3;
   modal.dataset.cierre = aventuraCompleta ? 'aventura' : 'region';
-  modal.dataset.consulta = String(consulta);
+  modal.dataset.consulta = String(Boolean(consulta));
   $('cierre-titulo').textContent = logro.nombre;
   actualizarInsignia($('insignia-cierre-region'), logro.nombre);
   $('cierre-banderola').textContent = consulta ? 'Logro ya obtenido'
-    : aventuraCompleta ? '★ AVENTURA COMPLETADA ★' : 'Región completada';
+    : aventuraCompleta ? 'Aventura completada' : 'Región completada';
   $('cierre-historia').textContent = historias[orden];
   $('cierre-resumen').textContent = consulta ? logro.descripcion
     : aventuraCompleta ? '30 / 30 misiones · 1500 XP · Reino completado'
       : estado.progreso.misiones_completadas + ' misiones completadas · ' + estado.progreso.xp_total + ' XP acumulados';
-  $('cierre-campamento').textContent = consulta ? 'Volver a la misión' : 'Volver al campamento';
+  $('cierre-campamento').textContent = consulta === 'mision' ? 'Volver a la misión' : 'Volver al campamento';
   const siguiente = estado.regiones.find(region => region.orden === orden + 1);
   $('cierre-continuar').hidden = consulta || !siguiente?.desbloqueada || !siguiente.misiones.length;
   modal.showModal();
+}
+
+export function abrirLogroCampamento(idLogro) {
+  const logro = estado.progreso?.logros.find(item => String(item.id_logro) === idLogro);
+  if (!logro) return;
+  const region = estado.regiones.find(item => item.nombre === logro.region_nombre);
+  if (region) abrirCierre(logro, region.orden, 'campamento');
 }
 
 export function iniciarCierreRegion() {
   const modal = $('cierre-region');
   $('volver-a-ver-logro').onclick = () => {
     const cierre = cierreObtenido(estado.misionActual);
-    if (cierre) abrirCierre(cierre.logro, cierre.orden, true);
+    if (cierre) abrirCierre(cierre.logro, cierre.orden, 'mision');
   };
-  $('cerrar-cierre').onclick = () => modal.close();
   $('cierre-campamento').onclick = () => {
     modal.close();
     if (modal.dataset.consulta === 'true') return;

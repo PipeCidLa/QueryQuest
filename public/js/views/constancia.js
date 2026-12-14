@@ -44,8 +44,8 @@ function tarjetaLogro(nombre) {
   const item = document.createElement('li');
   const icono = document.createElement('img');
   icono.alt = '';
-  icono.width = 40;
-  icono.height = 44;
+  icono.width = 32;
+  icono.height = 40;
   actualizarInsignia(icono, nombre);
 
   const contenido = document.createElement('div');
@@ -80,10 +80,6 @@ function renderConstancia(constancia) {
   $('constancia-sello-misiones').textContent = misiones;
   $('constancia-logros').replaceChildren(...constancia.logros.map(tarjetaLogro));
   renderFecha(constancia.emitida_en);
-}
-
-export function mostrarAccesoConstancia(progreso) {
-  $('abrir-constancia').hidden = progreso?.misiones_completadas !== 30 || progreso?.logros?.length !== 3;
 }
 
 export function limpiarConstancia() {

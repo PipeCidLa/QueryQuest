@@ -50,13 +50,13 @@
 }
 
 #formulario-entrada::before,
-dialog {
+dialog:not(.dialogo-pergamino) {
   filter: drop-shadow(0 0 7px rgb(var(--arcano-marco-oro) / .24));
   transition: var(--arcano-transicion);
 }
 @media (hover: hover) {
   #formulario-entrada:hover::before,
-  dialog:hover { filter: drop-shadow(0 0 13px rgb(var(--arcano-marco-oro) / .4)); }
+  dialog:not(.dialogo-pergamino):hover { filter: drop-shadow(0 0 13px rgb(var(--arcano-marco-oro) / .4)); }
 }
 
 :is(button, .boton, input, select, textarea, summary, .acceso-alternar a, .editor-sql,
@@ -76,7 +76,7 @@ dialog {
 
 :is(button, .boton, summary, .acceso-alternar a, #formulario-entrada #boton-acceso,
   #ayuda-complementaria #seguir-practicando):not(:where(:disabled, [aria-disabled="true"],
-  .region, .mision, .seguimiento-intento > summary)) {
+  .region, .mision, .seguimiento-intento > summary, .dialogo-pergamino button)) {
   @media (hover: hover) {
     &:hover {
       border-color: var(--arcano-control-borde, var(--arcano-lila));
@@ -137,11 +137,11 @@ dialog {
 }
 
 @media (hover: hover) {
-  :is(.region:not(:disabled):hover, .mision:not(:disabled):hover,
+  :is(.mision:not(:disabled):hover,
     .seguimiento-intento:has(> summary:hover), .logro:hover) {
     transform: var(--arcano-elevar-ficha);
   }
-  :is(.region:not(:disabled):hover .region-rotulo, #vista-campamento .mision:not(:disabled):hover,
+  :is(#vista-campamento .mision:not(:disabled):hover,
     .seguimiento-intento:has(> summary:hover), #vista-campamento .logro:hover) {
     border-color: rgb(var(--arcano-ficha-color) / .68);
     box-shadow: 0 0 14px rgb(var(--arcano-ficha-color) / var(--arcano-ficha-intensidad));
@@ -149,7 +149,7 @@ dialog {
 }
 
 .mapa .region:not(:disabled):focus-visible { outline: none; }
-:is(.region:not(:disabled):focus-visible .region-rotulo, #vista-campamento .mision:not(:disabled):focus-visible,
+:is(#vista-campamento .mision:not(:disabled):focus-visible,
   .seguimiento-intento:has(> summary:focus-visible)) {
   border-color: rgb(var(--arcano-ficha-color) / .8);
   box-shadow: 0 0 14px rgb(var(--arcano-ficha-color) / var(--arcano-ficha-intensidad));
@@ -162,11 +162,11 @@ dialog {
   border-radius: inherit;
 }
 
-:is(.region:not(:disabled):active, #vista-campamento .mision:not(:disabled):active,
+:is(#vista-campamento .mision:not(:disabled):active,
   .seguimiento-intento:has(> summary:active)) {
   transform: var(--arcano-presionar);
 }
-:is(.region:not(:disabled):active .region-rotulo, #vista-campamento .mision:not(:disabled):active,
+:is(#vista-campamento .mision:not(:disabled):active,
   .seguimiento-intento:has(> summary:active)) {
   border-color: rgb(var(--arcano-ficha-color) / .88);
   box-shadow: 0 0 18px rgb(var(--arcano-ficha-color) / var(--arcano-ficha-intensidad));
@@ -179,5 +179,21 @@ dialog {
     --arcano-bajar-boton: none;
     --arcano-elevar-ficha: none;
     --arcano-presionar: none;
+  }
+}
+
+/* Cursores del reino. Las coordenadas coinciden con las puntas de los sprites. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  body {
+    --cursor-interactivo: url("../assets/interfaz/guante-medieval.png") 12 5, pointer;
+    cursor: url("../assets/interfaz/flecha-dorada.png") 5 5, auto;
+  }
+
+  :is(a[href], button, summary, label[for]):not(:disabled, [aria-disabled="true"]) {
+    cursor: var(--cursor-interactivo);
+  }
+
+  :is(input:not([type]), input[type="text"], input[type="email"], input[type="password"], textarea, [contenteditable="true"]):not(:disabled) {
+    cursor: text;
   }
 }

@@ -25,9 +25,10 @@ RECORRIDO PARA PRESENTAR
   del editor, las tablas y la pista. Se puede reabrir desde esa misión.
 - El editor acepta Ctrl+Enter o el botón Ejecutar.
 - El resultado aparece al ejecutar. Limpiar vacía el editor y oculta el resultado.
-- La ayuda complementaria aparece al cumplirse diez minutos desde la primera
-  apertura de la misión o al décimo fallo por respuesta incorrecta o error de
-  sintaxis. Se puede leer, cerrar y volver a abrir sin perder el avance.
+- La ayuda complementaria aparece al cumplirse cuatro minutos desde la primera
+  apertura de la misión o al tercer fallo por respuesta incorrecta o error de
+  sintaxis. Los dos fallos siguientes aportan una pista cada uno. Si vuelve
+  a fallar, se sugiere consultar al docente. Se puede leer, cerrar y volver a abrir sin perder el avance.
 - Una respuesta correcta entrega 50 XP solo la primera vez y abre la misión
   siguiente. Los ejercicios completados se pueden repetir.
 - Al terminar las diez misiones aparece el cierre de historia con la insignia.
@@ -39,7 +40,8 @@ RECORRIDO PARA PRESENTAR
 - La primera región suma 500 XP. Recargar o volver a entrar conserva el personaje,
   las misiones, los puntos y el logro. El mapa abre el almacén y, al cerrar esa
   región, la sierra. Completar las 30 misiones otorga 1.500 XP y habilita la
-  constancia cuando se reúnen los tres logros. «Imprimir o guardar PDF» abre el
+  constancia cuando se reúnen los tres logros. En el último pergamino, pulsa
+  «Volver al campamento» y elige «Ver constancia». «Imprimir o guardar PDF» abre el
   diálogo del navegador con el pergamino en formato A4 horizontal.
 - Ver mis intentos abre el historial de la cuenta desde el Campamento.
 

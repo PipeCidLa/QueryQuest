@@ -25,6 +25,8 @@ function abrirCierre(logro, orden, consulta = '') {
   const modal = $('cierre-region');
   if (modal.open) return;
   const aventuraCompleta = orden === 3;
+  $('cierre-constancia').hidden = !aventuraCompleta;
+  modal.setAttribute('aria-describedby', aventuraCompleta ? 'cierre-historia cierre-constancia' : 'cierre-historia');
   modal.dataset.cierre = aventuraCompleta ? 'aventura' : 'region';
   modal.dataset.consulta = String(Boolean(consulta));
   $('cierre-titulo').textContent = logro.nombre;

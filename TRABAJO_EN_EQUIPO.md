@@ -1,17 +1,17 @@
-# QueryQuest · Coordinación del equipo
+# QueryQuest · Trabajo en equipo
 
-Carla Rosso trabaja en PHP, MariaDB y el evaluador SQL. Felipe Cid trabaja en
-la interfaz, los personajes y los recursos visuales.
+Carla Rosso mantiene la API PHP, el modelo de datos y el evaluador SQL.
+Felipe Cid desarrolla la interfaz, los personajes, los banderines y las insignias.
 
-- El escudo SQL dorado de Felipe se usa en la cabecera, la pestaña y el pergamino de bienvenida.
-- El pergamino de Felipe es el fondo de los cierres de región, la bienvenida de
-  la misión 01 y la ayuda complementaria. La constancia se abre al completar
-  el recorrido.
-- Felipe actualiza los tres banderines del mapa. Al recibirlos, comprobar su
-  nitidez en el mapa y al pasar el puntero, en escritorio y móvil.
-- El README indica qué medalla corresponde a cada logro y dónde están los
-  recursos visuales.
-- Queda revisar el historial y la impresión con las sesiones de presentación.
+## Antes de integrar cambios
 
-Las rutas de imágenes y las instrucciones de instalación están en [README.md](README.md).
-El recorrido de la demo está en [GUIA_DE_USO.txt](GUIA_DE_USO.txt).
+- Si cambia el esquema, documentar el orden de importación en
+  [la guía de datos](server/db/LEEME_semillas.txt) y comprobar los permisos.
+- Si se modifica una misión, revisar el objetivo, el resultado esperado y
+  las pistas de la misma versión. Probar un acierto y un error.
+- Si cambian imágenes o estilos, revisar el mapa, los pergaminos y la constancia
+  en escritorio y móvil. Comprobar también la navegación por teclado.
+- Comparar un intento en el historial del estudiante y en el panel de su docente.
+
+La [guía de instalación](README.md) incluye las comprobaciones del servidor.
+La [guía de uso](GUIA_DE_USO.txt) describe el recorrido por la aplicación.

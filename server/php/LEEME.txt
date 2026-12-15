@@ -47,8 +47,9 @@ matrícula del estudiante en un curso asignado a esa cuenta.
 
 Al abrir una misión pendiente, PHP registra el inicio por estudiante y versión.
 El detalle de misión, la consulta de ayuda y la respuesta de ejecución incluyen
-el estado de la ayuda. La pista se envía al cumplir diez minutos o acumular diez
-respuestas incorrectas o con error de sintaxis. Los fallos se guardan en la
+el estado de la ayuda. La pista se envía al cumplir cuatro minutos o acumular tres
+respuestas incorrectas o con error de sintaxis. Los dos fallos siguientes amplían la pista y el tercero
+sugiere consultar al docente. Los fallos se guardan en la
 misma transacción del intento. Las misiones completadas mantienen la práctica
 libre y desactivan el reloj. La tabla requiere actualizacion_ayuda_misiones.sql.
 

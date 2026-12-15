@@ -1,3 +1,7 @@
+HISTORIAL DE PRUEBAS
+Cada entrada corresponde a la versión probada en esa fecha. Las reglas actuales
+de ayuda se comprueban con ayuda_tests.php.
+
 QUERYQUEST - PRUEBAS DEL NIVEL INICIAL
 Fecha: 20 de noviembre de 2026.
 Entorno: PHP 8.2.4, MariaDB 10.4.28 de XAMPP y Edge.

@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const SEGUNDOS_PARA_PISTA = 600;
-const FALLOS_PARA_PISTA = 10;
+const SEGUNDOS_PARA_PISTA = 240;
+const FALLOS_PARA_PISTA = 3;
 
 function bloquearProgresoEstudiante(PDO $db, int $idUsuario): void
 {
@@ -48,12 +48,16 @@ function registrarFalloAyudaMision(PDO $db, int $idUsuario, array $mision): void
 function estadoAyudaMision(PDO $db, int $idUsuario, array $mision): array
 {
     $consulta = $db->prepare('SELECT COALESCE(p.completada, 0) AS completada, COALESCE(a.fallos, 0) AS fallos,
-        TIMESTAMPDIFF(SECOND, a.iniciada_en, CURRENT_TIMESTAMP(6)) AS transcurridos
+        TIMESTAMPDIFF(SECOND, a.iniciada_en, CURRENT_TIMESTAMP(6)) AS transcurridos,
+        (SELECT COUNT(*) FROM intentos i
+         WHERE i.id_usuario = a.id_usuario AND i.id_version = a.id_version
+           AND i.estado IN (\'incorrecto\', \'error_sintaxis\')
+           AND i.fecha >= TIMESTAMPADD(SECOND, ?, a.iniciada_en)) AS fallos_por_tiempo
         FROM versiones_mision v
         LEFT JOIN progreso_misiones p ON p.id_mision = v.id_mision AND p.id_usuario = ?
         LEFT JOIN ayuda_misiones a ON a.id_version = v.id_version AND a.id_usuario = ?
         WHERE v.id_version = ?');
-    $consulta->execute([$idUsuario, $idUsuario, $mision['id_version']]);
+    $consulta->execute([SEGUNDOS_PARA_PISTA, $idUsuario, $idUsuario, $mision['id_version']]);
     $fila = $consulta->fetch();
     if (!$fila || $fila['completada'] || ($fila['transcurridos'] === null && (int) $fila['fallos'] === 0)) {
         return ['activa' => false, 'segundos_restantes' => 0, 'fallos' => 0, 'disponible' => false, 'pista' => null];
@@ -61,14 +65,69 @@ function estadoAyudaMision(PDO $db, int $idUsuario, array $mision): array
 
     $fallos = (int) $fila['fallos'];
     $transcurridos = max(0, (int) $fila['transcurridos']);
-    $disponible = $transcurridos >= SEGUNDOS_PARA_PISTA || $fallos >= FALLOS_PARA_PISTA;
+    $nivel = nivelDeAyuda($fallos, $transcurridos, (int) $fila['fallos_por_tiempo']);
+    $disponible = $nivel > 0;
+
     return [
+        'nivel' => $nivel,
         'activa' => true,
         'segundos_restantes' => $disponible ? 0 : SEGUNDOS_PARA_PISTA - $transcurridos,
         'fallos' => $fallos,
         'disponible' => $disponible,
-        'pista' => $disponible ? pistaComplementaria((int) $mision['numero_orden']) : null,
+        'pista' => $disponible ? pistaPorNivel((int) $mision['numero_orden'], $nivel) : null,
     ];
+}
+
+function nivelDeAyuda(int $fallos, int $segundos, int $fallosTrasEspera): int
+{
+    if ($segundos < SEGUNDOS_PARA_PISTA && $fallos < FALLOS_PARA_PISTA) {
+        return 0;
+    }
+
+    // Un fallo puede contar en ambos umbrales. Tomamos el mayor para evitar duplicarlo.
+    $posteriores = max(0, $fallos - FALLOS_PARA_PISTA, $fallosTrasEspera);
+    return min(4, 1 + $posteriores);
+}
+
+function pistaPorNivel(int $numero, int $nivel): string
+{
+    $texto = pistaComplementaria($numero);
+    if ($nivel < 2) return $texto;
+
+    $extras = match ($numero) {
+        1 => ['El asterisco indica todas las columnas.', 'Comprueba que aparezcan id, nombre, profesion y experiencia.'],
+        2 => ['Proyecta un único campo en SELECT.', 'Conserva una fila por habitante, incluso cuando se repita el nombre.'],
+        3 => ['Revisa los tres campos entre SELECT y FROM.', 'Deja fuera id y coloca profesion entre nombre y experiencia.'],
+        4 => ['Usa WHERE para filtrar el oficio.', 'Compara profesion con el texto Minero y devuelve id y nombre.'],
+        5 => ['El límite incluye el valor tres.', 'Combina los signos mayor e igual en ese orden.'],
+        6 => ['ORDER BY admite dos criterios separados por coma.', 'Coloca nombre primero e id después, ambos ascendentes.'],
+        7 => ['Ordena de mayor a menor experiencia con DESC.', 'El segundo criterio debe ordenar el id de menor a mayor.'],
+        8 => ['Utiliza una desigualdad estricta.', 'Comprueba que entren los valores 0, 1 y 2 y quede fuera el 3.'],
+        9 => ['DISTINCT actúa sobre todas las columnas seleccionadas.', 'Si incluyes el id, cada registro seguirá siendo distinto.'],
+        10 => ['LIMIT se escribe después de ORDER BY.', 'Ordena por experiencia e id y conserva las primeras tres filas.'],
+        11 => ['COUNT permite contar registros completos.', 'Usa AS para dar al resultado el nombre tipos_de_provision.'],
+        12 => ['SUM acumula unidades de una columna.', 'Filtra la categoría Iluminacion antes de sumar cantidad.'],
+        13 => ['Con AND exigirías que cada fila tuviera dos categorías a la vez.', 'Prueba OR o una lista IN con las dos categorías.'],
+        14 => ['Combina las dos condiciones con AND.', 'Compara cantidad con minimo sin comillas alrededor de los campos.'],
+        15 => ['BETWEEN incluye ambos extremos.', 'Si usas dos comparaciones, exige simultáneamente el mínimo y el máximo.'],
+        16 => ['Busca la función de media aritmética.', 'Aplica AVG a cantidad sobre todo el inventario.'],
+        17 => ['MIN y MAX pueden compartir un SELECT.', 'Devuelve primero el mínimo y luego el máximo de cantidad.'],
+        18 => ['GROUP BY separa el inventario en conjuntos.', 'Cuenta las filas de cada categoría con COUNT.'],
+        19 => ['Aplica SUM por separado a dos columnas.', 'Cada categoría debe aparecer una sola vez con ambas sumas.'],
+        20 => ['Las condiciones sobre grupos se escriben con HAVING.', 'Compara ambas sumas e incluye la igualdad.'],
+        21 => ['Utiliza alias para distinguir los dos campos nombre.', 'Relaciona mina_id de rutas con el id de minas.'],
+        22 => ['Filtra después de unir las dos tablas.', 'Exige estado Abierta y operativa igual a 1 a la vez.'],
+        23 => ['Ordena el resultado después de filtrar las rutas abiertas y sus destinos.', 'Usa el id de la ruta, no el de la mina, para resolver empates.'],
+        24 => ['Parte de asignaciones y enlaza sus dos claves externas.', 'Devuelve el nombre del habitante antes del nombre de la mina.'],
+        25 => ['Varias piedras pueden hacer que un minero aparezca más de una vez.', 'Usa DISTINCT sobre id, nombre y experiencia tras filtrar por oficio y experiencia.'],
+        26 => ['Un LEFT JOIN desde minas conserva las filas sin ruta.', 'En las filas sin coincidencia, el id de la ruta cumple IS NULL.'],
+        27 => ['Conserva las minas con LEFT JOIN hacia asignaciones.', 'Comprueba IS NULL en habitante_id de la asignación.'],
+        28 => ['Cuenta las filas resultantes después de filtrar las rutas abiertas.', 'Agrupa por id y nombre de mina para distinguir destinos homónimos.'],
+        29 => ['Para comprobar un campo ausente utiliza IS NULL.', 'Filtra piedra_id y toma la marca de inspección de la compuerta.'],
+        30 => ['El identificador ausente obliga a vincular la piedra por su marca.', 'Sigue canal_id hasta canales y luego guardian_id hasta habitantes.'],
+        default => [],
+    };
+    return implode(' ', array_merge([$texto], array_slice($extras, 0, $nivel - 1)));
 }
 
 function pistaComplementaria(int $numero): string

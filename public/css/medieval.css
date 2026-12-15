@@ -1116,6 +1116,18 @@ dialog.dialogo-pergamino {
   letter-spacing: .05em;
   text-transform: uppercase;
 }
+.dialogo-pergamino #cierre-constancia {
+  margin: 0 0 14px;
+  color: #361b0b;
+  text-align: center;
+  line-height: 1.4;
+}
+#cierre-constancia strong {
+  display: block;
+  color: #452151;
+  font: 700 1.2rem/1.2 Almendra, serif;
+  margin-bottom: 4px;
+}
 .dialogo-pergamino .cierre-resumen { margin: 0 0 12px; font-weight: 600; }
 #cierre-historia { max-width: 45ch; margin: 0 auto 12px; }
 .halo-insignia-cierre {

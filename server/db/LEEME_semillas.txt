@@ -16,8 +16,7 @@ guardar el inicio y los fallos por estudiante y version. Conserva el progreso
 existente y se puede importar de nuevo sin duplicar filas.
 
 Se puede importar cada archivo desde phpMyAdmin seleccionando Importar.
-Guardar los SQL en UTF-8. No ejecutar reset.sh para repetir la carga:
-los scripts de estructura CREATE TABLE corresponden a una instalacion nueva.
+Guardar los SQL en UTF-8. Los scripts de estructura CREATE TABLE corresponden a una instalacion nueva.
 Las semillas agregan los registros ausentes; no borran ni actualizan existentes.
 Sus IDs de practica estan reservados para el dataset inicial. No mezclar con
 otro dataset. Si existen datos distintos, revisar antes de importar.

@@ -32,6 +32,7 @@ export function mostrarAyudaPendiente() {
 function programarConsulta(actual, segundos) {
   temporizador = setTimeout(async () => {
     if (!enMision(actual)) return;
+    // Un intento puede actualizar las pistas antes de que responda el temporizador.
     const revision = actual.revision;
     try {
       const ayuda = await MissionService.consultarAyuda(actual.mision.id_mision);
@@ -58,6 +59,15 @@ export function actualizarAyudaMision(mision, ayuda) {
   pistaComplementaria.textContent = disponible ? ayuda.pista ?? '' : '';
   pistaComplementaria.hidden = !pistaComplementaria.textContent;
   if (disponible) {
+    // Cada nivel se abre automáticamente una sola vez por usuario y versión.
+    contexto.clave = `${contexto.base}:${ayuda.nivel}`;
+    const pedirApoyo = ayuda.nivel === 4;
+    $('titulo-ayuda-complementaria').textContent = pedirApoyo
+      ? 'Pide apoyo a tu docente'
+      : `Pista complementaria ${ayuda.nivel} de 3`;
+    $('orientacion-ayuda-complementaria').textContent = pedirApoyo
+      ? 'Muéstrale tu consulta y el último resultado. Puedes seguir practicando mientras tanto.'
+      : 'Revisa estas pistas y vuelve al editor cuando quieras.';
     mostrarAyudaPendiente();
   } else if (ayuda?.activa) {
     programarConsulta(contexto, ayuda.segundos_restantes);
@@ -77,7 +87,7 @@ export function prepararAyudaMision(mision) {
   abandonarAyudaMision();
   contexto = {
     mision,
-    clave: `${estado.usuario?.id_usuario}:${mision.id_mision}:${mision.id_version}`,
+    base: `${estado.usuario?.id_usuario}:${mision.id_mision}:${mision.id_version}`,
     ayuda: null,
     revision: 0,
   };

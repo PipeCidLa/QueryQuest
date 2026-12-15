@@ -104,14 +104,16 @@ recursos visuales. Las rutas PHP y las responsabilidades de cada archivo están
 descritas en `server/php/LEEME.txt`. El flujo para presentar el avance está en
 `GUIA_DE_USO.txt`.
 
-### Código anterior de Express
+### Cómo se evalúa una consulta
 
-`server/app.js`, `server/config/`, `server/controllers/`, `server/middleware/`,
-`server/models/`, `server/routes/` y `server/services/` pertenecen a la versión
-anterior. Se conservan como referencia de la migración y no participan en el
-recorrido PHP. `package.json` y `.env.example` corresponden a esa versión.
-No se necesita `npm install`, Node ni `npm start` para ejecutar el avance actual.
-La carpeta `public/js/services/` sí forma parte del frontend actual.
+1. El controlador de misión toma el SQL del editor. MissionService envía la
+   consulta y la versión de la misión a la API.
+2. En `server/php/`, `api.php` comprueba la sesión y dirige la solicitud.
+   `evaluador.php` ejecuta la consulta de práctica y compara el resultado.
+3. `intentos.php` registra el intento y actualiza el progreso. La ayuda
+   progresiva se calcula en `ayuda_misiones.php`.
+4. La interfaz muestra el resultado y, si corresponde, el cierre de región.
+   `seguimiento.php` proporciona el historial para ambos perfiles.
 
 ## Recorrido implementado
 
@@ -131,6 +133,7 @@ diez misiones. El almacén se habilita al terminar el archivo y la sierra al
 terminar el almacén. Desde la última misión de cada región completada se puede
 volver a ver su logro. Con 30 misiones y tres logros se habilita la constancia
 en pergamino, con fecha de emisión y opción de guardar un PDF A4 horizontal.
+El último pergamino indica dónde encontrar «Ver constancia» en el Campamento.
 El estudiante consulta sus intentos y el docente los de su curso.
 La sesión y el progreso se conservan al recargar. Repetir una misión completada
 permite practicar sin volver a sumar XP.
@@ -140,8 +143,9 @@ apóstrofos o guiones. El nombre de usuario y el acceso de cuentas existentes
 conservan sus reglas.
 
 El reloj de ayuda parte al abrir por primera vez una versión pendiente de la
-misión y se conserva al recargar o volver a entrar. A los diez minutos o al décimo
+misión y se conserva al recargar o volver a entrar. A los cuatro minutos o al tercer
 intento incorrecto o con error de sintaxis, PHP habilita una pista complementaria.
+Los dos fallos siguientes añaden una pista cada uno. Un nuevo fallo sugiere pedir apoyo docente.
 El aviso se puede cerrar o volver a abrir y la práctica continúa. El límite de
 ejecución SQL y el límite de frecuencia siguen siendo independientes.
 
@@ -155,7 +159,7 @@ de columnas, cantidad de filas, repetidos y orden.
 - Personajes en `public/assets/personajes/`. Las rutas se definen en `public/js/config.js`.
 - Fondo de la fogata en `public/assets/escenarios/campamento-bosque-pixel.png`.
 - El Campamento usa `public/assets/escenarios/mapa-tabularia-campamento.webp`. El panel docente usa `mapa-tabularia.webp` para su cabecera.
-- El escudo SQL dorado de QueryQuest se usa en la cabecera, la pestaña y la ayuda inicial. Se conserva el PNG transparente de Felipe en `public/assets/interfaz/escudo-sql.png`.
+- La cabecera y la bienvenida usan `public/assets/interfaz/escudo-sql.png`. La pestaña usa la versión compacta `favicon-sql.svg`.
 - `public/assets/interfaz/pergamino.png`, obra de Felipe, es el fondo de las ventanas de cierre de región y de ayuda.
 - Las tres medallas de Felipe se comparten entre el Campamento, los cierres y la constancia. En `public/assets/logros/`, `medalla1.png` es El archivo en orden, `medalla2.png` es Provisiones listas y `medalla3.png` es El cauce recuperado. La constancia horizontal usa `public/css/constancia.css`.
 
@@ -171,10 +175,11 @@ valores admitidos por PHP y la base; reemplazar los dos diseños existentes no.
 
 ```powershell
 C:\xampp\php\php.exe server/php/check_connections.php
+C:\xampp\php\php.exe server/php/tests/ayuda_tests.php
 C:\xampp\php\php.exe server/php/tests/retroalimentacion_tests.php
 ```
 
-La segunda orden incluye las pruebas del evaluador y de la primera región.
+La prueba de ayuda funciona sin base de datos. La tercera orden incluye las pruebas del evaluador y de la primera región.
 Necesita las estructuras, semillas y configuración local. Los resultados y el
 alcance de las pruebas ejecutadas se registran en `server/php/tests/RESULTADOS.txt`.
 
@@ -191,4 +196,4 @@ habilitada. El despliegue definitivo necesita su propia revisión.
 
 El reparto de trabajo está en [TRABAJO_EN_EQUIPO.md](TRABAJO_EN_EQUIPO.md).
 La documentación académica se mantiene en la carpeta local Codequest. Los
-paquetes del Aula Virtual se guardan fuera de ambos proyectos.
+paquetes de entrega se preparan en la carpeta de documentación.
